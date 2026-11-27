@@ -1,0 +1,130 @@
+import base64
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_module(name, relative):
+    spec = importlib.util.spec_from_file_location(name, ROOT / relative)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+inject = load_module('frontend_taste_inject', 'skills/frontend-taste-inject/scripts/inject.py')
+publish = load_module('frontend_taste_publish', 'skills/frontend-taste-publish/scripts/publish.py')
+
+VALID_STYLE = '''<!-- frontend-taste:v1 -->
+# 我的前端设计风格
+## 设计罗盘
+真实内容优先。
+## 信息架构
+列表与工作现场。
+## Comic 视觉语言
+奶油纸与墨线。
+## 交互逻辑
+保留用户状态。
+## 验收清单
+桌面与移动端。
+'''
+
+
+class CanonicalStyleTests(unittest.TestCase):
+    def test_repository_style_is_valid(self):
+        text = (ROOT / 'STYLE.md').read_text(encoding='utf-8')
+        self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
+        self.assertEqual(inject.validate_style(text), text)
+
+    def test_missing_required_section_fails(self):
+        with self.assertRaises(publish.PublishError):
+            publish.validate_style('<!-- frontend-taste:v1 -->\n## 设计罗盘\n')
+
+    def test_machine_path_fails(self):
+        with self.assertRaises(publish.PublishError):
+            publish.validate_style(VALID_STYLE + '\n/Users/example/private-project\n')
+
+    def test_credential_fails(self):
+        with self.assertRaises(publish.PublishError):
+            publish.validate_style(VALID_STYLE + '\n-----BEGIN ' + 'PRIVATE KEY-----\n')
+
+    def test_publish_requires_explicit_diff_review(self):
+        with self.assertRaisesRegex(publish.PublishError, '--reviewed'):
+            publish.publish(Path('/not-used'), 'Azhi-ss/frontend-taste', 'test', False)
+
+
+class InjectTests(unittest.TestCase):
+    def fake_gh(self, directory, text):
+        content = base64.b64encode(text.encode()).decode()
+        executable = Path(directory) / 'gh'
+        executable.write_text(
+            '#!/usr/bin/env python3\nimport json\nprint(json.dumps({'
+            '"type":"file","encoding":"base64","sha":"blob123",'
+            '"content":' + repr(content) + '}))\n', encoding='utf-8')
+        executable.chmod(0o755)
+        return executable
+
+    def test_live_fetch_decodes_and_records_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            gh = self.fake_gh(directory, VALID_STYLE)
+            with mock.patch.dict(os.environ, {'GH_CLI': str(gh)}):
+                text, metadata = inject.fetch_live('Azhi-ss/frontend-taste', 'STYLE.md', 'main')
+            self.assertEqual(text, VALID_STYLE)
+            self.assertEqual(metadata['content_sha256'], hashlib.sha256(VALID_STYLE.encode()).hexdigest())
+            self.assertIn('source_status=live', inject.render(text, metadata, 'live'))
+
+    def test_invalid_remote_style_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            gh = self.fake_gh(directory, '# wrong file')
+            with mock.patch.dict(os.environ, {'GH_CLI': str(gh)}):
+                with self.assertRaises(inject.TasteError):
+                    inject.fetch_live('Azhi-ss/frontend-taste', 'STYLE.md', 'main')
+
+    def test_cache_tamper_fails_negative_case(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = {
+                'repository': 'Azhi-ss/frontend-taste', 'path': 'STYLE.md', 'ref': 'main',
+                'git_blob_sha': 'blob123',
+                'content_sha256': hashlib.sha256(VALID_STYLE.encode()).hexdigest(),
+            }
+            inject.save_cache(root, VALID_STYLE, metadata)
+            style_file, _ = inject.cache_files(root, metadata['repository'], 'STYLE.md', 'main')
+            style_file.write_text(VALID_STYLE + 'tampered', encoding='utf-8')
+            with self.assertRaisesRegex(inject.TasteError, 'hash'):
+                inject.load_cache(root, metadata['repository'], 'STYLE.md', 'main')
+
+    def test_unsafe_repository_and_path_fail(self):
+        for value in ('../evil', './evil', 'owner/..', 'owner/.', 'missing-slash'):
+            with self.subTest(value=value), self.assertRaises(inject.TasteError):
+                inject.valid_repo(value)
+        with self.assertRaises(inject.TasteError):
+            inject.valid_path('../STYLE.md')
+
+
+class PackagingTests(unittest.TestCase):
+    def test_remote_identity_matching(self):
+        self.assertTrue(publish.repo_matches(
+            'https://github.com/Azhi-ss/frontend-taste.git', 'Azhi-ss/frontend-taste'))
+        self.assertTrue(publish.repo_matches(
+            'git@github.com:Azhi-ss/frontend-taste.git', 'Azhi-ss/frontend-taste'))
+        self.assertFalse(publish.repo_matches(
+            'https://github.com/other/repository.git', 'Azhi-ss/frontend-taste'))
+
+    def test_skill_names_and_scripts_exist(self):
+        for name in ('frontend-taste-inject', 'frontend-taste-publish'):
+            skill_dir = ROOT / 'skills' / name
+            text = (skill_dir / 'SKILL.md').read_text(encoding='utf-8')
+            self.assertTrue(text.startswith('---\nname: ' + name + '\n'))
+            self.assertIn('description:', text.split('---', 2)[1])
+            self.assertTrue(any((skill_dir / 'scripts').glob('*.py')))
+
+
+if __name__ == '__main__':
+    unittest.main()

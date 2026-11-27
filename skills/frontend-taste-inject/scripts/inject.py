@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Fetch the user's canonical frontend taste into the agent's context."""
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from urllib.parse import quote
+
+MARKER = '<!-- frontend-taste:v1 -->'
+MAX_BYTES = 128 * 1024
+DEFAULT_REPO = 'Azhi-ss/frontend-taste'
+
+
+class TasteError(RuntimeError):
+    pass
+
+
+def validate_style(text):
+    if not text or MARKER not in text:
+        raise TasteError('STYLE.md is missing the frontend-taste:v1 marker')
+    if '\x00' in text:
+        raise TasteError('STYLE.md contains a NUL byte')
+    if len(text.encode('utf-8')) > MAX_BYTES:
+        raise TasteError('STYLE.md exceeds the 128 KiB context budget')
+    return text
+
+
+def valid_repo(value):
+    if not re.fullmatch(r'(?!\.{1,2}/)[A-Za-z0-9_.-]+/(?!\.{1,2}$)[A-Za-z0-9_.-]+', value):
+        raise TasteError('repository must have the form owner/name')
+    return value
+
+
+def valid_path(value):
+    path = Path(value)
+    if path.is_absolute() or not value or '..' in path.parts or '\\' in value:
+        raise TasteError('style path must be a safe repository-relative file')
+    return value
+
+
+def cache_files(cache_root, repo, path, ref):
+    identity = '\0'.join((repo, path, ref))
+    key = hashlib.sha256(identity.encode()).hexdigest()[:20]
+    folder = cache_root / repo.replace('/', '-') / key
+    return folder / 'style.md', folder / 'metadata.json'
+
+
+def fetch_live(repo, path, ref):
+    endpoint = 'repos/{}/contents/{}?ref={}'.format(
+        repo, quote(path, safe='/'), quote(ref, safe=''))
+    try:
+        result = subprocess.run(
+            [os.environ.get('GH_CLI', 'gh'), 'api', endpoint],
+            check=False, capture_output=True, text=True, timeout=30)
+    except FileNotFoundError as error:
+        raise TasteError('GitHub CLI (gh) is not installed') from error
+    except subprocess.TimeoutExpired as error:
+        raise TasteError('GitHub request timed out') from error
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip()[-500:]
+        raise TasteError('GitHub request failed: ' + detail)
+    try:
+        payload = json.loads(result.stdout)
+        if payload.get('type') != 'file' or payload.get('encoding') != 'base64':
+            raise TasteError('GitHub response is not a base64 file')
+        raw = base64.b64decode(re.sub(r'\s+', '', payload['content']), validate=True)
+        text = validate_style(raw.decode('utf-8'))
+    except (KeyError, ValueError, UnicodeError, json.JSONDecodeError) as error:
+        raise TasteError('GitHub returned an invalid STYLE.md response') from error
+    return text, {
+        'repository': repo,
+        'path': path,
+        'ref': ref,
+        'git_blob_sha': str(payload.get('sha') or 'unknown'),
+        'content_sha256': hashlib.sha256(raw).hexdigest(),
+    }
+
+
+def atomic_write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent,
+                                     delete=False) as handle:
+        handle.write(text)
+        temporary = Path(handle.name)
+    os.replace(temporary, path)
+
+
+def save_cache(cache_root, text, metadata):
+    style_file, metadata_file = cache_files(
+        cache_root, metadata['repository'], metadata['path'], metadata['ref'])
+    atomic_write(style_file, text)
+    atomic_write(metadata_file, json.dumps(metadata, ensure_ascii=False, indent=2))
+
+
+def load_cache(cache_root, repo, path, ref):
+    style_file, metadata_file = cache_files(cache_root, repo, path, ref)
+    try:
+        text = validate_style(style_file.read_text(encoding='utf-8'))
+        metadata = json.loads(metadata_file.read_text(encoding='utf-8'))
+        digest = hashlib.sha256(text.encode('utf-8')).hexdigest()
+        if metadata.get('content_sha256') != digest:
+            raise TasteError('cached STYLE.md hash does not match its metadata')
+        if any(metadata.get(key) != value for key, value in
+               (('repository', repo), ('path', path), ('ref', ref))):
+            raise TasteError('cached STYLE.md identity does not match the request')
+        return text, metadata
+    except FileNotFoundError as error:
+        raise TasteError('no matching offline cache is available') from error
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        raise TasteError('offline cache is unreadable') from error
+
+
+def render(text, metadata, status, warning=None):
+    fields = dict(metadata)
+    fields['source_status'] = status
+    if warning:
+        fields['warning'] = warning
+    lines = ['[frontend-taste]']
+    lines += ['{}={}'.format(key, fields[key]) for key in (
+        'repository', 'path', 'ref', 'source_status', 'git_blob_sha',
+        'content_sha256') if key in fields]
+    if warning:
+        lines.append('warning=' + warning.replace('\n', ' '))
+    lines.append('[/frontend-taste]')
+    return '\n'.join(lines) + '\n' + text
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', default=os.environ.get('FRONTEND_TASTE_REPO', DEFAULT_REPO))
+    parser.add_argument('--path', default=os.environ.get('FRONTEND_TASTE_PATH', 'STYLE.md'))
+    parser.add_argument('--ref', default=os.environ.get('FRONTEND_TASTE_REF', 'main'))
+    parser.add_argument('--require-live', action='store_true',
+                        help='fail instead of using a previously verified cache')
+    parser.add_argument('--cache-dir', type=Path,
+                        default=Path(os.environ.get(
+                            'FRONTEND_TASTE_CACHE',
+                            Path(os.environ.get('XDG_CACHE_HOME', Path.home() / '.cache'))
+                            / 'frontend-taste')))
+    args = parser.parse_args(argv)
+    try:
+        repo, path = valid_repo(args.repo), valid_path(args.path)
+        try:
+            text, metadata = fetch_live(repo, path, args.ref)
+            save_cache(args.cache_dir, text, metadata)
+            output = render(text, metadata, 'live')
+        except TasteError as live_error:
+            if args.require_live:
+                raise
+            text, metadata = load_cache(args.cache_dir, repo, path, args.ref)
+            output = render(text, metadata, 'offline_cache', str(live_error))
+        sys.stdout.write(output)
+        return 0
+    except TasteError as error:
+        print('frontend-taste-inject: ' + str(error), file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
