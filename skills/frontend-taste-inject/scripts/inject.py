@@ -22,13 +22,17 @@ class TasteError(RuntimeError):
     pass
 
 
-def validate_style(text):
-    if not text or MARKER not in text:
-        raise TasteError('DESIGN.md is missing the frontend-taste:v1 marker')
+def validate_style(text, path='DESIGN.md'):
+    is_component = path == 'components/README.md' or bool(re.fullmatch(
+        r'components/[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', path))
+    if not text:
+        raise TasteError(path + ' is empty')
+    if not is_component and MARKER not in text:
+        raise TasteError(path + ' is missing the frontend-taste:v1 marker')
     if '\x00' in text:
-        raise TasteError('DESIGN.md contains a NUL byte')
+        raise TasteError(path + ' contains a NUL byte')
     if len(text.encode('utf-8')) > MAX_BYTES:
-        raise TasteError('DESIGN.md exceeds the 128 KiB context budget')
+        raise TasteError(path + ' exceeds the 128 KiB context budget')
     return text
 
 
@@ -71,9 +75,9 @@ def fetch_live(repo, path, ref):
         if payload.get('type') != 'file' or payload.get('encoding') != 'base64':
             raise TasteError('GitHub response is not a base64 file')
         raw = base64.b64decode(re.sub(r'\s+', '', payload['content']), validate=True)
-        text = validate_style(raw.decode('utf-8'))
+        text = validate_style(raw.decode('utf-8'), path)
     except (KeyError, ValueError, UnicodeError, json.JSONDecodeError) as error:
-        raise TasteError('GitHub returned an invalid DESIGN.md response') from error
+        raise TasteError('GitHub returned an invalid ' + path + ' response') from error
     return text, {
         'repository': repo,
         'path': path,
@@ -102,14 +106,14 @@ def save_cache(cache_root, text, metadata):
 def load_cache(cache_root, repo, path, ref):
     style_file, metadata_file = cache_files(cache_root, repo, path, ref)
     try:
-        text = validate_style(style_file.read_text(encoding='utf-8'))
+        text = validate_style(style_file.read_text(encoding='utf-8'), path)
         metadata = json.loads(metadata_file.read_text(encoding='utf-8'))
         digest = hashlib.sha256(text.encode('utf-8')).hexdigest()
         if metadata.get('content_sha256') != digest:
-            raise TasteError('cached DESIGN.md hash does not match its metadata')
+            raise TasteError('cached ' + path + ' hash does not match its metadata')
         if any(metadata.get(key) != value for key, value in
                (('repository', repo), ('path', path), ('ref', ref))):
-            raise TasteError('cached DESIGN.md identity does not match the request')
+            raise TasteError('cached ' + path + ' identity does not match the request')
         return text, metadata
     except FileNotFoundError as error:
         raise TasteError('no matching offline cache is available') from error

@@ -93,6 +93,19 @@ class InjectTests(unittest.TestCase):
             self.assertEqual(metadata['content_sha256'], hashlib.sha256(VALID_STYLE.encode()).hexdigest())
             self.assertIn('source_status=live', inject.render(text, metadata, 'live'))
 
+    def test_live_fetch_accepts_component_module(self):
+        with tempfile.TemporaryDirectory() as directory:
+            gh = self.fake_gh(directory, '.ft-bubble { color: CanvasText; }')
+            with mock.patch.dict(os.environ, {'GH_CLI': str(gh)}):
+                text, metadata = inject.fetch_live(
+                    'Azhi-ss/frontend-taste', 'components/bubble/bubble.css', 'main')
+            self.assertEqual(text, '.ft-bubble { color: CanvasText; }')
+            self.assertEqual(metadata['path'], 'components/bubble/bubble.css')
+
+    def test_empty_component_payload_fails(self):
+        with self.assertRaisesRegex(inject.TasteError, 'is empty'):
+            inject.validate_style('', 'components/bubble/bubble.css')
+
     def test_invalid_remote_style_fails(self):
         with tempfile.TemporaryDirectory() as directory:
             gh = self.fake_gh(directory, '# wrong file')
