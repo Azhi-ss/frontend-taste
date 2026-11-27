@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "1.2"
 name: "Comic Workbench · Personal Frontend Design System"
 slug: "comic-workbench"
 updated: "2026-11-28"
@@ -93,6 +93,7 @@ texture:
 - 用户当前明确要求优先；其后是产品约束与本文件。
 - 已有产品先沿用它的组件体系、语义 token 和品牌。本文件的信息层级、真实性、交互保留规则始终适用；Comic 皮肤默认用于新页面或用户要求漫画风时。
 - 把偏好分成 **Core（通用交互）/ Comic（视觉皮肤）/ Domain（产品专属语义）**。Herdr 的 Gate、RESULT、Agent 状态与命令属于 Domain，不复制到普通产品。
+- 可复用代码元件放在 `components/<slug>/`，按需读取模块 README 与实现；全局 tokens 仍以本文件 front matter 为准。
 
 ## 信息架构
 

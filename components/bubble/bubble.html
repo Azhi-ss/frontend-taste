@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic Bubble · Component Preview</title>
+  <!-- Demo-only mapping from DESIGN.md; production consumes generated semantic tokens. -->
+  <style>
+    :root {
+      --design-surface: #fffdf7;
+      --design-highlight: #ffd166;
+      --design-list: #f5edff;
+      --design-success-bg: #c9f6df;
+      --design-raised: #ffffff;
+      --design-text-primary: #29243d;
+      --design-text-secondary: #514a6b;
+      --design-ink: #29243d;
+      --design-font-sans: ui-rounded, "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+      --design-shadow-control: 3px 3px 0 #29243d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-block-size: 100vb;
+      margin: 0;
+      padding: clamp(20px, 5vw, 56px);
+      color: #29243d;
+      background-color: #fff5df;
+      background-image: radial-gradient(circle at 1px 1px, rgb(108 92 231 / 9%) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+      font-family: var(--design-font-sans);
+    }
+    main { max-inline-size: 760px; margin-inline: auto; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    .demo-intro { margin: 0 0 32px; color: #514a6b; }
+    .demo-thread { display: grid; gap: 28px; }
+  </style>
+  <link rel="stylesheet" href="./bubble.css">
+</head>
+<body>
+  <main>
+    <h1>Bubble, but make it useful.</h1>
+    <p class="demo-intro">漫画外壳，真实内容；四种色调与左右尾巴。</p>
+    <section class="demo-thread" aria-label="气泡组件示例">
+      <article class="ft-bubble" data-enter>
+        <strong class="ft-bubble__title">默认气泡</strong>
+        <p>用于一条完整消息，而不是把整页切成许多卡片。</p>
+        <small class="ft-bubble__meta"><time datetime="2026-11-28T06:30:00+08:00">06:30</time> · Agent</small>
+      </article>
+
+      <article class="ft-bubble" data-tone="highlight" data-tail="right" data-align="end" data-enter>
+        <strong class="ft-bubble__title">重点消息</strong>
+        <p>黄色只强调当前最重要的内容，右侧尾巴用于另一说话方。</p>
+        <small class="ft-bubble__meta">你</small>
+      </article>
+
+      <article class="ft-bubble" data-tone="accent" data-enter>
+        <strong class="ft-bubble__title">代码也能住进来</strong>
+        <p>代码保留等宽字体和局部滚动，长 token 不撑宽页面。</p>
+        <pre class="ft-bubble__code"><code>const tone = "comic";
+const truthful = true;</code></pre>
+      </article>
+
+      <article class="ft-bubble" data-tone="success" data-tail="none" data-enter>
+        <strong class="ft-bubble__title">✓ 已完成</strong>
+        <p>成功状态同时有图标和文字。连续消息可以去掉重复的尾巴。</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
