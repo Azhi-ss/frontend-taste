@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize, validate, and deliberately publish the canonical DESIGN.md."""
+"""Synchronize, validate, and deliberately publish DESIGN and component modules."""
 
 import argparse
 import hashlib
@@ -20,6 +20,11 @@ REQUIRED_FRONTMATTER = (
     'version:', 'name:', 'slug:', 'tags:', 'colors:',
     'typography:', 'radius:', 'motion:',
 )
+COMPONENT_SECTIONS = ('## 使用场景', '## 设计 Tokens', '## 可访问性', '## 参考实现')
+COMPONENT_EXTENSIONS = {'.md', '.css', '.html', '.js', '.jsx', '.ts', '.tsx', '.svg'}
+COMPONENT_IMPLEMENTATIONS = {'.css', '.html', '.js', '.jsx', '.ts', '.tsx', '.svg'}
+COMPONENT_PATH = re.compile(
+    r'components/([a-z0-9][a-z0-9-]*)/([A-Za-z0-9][A-Za-z0-9_.-]*)')
 SECRET_PATTERNS = (
     re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}'),
     re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----'),
@@ -52,6 +57,70 @@ def validate_style(text):
     if any(pattern.search(text) for pattern in SECRET_PATTERNS):
         raise PublishError('DESIGN.md appears to contain a credential')
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def validate_component_text(text, label):
+    if not text or '\x00' in text:
+        raise PublishError(label + ' is empty or contains a NUL byte')
+    if len(text.encode('utf-8')) > MAX_BYTES:
+        raise PublishError(label + ' exceeds the 128 KiB module file budget')
+    if re.search(r'(?:/Users/|/home/)[^/\s]+', text):
+        raise PublishError(label + ' contains a machine-specific home directory')
+    if any(pattern.search(text) for pattern in SECRET_PATTERNS):
+        raise PublishError(label + ' appears to contain a credential')
+
+
+def component_modules(paths):
+    modules = set()
+    for value in paths:
+        if value in ('DESIGN.md', 'components/README.md'):
+            continue
+        match = COMPONENT_PATH.fullmatch(value)
+        if not match or Path(value).suffix not in COMPONENT_EXTENSIONS:
+            raise PublishError('only DESIGN.md and flat, supported component modules may be published: '
+                               + value)
+        modules.add(match.group(1))
+    return sorted(modules)
+
+
+def validate_components(directory):
+    root = directory / 'components'
+    if not root.exists():
+        return []
+    if not root.is_dir():
+        raise PublishError('components must be a directory')
+    index_file = root / 'README.md'
+    if not index_file.is_file():
+        raise PublishError('components/README.md is required as the module index')
+    index_text = index_file.read_text(encoding='utf-8')
+    validate_component_text(index_text, 'components/README.md')
+    unexpected = [item.name for item in root.iterdir()
+                  if item.is_file() and item.name != 'README.md']
+    if unexpected:
+        raise PublishError('unexpected files at components root: ' + ', '.join(unexpected))
+    modules = sorted(item for item in root.iterdir() if item.is_dir())
+    for module in modules:
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', module.name):
+            raise PublishError('invalid component module name: ' + module.name)
+        if '({}/)'.format(module.name) not in index_text:
+            raise PublishError('component is missing from components/README.md: ' + module.name)
+        readme = module / 'README.md'
+        if not readme.is_file():
+            raise PublishError(module.name + ' requires README.md')
+        readme_text = readme.read_text(encoding='utf-8')
+        missing = [heading for heading in COMPONENT_SECTIONS if heading not in readme_text]
+        if missing:
+            raise PublishError(module.name + ' README is missing: ' + ', '.join(missing))
+        files = list(module.iterdir())
+        if any(not item.is_file() for item in files):
+            raise PublishError(module.name + ' must remain a flat module directory')
+        for item in files:
+            relative = item.relative_to(directory).as_posix()
+            component_modules([relative])
+            validate_component_text(item.read_text(encoding='utf-8'), relative)
+        if not any(item.suffix in COMPONENT_IMPLEMENTATIONS for item in files):
+            raise PublishError(module.name + ' requires a reference implementation')
+    return [module.name for module in modules]
 
 
 def run(args, cwd=None, capture=True):
@@ -107,15 +176,16 @@ def publish(directory, repo, message, reviewed):
     status = git(directory, 'status', '--porcelain=v1', '-z')
     changed = [entry[3:] for entry in status.split('\x00') if entry]
     if not changed:
-        return 'DESIGN.md unchanged; nothing to publish.'
-    if changed != ['DESIGN.md']:
-        raise PublishError('only DESIGN.md may be changed by this skill: ' + ', '.join(changed))
-    git(directory, 'diff', '--check', '--', 'DESIGN.md')
-    git(directory, 'add', '--', 'DESIGN.md')
-    git(directory, 'commit', '-m', message, '--', 'DESIGN.md')
+        return 'No design or component changes; nothing to publish.'
+    component_modules(changed)
+    modules = validate_components(directory)
+    git(directory, 'diff', '--check', '--', *changed)
+    git(directory, 'add', '--', *changed)
+    git(directory, 'commit', '-m', message, '--', *changed)
     git(directory, 'push', 'origin', 'main')
     commit = git(directory, 'rev-parse', 'HEAD')
-    return 'published commit={} content_sha256={}'.format(commit, digest)
+    return 'published commit={} content_sha256={} components={}'.format(
+        commit, digest, ','.join(modules) or '-')
 
 
 def main(argv=None):
@@ -135,8 +205,10 @@ def main(argv=None):
             print(sync(directory, args.repo))
         elif args.action == 'check':
             checked_repo(directory, args.repo)
-            print('DESIGN.md valid; content_sha256=' + validate_style(
-                (directory / 'DESIGN.md').read_text(encoding='utf-8')))
+            digest = validate_style((directory / 'DESIGN.md').read_text(encoding='utf-8'))
+            modules = validate_components(directory)
+            print('DESIGN.md valid; content_sha256=' + digest)
+            print('components=' + (','.join(modules) or '-'))
         else:
             print(publish(directory, args.repo, args.message, args.reviewed))
         return 0

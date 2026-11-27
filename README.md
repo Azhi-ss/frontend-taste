@@ -3,6 +3,7 @@
 个人前端设计偏好的单一事实来源（single source of truth），供不同 Agent 在设计和实现界面前加载。
 
 - **设计契约：** [DESIGN.md](DESIGN.md)，采用 YAML front matter 管理设计 tokens，正文描述布局、交互与验收。
+- **组件模块：** [components/](components/)，保存可按需读取的小型参考实现；当前包含 Comic Bubble。
 - **当前方向：** 可信的生产工具信息架构 + 奶油纸、深紫墨线、荧光黄与硬阴影的 Comic 皮肤。
 - **两个 Skills：** 一个读取并注入最新风格；一个把新完成界面的偏好整理后发布回来。
 
@@ -37,15 +38,26 @@ python3 skills/frontend-taste-inject/scripts/inject.py
 
 ### 2. frontend-taste-publish
 
-当用户明确要求“整理这次风格并上传”时使用：同步仓库 → 读取旧偏好 → 从真实实现提炼 → 校验和审查 diff → 仅提交 `DESIGN.md` → push。
+当用户明确要求“整理这次风格并上传”或“保存这个组件”时使用：同步仓库 → 读取旧偏好 → 区分全局规则与组件模块 → 校验和审查 diff → 仅提交 `DESIGN.md` 与 `components/` → push。
 
 ```bash
 python3 skills/frontend-taste-publish/scripts/publish.py sync
 # 阅读并编辑 DESIGN.md 后：
 python3 skills/frontend-taste-publish/scripts/publish.py check
-git diff -- DESIGN.md
+git diff -- DESIGN.md components
 python3 skills/frontend-taste-publish/scripts/publish.py publish \
   --reviewed --message "Update frontend taste: <变化>"
+```
+
+## 组件参考
+
+`DESIGN.md` 保持全局、简短；可复用代码放入 `components/<slug>/`。每个模块包含使用场景、tokens、无障碍说明与最小参考实现，并在 [组件索引](components/README.md) 登记。
+
+需要某个模块时，不必注入整个组件库：
+
+```bash
+python3 skills/frontend-taste-inject/scripts/inject.py --path components/bubble/README.md
+python3 skills/frontend-taste-inject/scripts/inject.py --path components/bubble/bubble.css
 ```
 
 ## 配置
@@ -60,7 +72,7 @@ python3 skills/frontend-taste-publish/scripts/publish.py publish \
 
 ## 维护原则
 
-`DESIGN.md` 保持简短、可执行、跨项目。项目专属字段留在项目内；机器路径、凭证和私有业务数据不进入风格仓库。修改风格时只更新这个 canonical 文件，避免在多个文档里复制互相漂移的规则。
+`DESIGN.md` 保持简短、可执行、跨项目；组件代码按模块放入 `components/`。项目专属字段留在项目内；机器路径、凭证和私有业务数据不进入风格仓库。全局规则只改 canonical 文件，组件只改所属模块与索引，避免互相漂移。
 
 ## 验证
 

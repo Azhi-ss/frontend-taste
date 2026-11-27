@@ -122,6 +122,51 @@ class InjectTests(unittest.TestCase):
             inject.valid_path('../DESIGN.md')
 
 
+class ComponentTests(unittest.TestCase):
+    def make_module(self, root):
+        module = root / 'components' / 'bubble'
+        module.mkdir(parents=True)
+        (root / 'components' / 'README.md').write_text(
+            '# Modules\n[Bubble](bubble/)\n', encoding='utf-8')
+        (module / 'README.md').write_text(
+            '# Bubble\n## 使用场景\n消息。\n## 设计 Tokens\n语义变量。\n'
+            '## 可访问性\n原生语义。\n## 参考实现\n见 CSS。\n', encoding='utf-8')
+        (module / 'bubble.css').write_text('.bubble { color: CanvasText; }\n', encoding='utf-8')
+        return module
+
+    def test_repository_components_are_valid(self):
+        self.assertEqual(publish.validate_components(ROOT), ['bubble'])
+
+    def test_missing_component_readme_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            module = self.make_module(Path(directory))
+            (module / 'README.md').unlink()
+            with self.assertRaisesRegex(publish.PublishError, 'requires README'):
+                publish.validate_components(Path(directory))
+
+    def test_component_missing_from_index_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_module(root)
+            (root / 'components' / 'README.md').write_text('# Empty index\n', encoding='utf-8')
+            with self.assertRaisesRegex(publish.PublishError, 'missing from'):
+                publish.validate_components(root)
+
+    def test_component_rejects_credential(self):
+        with tempfile.TemporaryDirectory() as directory:
+            module = self.make_module(Path(directory))
+            with (module / 'bubble.css').open('a', encoding='utf-8') as handle:
+                handle.write('-----BEGIN ' + 'PRIVATE KEY-----\n')
+            with self.assertRaisesRegex(publish.PublishError, 'credential'):
+                publish.validate_components(Path(directory))
+
+    def test_component_rejects_outside_and_unsafe_paths(self):
+        for value in ('src/demo.js', 'components/Bad/demo.css',
+                      'components/bubble/nested/demo.css', 'components/bubble/demo.py'):
+            with self.subTest(value=value), self.assertRaises(publish.PublishError):
+                publish.component_modules([value])
+
+
 class PackagingTests(unittest.TestCase):
     def test_remote_identity_matching(self):
         self.assertTrue(publish.repo_matches(
