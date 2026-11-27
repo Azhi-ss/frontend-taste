@@ -1,6 +1,6 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend taste before creating, changing, or reviewing UI, frontend, web pages, React/Vue components, CSS, dashboards, visual styles, or interaction layouts (前端、页面、界面、组件、样式、漫画风). Fetch and inject the latest STYLE.md from GitHub even when the user does not explicitly mention the taste repository.
+description: Load the user's personal frontend taste before creating, changing, or reviewing UI, frontend, web pages, React/Vue components, CSS, dashboards, visual styles, or interaction layouts (前端、页面、界面、组件、样式、漫画风). Fetch and inject the latest DESIGN.md from GitHub even when the user does not explicitly mention the taste repository.
 ---
 
 # Frontend Taste Inject
@@ -15,9 +15,9 @@ description: Load the user's personal frontend taste before creating, changing, 
    python3 "<skill-dir>/scripts/inject.py"
    ```
 
-   默认读取 `Azhi-ss/frontend-taste/STYLE.md@main`。仅在用户指定其他来源时，使用 `FRONTEND_TASTE_REPO`、`FRONTEND_TASTE_PATH`、`FRONTEND_TASTE_REF` 覆盖。
+   默认读取 `Azhi-ss/frontend-taste/DESIGN.md@main`。仅在用户指定其他来源时，使用 `FRONTEND_TASTE_REPO`、`FRONTEND_TASTE_PATH`、`FRONTEND_TASTE_REF` 覆盖。
 
-2. **把脚本完整 stdout 放进当前上下文**。直接 shell 调用时保留完整输出；通过 `run_code` 调用时用 `console.log(result.stdout.text)` 输出，不省略 STYLE.md 正文。
+2. **把脚本完整 stdout 放进当前上下文**。直接 shell 调用时保留完整输出；通过 `run_code` 调用时用 `console.log(result.stdout.text)` 输出，不省略 DESIGN.md 正文。
 
 3. 检查输出包含 `[frontend-taste]`、`content_sha256=` 和 `<!-- frontend-taste:v1 -->`。
    - `source_status=live`：使用刚获取的版本。

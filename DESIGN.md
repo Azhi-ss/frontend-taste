@@ -1,7 +1,81 @@
+---
+version: "1.1"
+name: "Comic Workbench · Personal Frontend Design System"
+slug: "comic-workbench"
+updated: "2026-11-28"
+tags:
+  - comic
+  - productivity
+  - master-detail
+  - progressive-disclosure
+  - accessible
+colors:
+  background:
+    canvas: "#fff5df"
+    surface: "#fffdf7"
+    raised: "#ffffff"
+    list: "#f5edff"
+    selected: "#ffe998"
+    highlight: "#ffd166"
+    hover: "#dff5ff"
+  text:
+    primary: "#29243d"
+    secondary: "#514a6b"
+    tertiary: "#6c6482"
+    disabled: "#998faa"
+  brand:
+    ink: "#29243d"
+    accent: "#6c5ce7"
+    playful: "#ff8fa3"
+    mint: "#2ec4a0"
+  semantic:
+    success: "#087f5b"
+    successBackground: "#c9f6df"
+    warning: "#8a5300"
+    warningBackground: "#fff0b8"
+    error: "#bc365f"
+    errorBackground: "#ffe1ec"
+typography:
+  sans:
+    family: "ui-rounded, 'Arial Rounded MT Bold', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif"
+    weights: [400, 500, 600, 700, 800]
+  mono:
+    family: "SFMono-Regular, Cascadia Code, Consolas, monospace"
+    weights: [400, 500]
+  title: "24px/32px/800"
+  sceneTitle: "22px/32px/800"
+  body: "13px/20px/400"
+  metadata: "12px/18px/400"
+  evidence: "12px/20px/400"
+radius:
+  control: "10px"
+  inner: "12px"
+  panel: "18px"
+  pill: "999px"
+motion:
+  fast: "120ms"
+  scene: "160ms"
+  expand: "180ms"
+  collapse: "140ms"
+  update: "800ms"
+spacing:
+  unit: "4px"
+  scale: [4, 8, 12, 16, 20, 24, 32, 40, 48]
+borders:
+  control: "1.5px solid #29243d"
+  panel: "2px solid #29243d"
+shadows:
+  control: "2px 2px 0 #29243d"
+  panel: "6px 6px 0 #29243d"
+texture:
+  halftoneGrid: "18px"
+  halftoneDot: "1px"
+  halftoneOpacity: "0.09"
+---
 <!-- frontend-taste:v1 -->
-# 我的前端设计风格
+# Comic Workbench · 我的前端设计系统（`DESIGN.md`）
 
-> 版本 1.0 · 2026-11-28 · 起源：Herdr Arena Comic 主控台
+> 起源：Herdr Arena Comic 主控台
 >
 > 一句话：**严肃、可信的生产工具信息架构，搭配明亮、有贴纸感的漫画皮肤。**
 
@@ -51,34 +125,9 @@
 
 ## Comic 视觉语言
 
-### 核心 token
+### Token 使用
 
-```css
---canvas: #fff5df;       /* 奶油纸 */
---surface: #fffdf7;
---raised: #ffffff;
---list: #f5edff;
---ink: #29243d;          /* 深紫墨线 */
---accent: #6c5ce7;       /* 主紫 */
---selected: #ffe998;
---highlight: #ffd166;    /* 荧光黄 */
---hover: #dff5ff;
---playful: #ff8fa3;      /* 徽章粉 */
---mint: #2ec4a0;
-
---success: #087f5b;  --success-bg: #c9f6df;
---warning: #8a5300;  --warning-bg: #fff0b8;
---error:   #bc365f;  --error-bg:   #ffe1ec;
-
---radius-control: 10px;
---radius-inner: 12px;
---radius-panel: 18px;
---radius-pill: 999px;
---line-control: 1.5px solid var(--ink);
---line-panel: 2px solid var(--ink);
---shadow-control: 2px 2px 0 var(--ink);
---shadow-panel: 6px 6px 0 var(--ink);
-```
+文档顶部的 YAML front matter 是色彩、排版、圆角、动效、间距、边框、阴影和纹理的唯一事实来源。实现时将这些值映射为项目的语义 CSS variables，避免在组件里散落字面色值。
 
 - 组件消费语义 token；字面色值集中在主题层。宿主变量存在时采用“宿主语义变量 → 本地语义变量 → 字面 fallback”的适配思路。
 - 页面底色是奶油纸，叠加低对比紫色 halftone 点阵：18px 网格、约 1px 点径、约 9% 透明度。点阵只放在画布，不干扰正文。

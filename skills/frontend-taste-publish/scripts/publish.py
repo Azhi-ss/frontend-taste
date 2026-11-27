@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize, validate, and deliberately publish the canonical STYLE.md."""
+"""Synchronize, validate, and deliberately publish the canonical DESIGN.md."""
 
 import argparse
 import hashlib
@@ -16,6 +16,10 @@ REQUIRED_SECTIONS = (
     '## 设计罗盘', '## 信息架构', '## Comic 视觉语言',
     '## 交互逻辑', '## 验收清单',
 )
+REQUIRED_FRONTMATTER = (
+    'version:', 'name:', 'slug:', 'tags:', 'colors:',
+    'typography:', 'radius:', 'motion:',
+)
 SECRET_PATTERNS = (
     re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}'),
     re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----'),
@@ -29,18 +33,24 @@ class PublishError(RuntimeError):
 
 def validate_style(text):
     if not text or MARKER not in text:
-        raise PublishError('STYLE.md is missing the frontend-taste:v1 marker')
+        raise PublishError('DESIGN.md is missing the frontend-taste:v1 marker')
+    if not text.startswith('---\n') or '\n---\n' not in text:
+        raise PublishError('DESIGN.md requires YAML front matter')
+    frontmatter = text[4:].split('\n---\n', 1)[0]
+    missing_keys = [key for key in REQUIRED_FRONTMATTER if key not in frontmatter]
+    if missing_keys:
+        raise PublishError('DESIGN.md front matter is missing: ' + ', '.join(missing_keys))
     if len(text.encode('utf-8')) > MAX_BYTES:
-        raise PublishError('STYLE.md exceeds 128 KiB; keep the canonical file focused')
+        raise PublishError('DESIGN.md exceeds 128 KiB; keep the canonical file focused')
     if len(text.splitlines()) > 240:
-        raise PublishError('STYLE.md exceeds 240 lines; disclose implementation detail elsewhere')
+        raise PublishError('DESIGN.md exceeds 240 lines; disclose implementation detail elsewhere')
     missing = [heading for heading in REQUIRED_SECTIONS if heading not in text]
     if missing:
-        raise PublishError('STYLE.md is missing sections: ' + ', '.join(missing))
+        raise PublishError('DESIGN.md is missing sections: ' + ', '.join(missing))
     if re.search(r'(?:/Users/|/home/)[^/\s]+', text):
-        raise PublishError('STYLE.md contains a machine-specific home directory')
+        raise PublishError('DESIGN.md contains a machine-specific home directory')
     if any(pattern.search(text) for pattern in SECRET_PATTERNS):
-        raise PublishError('STYLE.md appears to contain a credential')
+        raise PublishError('DESIGN.md appears to contain a credential')
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
@@ -89,7 +99,7 @@ def publish(directory, repo, message, reviewed):
     if not reviewed:
         raise PublishError('review the complete diff, then rerun with --reviewed')
     checked_repo(directory, repo)
-    style_file = directory / 'STYLE.md'
+    style_file = directory / 'DESIGN.md'
     digest = validate_style(style_file.read_text(encoding='utf-8'))
     git(directory, 'fetch', 'origin', 'main')
     if git(directory, 'rev-parse', 'HEAD') != git(directory, 'rev-parse', 'origin/main'):
@@ -97,12 +107,12 @@ def publish(directory, repo, message, reviewed):
     status = git(directory, 'status', '--porcelain=v1', '-z')
     changed = [entry[3:] for entry in status.split('\x00') if entry]
     if not changed:
-        return 'STYLE.md unchanged; nothing to publish.'
-    if changed != ['STYLE.md']:
-        raise PublishError('only STYLE.md may be changed by this skill: ' + ', '.join(changed))
-    git(directory, 'diff', '--check', '--', 'STYLE.md')
-    git(directory, 'add', '--', 'STYLE.md')
-    git(directory, 'commit', '-m', message, '--', 'STYLE.md')
+        return 'DESIGN.md unchanged; nothing to publish.'
+    if changed != ['DESIGN.md']:
+        raise PublishError('only DESIGN.md may be changed by this skill: ' + ', '.join(changed))
+    git(directory, 'diff', '--check', '--', 'DESIGN.md')
+    git(directory, 'add', '--', 'DESIGN.md')
+    git(directory, 'commit', '-m', message, '--', 'DESIGN.md')
     git(directory, 'push', 'origin', 'main')
     commit = git(directory, 'rev-parse', 'HEAD')
     return 'published commit={} content_sha256={}'.format(commit, digest)
@@ -125,8 +135,8 @@ def main(argv=None):
             print(sync(directory, args.repo))
         elif args.action == 'check':
             checked_repo(directory, args.repo)
-            print('STYLE.md valid; content_sha256=' + validate_style(
-                (directory / 'STYLE.md').read_text(encoding='utf-8')))
+            print('DESIGN.md valid; content_sha256=' + validate_style(
+                (directory / 'DESIGN.md').read_text(encoding='utf-8')))
         else:
             print(publish(directory, args.repo, args.message, args.reviewed))
         return 0

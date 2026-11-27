@@ -24,11 +24,11 @@ class TasteError(RuntimeError):
 
 def validate_style(text):
     if not text or MARKER not in text:
-        raise TasteError('STYLE.md is missing the frontend-taste:v1 marker')
+        raise TasteError('DESIGN.md is missing the frontend-taste:v1 marker')
     if '\x00' in text:
-        raise TasteError('STYLE.md contains a NUL byte')
+        raise TasteError('DESIGN.md contains a NUL byte')
     if len(text.encode('utf-8')) > MAX_BYTES:
-        raise TasteError('STYLE.md exceeds the 128 KiB context budget')
+        raise TasteError('DESIGN.md exceeds the 128 KiB context budget')
     return text
 
 
@@ -73,7 +73,7 @@ def fetch_live(repo, path, ref):
         raw = base64.b64decode(re.sub(r'\s+', '', payload['content']), validate=True)
         text = validate_style(raw.decode('utf-8'))
     except (KeyError, ValueError, UnicodeError, json.JSONDecodeError) as error:
-        raise TasteError('GitHub returned an invalid STYLE.md response') from error
+        raise TasteError('GitHub returned an invalid DESIGN.md response') from error
     return text, {
         'repository': repo,
         'path': path,
@@ -106,10 +106,10 @@ def load_cache(cache_root, repo, path, ref):
         metadata = json.loads(metadata_file.read_text(encoding='utf-8'))
         digest = hashlib.sha256(text.encode('utf-8')).hexdigest()
         if metadata.get('content_sha256') != digest:
-            raise TasteError('cached STYLE.md hash does not match its metadata')
+            raise TasteError('cached DESIGN.md hash does not match its metadata')
         if any(metadata.get(key) != value for key, value in
                (('repository', repo), ('path', path), ('ref', ref))):
-            raise TasteError('cached STYLE.md identity does not match the request')
+            raise TasteError('cached DESIGN.md identity does not match the request')
         return text, metadata
     except FileNotFoundError as error:
         raise TasteError('no matching offline cache is available') from error
@@ -135,7 +135,7 @@ def render(text, metadata, status, warning=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', default=os.environ.get('FRONTEND_TASTE_REPO', DEFAULT_REPO))
-    parser.add_argument('--path', default=os.environ.get('FRONTEND_TASTE_PATH', 'STYLE.md'))
+    parser.add_argument('--path', default=os.environ.get('FRONTEND_TASTE_PATH', 'DESIGN.md'))
     parser.add_argument('--ref', default=os.environ.get('FRONTEND_TASTE_REF', 'main'))
     parser.add_argument('--require-live', action='store_true',
                         help='fail instead of using a previously verified cache')

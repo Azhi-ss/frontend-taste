@@ -21,7 +21,17 @@ def load_module(name, relative):
 inject = load_module('frontend_taste_inject', 'skills/frontend-taste-inject/scripts/inject.py')
 publish = load_module('frontend_taste_publish', 'skills/frontend-taste-publish/scripts/publish.py')
 
-VALID_STYLE = '''<!-- frontend-taste:v1 -->
+VALID_STYLE = '''---
+version: "1.1"
+name: "Test Design"
+slug: "test-design"
+tags: [comic]
+colors: {canvas: "#fff5df"}
+typography: {body: "13px/20px"}
+radius: {panel: "18px"}
+motion: {fast: "120ms"}
+---
+<!-- frontend-taste:v1 -->
 # 我的前端设计风格
 ## 设计罗盘
 真实内容优先。
@@ -38,13 +48,17 @@ VALID_STYLE = '''<!-- frontend-taste:v1 -->
 
 class CanonicalStyleTests(unittest.TestCase):
     def test_repository_style_is_valid(self):
-        text = (ROOT / 'STYLE.md').read_text(encoding='utf-8')
+        text = (ROOT / 'DESIGN.md').read_text(encoding='utf-8')
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
 
     def test_missing_required_section_fails(self):
-        with self.assertRaises(publish.PublishError):
-            publish.validate_style('<!-- frontend-taste:v1 -->\n## 设计罗盘\n')
+        with self.assertRaisesRegex(publish.PublishError, 'sections'):
+            publish.validate_style(VALID_STYLE.replace('## 信息架构', ''))
+
+    def test_missing_frontmatter_fails(self):
+        with self.assertRaisesRegex(publish.PublishError, 'front matter'):
+            publish.validate_style(VALID_STYLE[VALID_STYLE.index('<!--'):])
 
     def test_machine_path_fails(self):
         with self.assertRaises(publish.PublishError):
@@ -74,7 +88,7 @@ class InjectTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             gh = self.fake_gh(directory, VALID_STYLE)
             with mock.patch.dict(os.environ, {'GH_CLI': str(gh)}):
-                text, metadata = inject.fetch_live('Azhi-ss/frontend-taste', 'STYLE.md', 'main')
+                text, metadata = inject.fetch_live('Azhi-ss/frontend-taste', 'DESIGN.md', 'main')
             self.assertEqual(text, VALID_STYLE)
             self.assertEqual(metadata['content_sha256'], hashlib.sha256(VALID_STYLE.encode()).hexdigest())
             self.assertIn('source_status=live', inject.render(text, metadata, 'live'))
@@ -84,28 +98,28 @@ class InjectTests(unittest.TestCase):
             gh = self.fake_gh(directory, '# wrong file')
             with mock.patch.dict(os.environ, {'GH_CLI': str(gh)}):
                 with self.assertRaises(inject.TasteError):
-                    inject.fetch_live('Azhi-ss/frontend-taste', 'STYLE.md', 'main')
+                    inject.fetch_live('Azhi-ss/frontend-taste', 'DESIGN.md', 'main')
 
     def test_cache_tamper_fails_negative_case(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             metadata = {
-                'repository': 'Azhi-ss/frontend-taste', 'path': 'STYLE.md', 'ref': 'main',
+                'repository': 'Azhi-ss/frontend-taste', 'path': 'DESIGN.md', 'ref': 'main',
                 'git_blob_sha': 'blob123',
                 'content_sha256': hashlib.sha256(VALID_STYLE.encode()).hexdigest(),
             }
             inject.save_cache(root, VALID_STYLE, metadata)
-            style_file, _ = inject.cache_files(root, metadata['repository'], 'STYLE.md', 'main')
+            style_file, _ = inject.cache_files(root, metadata['repository'], 'DESIGN.md', 'main')
             style_file.write_text(VALID_STYLE + 'tampered', encoding='utf-8')
             with self.assertRaisesRegex(inject.TasteError, 'hash'):
-                inject.load_cache(root, metadata['repository'], 'STYLE.md', 'main')
+                inject.load_cache(root, metadata['repository'], 'DESIGN.md', 'main')
 
     def test_unsafe_repository_and_path_fail(self):
         for value in ('../evil', './evil', 'owner/..', 'owner/.', 'missing-slash'):
             with self.subTest(value=value), self.assertRaises(inject.TasteError):
                 inject.valid_repo(value)
         with self.assertRaises(inject.TasteError):
-            inject.valid_path('../STYLE.md')
+            inject.valid_path('../DESIGN.md')
 
 
 class PackagingTests(unittest.TestCase):
