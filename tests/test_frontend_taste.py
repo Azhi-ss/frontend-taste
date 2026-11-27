@@ -123,6 +123,11 @@ class InjectTests(unittest.TestCase):
 
 
 class ComponentTests(unittest.TestCase):
+    def test_porcelain_status_preserves_xy_columns(self):
+        status = ' M DESIGN.md\x00 A components/bubble/bubble.css\x00?? components/new/\x00'
+        self.assertEqual(publish.status_paths(status), [
+            'DESIGN.md', 'components/bubble/bubble.css', 'components/new/'])
+
     def make_module(self, root):
         module = root / 'components' / 'bubble'
         module.mkdir(parents=True)

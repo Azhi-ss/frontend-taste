@@ -70,6 +70,10 @@ def validate_component_text(text, label):
         raise PublishError(label + ' appears to contain a credential')
 
 
+def status_paths(status):
+    return [entry[3:] for entry in status.split('\x00') if entry]
+
+
 def component_modules(paths):
     modules = set()
     for value in paths:
@@ -123,17 +127,19 @@ def validate_components(directory):
     return [module.name for module in modules]
 
 
-def run(args, cwd=None, capture=True):
+def run(args, cwd=None, capture=True, strip=True):
     result = subprocess.run(args, cwd=cwd, check=False, text=True,
                             capture_output=capture)
     if result.returncode:
         detail = ((result.stderr or '') + (result.stdout or '')).strip()
         raise PublishError('command failed: {}\n{}'.format(' '.join(args), detail))
-    return result.stdout.strip() if capture else ''
+    if not capture:
+        return ''
+    return result.stdout.strip() if strip else result.stdout
 
 
-def git(directory, *args):
-    return run(['git', '-C', str(directory), *args])
+def git(directory, *args, strip=True):
+    return run(['git', '-C', str(directory), *args], strip=strip)
 
 
 def repo_matches(remote, expected):
@@ -173,8 +179,8 @@ def publish(directory, repo, message, reviewed):
     git(directory, 'fetch', 'origin', 'main')
     if git(directory, 'rev-parse', 'HEAD') != git(directory, 'rev-parse', 'origin/main'):
         raise PublishError('local HEAD differs from origin/main; reconcile before publishing')
-    status = git(directory, 'status', '--porcelain=v1', '-z')
-    changed = [entry[3:] for entry in status.split('\x00') if entry]
+    status = git(directory, 'status', '--porcelain=v1', '-z', strip=False)
+    changed = status_paths(status)
     if not changed:
         return 'No design or component changes; nothing to publish.'
     component_modules(changed)
