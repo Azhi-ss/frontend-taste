@@ -1,6 +1,6 @@
 # Bubble · Comic 气泡
 
-带墨线、硬阴影和小尾巴的漫画气泡。它是内容容器，不是卡片堆叠方案：一条消息或一个轻量提醒使用一个气泡即可。
+带深紫墨线、无模糊硬阴影和小尾巴的漫画气泡。它是轻量内容容器，不是卡片堆叠方案：一条消息或一个轻量提醒使用一个气泡即可。
 
 ## 使用场景
 
@@ -8,7 +8,7 @@
 - 默认尾部在左下；`data-tail="right"` 用于右侧消息，`data-align="end"` 控制整体对齐。
 - `data-tone` 提供 `surface`、`highlight`、`accent`、`success` 四种语义。重要状态仍保留文字，不只换底色。
 - 连续消息可设置 `data-tail="none"`，避免每个气泡都重复装饰。
-- 大型表单、完整日志、复杂数据网格使用工作区，不塞进气泡。
+- 大型表单、完整日志、复杂数据集合使用连续表面排版，不塞进气泡。
 
 ## 设计 Tokens
 
@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | `--design-surface` | `colors.background.surface` | 默认气泡底 |
 | `--design-highlight` | `colors.background.highlight` | 重点消息 |
-| `--design-list` | `colors.background.list` | 紫色辅助语气 |
+| `--design-subtle` | `colors.background.subtle` | 淡紫辅助语气 |
 | `--design-success-bg` | `colors.semantic.successBackground` | 正向状态 |
 | `--design-text-primary` | `colors.text.primary` | 正文 |
 | `--design-text-secondary` | `colors.text.secondary` | 元数据 |
@@ -40,7 +40,7 @@
 ## 参考实现
 
 - [bubble.css](bubble.css)：组件样式，无 JavaScript 依赖。
-- [bubble.html](bubble.html)：可直接打开的独立预览，包含四种色调、右侧尾巴、长文本与代码内容。
+- [bubble.html](bubble.html)：可直接打开的独立预览，包含四种色调、左右尾巴、长文本与代码内容。
 
 最小结构：
 
@@ -51,4 +51,4 @@
 </article>
 ```
 
-来源：Comic Workbench 全局皮肤；2026-11-28 用户明确提出喜欢气泡组件并沉淀为模块。
+来源：`DESIGN.md` Comic 风格主题沉淀模块。

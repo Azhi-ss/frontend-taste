@@ -1,11 +1,11 @@
 ---
 name: frontend-taste-publish
-description: Save and publish updates to the user's personal frontend design taste and reusable component modules. Use when the user asks to summarize a finished UI's style, save a component, update/upload/sync/push their frontend-taste GitHub repository, or turn a design into reusable preferences (整理风格、保存组件、上传风格、更新设计偏好). Not for ordinary UI implementation without a save/upload request.
+description: Save and publish updates to the user's personal frontend aesthetic taste, Comic visual style, and reusable component modules. Use when the user asks to summarize a finished UI's style, save a component, update/upload/sync/push their frontend-taste GitHub repository, or turn a design into reusable preferences (整理风格、保存组件、上传风格、更新个人审美). Not for ordinary UI implementation without a save/upload request.
 ---
 
 # Frontend Taste Publish
 
-从真实实现和用户反馈中提炼可复用偏好，发布 `DESIGN.md` 与经过审查的 `components/` 模块。本 Skill 的调用本身就是上传授权；普通前端任务结束后不要自动推送。
+从真实实现和用户反馈中提炼可复用的个人审美、Comic 主题细节与组件模块，发布 `DESIGN.md` 与经过审查的 `components/`。本 Skill 的调用本身就是上传授权；普通前端任务结束后不要自动推送。
 
 ## 步骤
 
@@ -19,10 +19,11 @@ description: Save and publish updates to the user's personal frontend design tas
 
    默认目录是 `~/Projects/frontend-taste`，可用 `FRONTEND_TASTE_DIR` 覆盖；默认远端是 `Azhi-ss/frontend-taste`，可用 `FRONTEND_TASTE_REPO` 覆盖。
 
-3. **先读现有文件，再按职责归类：**
-   - 全局原则、token、布局或交互规则 → 更新 `DESIGN.md`，保留仍有效的偏好。
+3. **先读现有文件，再按两层 + 组件职责归类：**
+   - 跨皮肤、跨页面形态成立的排版、留白、反套路与交互原则 → 更新 `DESIGN.md` 的「个人审美底座」与「交互与动效品味」。
+   - 漫画色彩、墨线、硬阴影、纹理与贴纸点缀规则 → 更新 `DESIGN.md` front matter tokens 与「Comic 风格主题」。
    - 可复用组件 → 新建或更新 `components/<slug>/`，并更新 `components/README.md` 索引。
-   - 项目 API、业务文案、状态管理与产品专属语义 → 留在原项目，不写入个人设计库。
+   - 具体项目的页面骨架、业务 API、文案与产品专属领域逻辑 → 留在原项目，不写入个人设计库。
 
 4. **组件保持小型参考模块。** 优先一份 HTML/CSS 或最小框架实现，并配 `README.md`，包含“使用场景、设计 Tokens、可访问性、参考实现”。组件消费 `--design-*` 语义变量，覆盖长文本、窄屏、reduced-motion 与 forced-colors；不粘贴整份项目代码，不写机器路径、凭证或私有业务数据。
 

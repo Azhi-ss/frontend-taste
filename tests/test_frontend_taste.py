@@ -22,39 +22,50 @@ inject = load_module('frontend_taste_inject', 'skills/frontend-taste-inject/scri
 publish = load_module('frontend_taste_publish', 'skills/frontend-taste-publish/scripts/publish.py')
 
 VALID_STYLE = '''---
-version: "1.1"
-name: "Test Design"
-slug: "test-design"
-tags: [comic]
+version: "2.0"
+name: "Test Personal Comic Taste"
+slug: "test-comic-taste"
+tags: [personal-taste, comic]
 colors: {canvas: "#fff5df"}
-typography: {body: "13px/20px"}
+typography: {body: "14px/22px/400"}
 radius: {panel: "18px"}
 motion: {fast: "120ms"}
 ---
 <!-- frontend-taste:v1 -->
-# 我的前端设计风格
-## 设计罗盘
-真实内容优先。
-## 信息架构
-列表与工作现场。
-## Comic 视觉语言
-奶油纸与墨线。
-## 交互逻辑
-保留用户状态。
+# 我的前端审美与 Comic 风格
+## 个人审美底座
+秩序优先，拒绝 AI 塑料感。
+## Comic 风格主题
+奶油纸、深紫墨线与硬阴影。
+## 交互与动效品味
+短促反馈，保留上下文。
+## 响应式与可访问性
+多端自适应与对比度。
 ## 验收清单
-桌面与移动端。
+桌面与移动端验收。
 '''
 
 
 class CanonicalStyleTests(unittest.TestCase):
-    def test_repository_style_is_valid(self):
+    def test_repository_style_is_valid_and_two_layered(self):
         text = (ROOT / 'DESIGN.md').read_text(encoding='utf-8')
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
+        for expected in (
+            '## 个人审美底座',
+            '### 反 AI 暗号清单',
+            '### 界面文案品味',
+            '## Comic 风格主题',
+            '85 / 10 / 5 稀缺配额预算',
+            '### 已知边界（Known Gaps）',
+        ):
+            self.assertIn(expected, text)
+        self.assertNotIn('Herdr', text)
+        self.assertNotIn('生产力主控台默认骨架', text)
 
     def test_missing_required_section_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'sections'):
-            publish.validate_style(VALID_STYLE.replace('## 信息架构', ''))
+            publish.validate_style(VALID_STYLE.replace('## Comic 风格主题', ''))
 
     def test_missing_frontmatter_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'front matter'):
@@ -136,10 +147,20 @@ class InjectTests(unittest.TestCase):
 
 
 class ComponentTests(unittest.TestCase):
-    def test_porcelain_status_preserves_xy_columns(self):
-        status = ' M DESIGN.md\x00 A components/bubble/bubble.css\x00?? components/new/\x00'
+    def test_porcelain_status_preserves_xy_columns_and_renames(self):
+        status = (
+            ' M DESIGN.md\x00'
+            ' A components/bubble/bubble.css\x00'
+            '?? components/new/\x00'
+            'R  components/tag/tag.css\x00components/pill/pill.css\x00'
+        )
         self.assertEqual(publish.status_paths(status), [
-            'DESIGN.md', 'components/bubble/bubble.css', 'components/new/'])
+            'DESIGN.md',
+            'components/bubble/bubble.css',
+            'components/new/',
+            'components/tag/tag.css',
+            'components/pill/pill.css',
+        ])
 
     def make_module(self, root):
         module = root / 'components' / 'bubble'
@@ -154,6 +175,8 @@ class ComponentTests(unittest.TestCase):
 
     def test_repository_components_are_valid(self):
         self.assertEqual(publish.validate_components(ROOT), ['bubble'])
+        bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
+        self.assertNotIn('scaleX(-1)', bubble_css)
 
     def test_missing_component_readme_fails(self):
         with tempfile.TemporaryDirectory() as directory:

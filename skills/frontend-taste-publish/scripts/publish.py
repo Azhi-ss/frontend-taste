@@ -13,8 +13,8 @@ MARKER = '<!-- frontend-taste:v1 -->'
 DEFAULT_REPO = 'Azhi-ss/frontend-taste'
 MAX_BYTES = 128 * 1024
 REQUIRED_SECTIONS = (
-    '## 设计罗盘', '## 信息架构', '## Comic 视觉语言',
-    '## 交互逻辑', '## 验收清单',
+    '## 个人审美底座', '## Comic 风格主题', '## 交互与动效品味',
+    '## 响应式与可访问性', '## 验收清单',
 )
 REQUIRED_FRONTMATTER = (
     'version:', 'name:', 'slug:', 'tags:', 'colors:',
@@ -71,7 +71,21 @@ def validate_component_text(text, label):
 
 
 def status_paths(status):
-    return [entry[3:] for entry in status.split('\x00') if entry]
+    entries = status.split('\x00')
+    paths = []
+    index = 0
+    while index < len(entries):
+        entry = entries[index]
+        if not entry:
+            index += 1
+            continue
+        paths.append(entry[3:])
+        if entry[0] in ('R', 'C') and index + 1 < len(entries) and entries[index + 1]:
+            paths.append(entries[index + 1])
+            index += 2
+        else:
+            index += 1
+    return paths
 
 
 def component_modules(paths):
@@ -179,7 +193,7 @@ def publish(directory, repo, message, reviewed):
     git(directory, 'fetch', 'origin', 'main')
     if git(directory, 'rev-parse', 'HEAD') != git(directory, 'rev-parse', 'origin/main'):
         raise PublishError('local HEAD differs from origin/main; reconcile before publishing')
-    status = git(directory, 'status', '--porcelain=v1', '-z', strip=False)
+    status = git(directory, 'status', '--porcelain=v1', '-z', '-uall', strip=False)
     changed = status_paths(status)
     if not changed:
         return 'No design or component changes; nothing to publish.'

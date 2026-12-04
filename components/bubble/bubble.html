@@ -9,14 +9,15 @@
     :root {
       --design-surface: #fffdf7;
       --design-highlight: #ffd166;
-      --design-list: #f5edff;
+      --design-subtle: #f5edff;
       --design-success-bg: #c9f6df;
       --design-raised: #ffffff;
       --design-text-primary: #29243d;
       --design-text-secondary: #514a6b;
       --design-ink: #29243d;
+      --design-halftone-color: #6c5ce7;
       --design-font-sans: ui-rounded, "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
-      --design-shadow-control: 3px 3px 0 #29243d;
+      --design-shadow-control: 2px 2px 0 #29243d;
     }
     * { box-sizing: border-box; }
     body {
@@ -39,25 +40,25 @@
 <body>
   <main>
     <h1>Bubble, but make it useful.</h1>
-    <p class="demo-intro">漫画外壳，真实内容；四种色调与左右尾巴。</p>
+    <p class="demo-intro">漫画外壳，克制审美；四种色调与左右连贯尾巴。</p>
     <section class="demo-thread" aria-label="气泡组件示例">
       <article class="ft-bubble" data-enter>
         <strong class="ft-bubble__title">默认气泡</strong>
-        <p>用于一条完整消息，而不是把整页切成许多卡片。</p>
-        <small class="ft-bubble__meta"><time datetime="2026-11-28T06:30:00+08:00">06:30</time> · Agent</small>
+        <p>用于一条完整消息，而不是把整页切成许多零碎卡片。</p>
+        <small class="ft-bubble__meta"><time datetime="2026-12-04T10:45:00+09:00">10:45</time> · Agent</small>
       </article>
 
       <article class="ft-bubble" data-tone="highlight" data-tail="right" data-align="end" data-enter>
         <strong class="ft-bubble__title">重点消息</strong>
-        <p>黄色只强调当前最重要的内容，右侧尾巴用于另一说话方。</p>
+        <p>荧光黄只强调当前最重要的内容，右侧尾巴与气泡边缘自然连通。</p>
         <small class="ft-bubble__meta">你</small>
       </article>
 
       <article class="ft-bubble" data-tone="accent" data-enter>
         <strong class="ft-bubble__title">代码也能住进来</strong>
         <p>代码保留等宽字体和局部滚动，长 token 不撑宽页面。</p>
-        <pre class="ft-bubble__code"><code>const tone = "comic";
-const truthful = true;</code></pre>
+        <pre class="ft-bubble__code"><code>const taste = "order-first";
+const theme = "comic";</code></pre>
       </article>
 
       <article class="ft-bubble" data-tone="success" data-tail="none" data-enter>
