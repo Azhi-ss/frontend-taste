@@ -3,62 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comic Bubble · Component Preview</title>
-  <!-- Demo-only mapping from DESIGN.md; production consumes generated semantic tokens. -->
+  <title>Comic Bubble v2.2 · Component Preview</title>
+  <!-- Demo-only mapping from DESIGN.md v2.2; production consumes generated semantic tokens. -->
   <style>
     :root {
+      --design-canvas: #fff5df;
       --design-surface: #fffdf7;
-      --design-highlight: #ffd166;
-      --design-subtle: #f5edff;
-      --design-success-bg: #c9f6df;
       --design-raised: #ffffff;
+      --design-subtle: #f5edff;
+      --design-highlight: #ffd166;
+      --design-success-bg: #c9f6df;
       --design-text-primary: #29243d;
       --design-text-secondary: #514a6b;
       --design-ink: #29243d;
-      --design-halftone-color: #6c5ce7;
+      --design-divider: #dfd8ec;
+      --design-line-divider: 1px;
+      --design-line-control: 1.5px;
+      --design-line-panel: 2px;
+      --design-border-divider: 1px solid #dfd8ec;
+      --design-border-control: 1.5px solid #29243d;
+      --design-border-panel: 2px solid #29243d;
+      --design-radius-xs: 6px;
+      --design-radius-control: 10px;
+      --design-radius-inner: 12px;
+      --design-radius-panel: 18px;
       --design-font-sans: ui-rounded, "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+      --design-font-mono: SFMono-Regular, Cascadia Code, Consolas, monospace;
       --design-shadow-control: 2px 2px 0 #29243d;
+      --design-shadow-panel: 6px 6px 0 #29243d;
     }
     * { box-sizing: border-box; }
     body {
       min-block-size: 100vb;
       margin: 0;
       padding: clamp(20px, 5vw, 56px);
-      color: #29243d;
-      background-color: #fff5df;
+      color: var(--design-text-primary);
+      background-color: var(--design-canvas);
       background-image: radial-gradient(circle at 1px 1px, rgb(108 92 231 / 9%) 1px, transparent 1.2px);
       background-size: 18px 18px;
       font-family: var(--design-font-sans);
     }
-    main { max-inline-size: 760px; margin-inline: auto; }
-    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
-    .demo-intro { margin: 0 0 32px; color: #514a6b; }
+    main {
+      max-inline-size: 760px;
+      margin-inline: auto;
+      padding: clamp(20px, 4vw, 36px);
+      border: var(--design-border-panel);
+      border-radius: var(--design-radius-panel);
+      background: var(--design-surface);
+      box-shadow: var(--design-shadow-panel);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block-end: 20px;
+      margin-block-end: 28px;
+      border-block-end: 1.5px dashed var(--design-divider);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 32px; font-weight: 800; }
+    .demo-intro { margin: 0; color: var(--design-text-secondary); font-size: 14px; }
+    .demo-cta {
+      padding: 10px 16px;
+      border: var(--design-border-control);
+      border-radius: var(--design-radius-control);
+      background: var(--design-highlight);
+      box-shadow: var(--design-shadow-control);
+      color: var(--design-text-primary);
+      font: 700 14px/20px var(--design-font-sans);
+      cursor: pointer;
+    }
     .demo-thread { display: grid; gap: 28px; }
   </style>
   <link rel="stylesheet" href="./bubble.css">
 </head>
 <body>
   <main>
-    <h1>Bubble, but make it useful.</h1>
-    <p class="demo-intro">漫画外壳，克制审美；四种色调与左右连贯尾巴。</p>
+    <header>
+      <div>
+        <h1>Bubble, but make it useful.</h1>
+        <p class="demo-intro">底部非对称漫画直角尖尾 + 重点态局部黄标，不抢页面唯一主按钮焦点。</p>
+      </div>
+      <button class="demo-cta" type="button">导出 PNG</button>
+    </header>
     <section class="demo-thread" aria-label="气泡组件示例">
       <article class="ft-bubble" data-enter>
         <strong class="ft-bubble__title">默认气泡</strong>
         <p>用于一条完整消息，而不是把整页切成许多零碎卡片。</p>
-        <small class="ft-bubble__meta"><time datetime="2026-12-04T10:45:00+09:00">10:45</time> · Agent</small>
+        <small class="ft-bubble__meta"><time datetime="2026-12-09T10:45:00+09:00">10:45</time> · Agent</small>
       </article>
 
       <article class="ft-bubble" data-tone="highlight" data-tail="right" data-align="end" data-enter>
         <strong class="ft-bubble__title">重点消息</strong>
-        <p>荧光黄只强调当前最重要的内容，右侧尾巴与气泡边缘自然连通。</p>
-        <small class="ft-bubble__meta">你</small>
+        <p>局部 4px 荧光黄竖标与标题底纹突出重点，把整块实心黄留给右上角唯一主按钮。</p>
+        <small class="ft-bubble__meta">10:46 · Reviewer</small>
       </article>
 
       <article class="ft-bubble" data-tone="accent" data-enter>
         <strong class="ft-bubble__title">代码也能住进来</strong>
         <p>代码保留等宽字体和局部滚动，长 token 不撑宽页面。</p>
         <pre class="ft-bubble__code"><code>const taste = "order-first";
-const theme = "comic";</code></pre>
+const theme = "comic-v2.2";</code></pre>
       </article>
 
       <article class="ft-bubble" data-tone="success" data-tail="none" data-enter>

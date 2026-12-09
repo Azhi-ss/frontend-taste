@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -52,14 +53,21 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
         for expected in (
+            'version: "2.2"',
+            'divider: "#dfd8ec"',
+            'divider: "1px solid #dfd8ec"',
             '## 个人审美底座',
             '### 反 AI 暗号清单',
             '### 界面文案品味',
             '## Comic 风格主题',
+            '### 语义变量契约（`--design-*`）',
             '85 / 10 / 5 稀缺配额预算',
+            '单黄防撞',
+            '外重内轻',
             '### 已知边界（Known Gaps）',
         ):
             self.assertIn(expected, text)
+        self.assertLessEqual(len(text.encode('utf-8')), 12 * 1024)
         self.assertNotIn('Herdr', text)
         self.assertNotIn('生产力主控台默认骨架', text)
 
@@ -138,6 +146,48 @@ class InjectTests(unittest.TestCase):
             with self.assertRaisesRegex(inject.TasteError, 'hash'):
                 inject.load_cache(root, metadata['repository'], 'DESIGN.md', 'main')
 
+    def test_offline_falls_back_to_local_workspace_only_on_cache_miss(self):
+        with tempfile.TemporaryDirectory() as directory:
+            empty_cache = Path(directory) / 'cache'
+            local_ws = Path(directory) / 'workspace'
+            local_ws.mkdir()
+            (local_ws / 'DESIGN.md').write_text(VALID_STYLE, encoding='utf-8')
+            stdout = io.StringIO()
+            with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), \
+                 mock.patch('sys.stdout', stdout):
+                code = inject.main([
+                    '--cache-dir', str(empty_cache),
+                    '--local-dir', str(local_ws),
+                ])
+            self.assertEqual(code, 0)
+            output = stdout.getvalue()
+            self.assertIn('source_status=local_workspace', output)
+            self.assertIn(VALID_STYLE, output)
+
+    def test_tampered_cache_is_not_bypassed_by_local_workspace(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache_dir = Path(directory) / 'cache'
+            local_ws = Path(directory) / 'workspace'
+            local_ws.mkdir()
+            (local_ws / 'DESIGN.md').write_text(VALID_STYLE, encoding='utf-8')
+            metadata = {
+                'repository': 'Azhi-ss/frontend-taste', 'path': 'DESIGN.md', 'ref': 'main',
+                'git_blob_sha': 'blob123',
+                'content_sha256': hashlib.sha256(VALID_STYLE.encode()).hexdigest(),
+            }
+            inject.save_cache(cache_dir, VALID_STYLE, metadata)
+            style_file, _ = inject.cache_files(cache_dir, metadata['repository'], 'DESIGN.md', 'main')
+            style_file.write_text(VALID_STYLE + 'tampered', encoding='utf-8')
+            stderr = io.StringIO()
+            with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), \
+                 mock.patch('sys.stderr', stderr):
+                code = inject.main([
+                    '--cache-dir', str(cache_dir),
+                    '--local-dir', str(local_ws),
+                ])
+            self.assertEqual(code, 1)
+            self.assertIn('hash', stderr.getvalue())
+
     def test_unsafe_repository_and_path_fail(self):
         for value in ('../evil', './evil', 'owner/..', 'owner/.', 'missing-slash'):
             with self.subTest(value=value), self.assertRaises(inject.TasteError):
@@ -177,6 +227,9 @@ class ComponentTests(unittest.TestCase):
         self.assertEqual(publish.validate_components(ROOT), ['bubble'])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
         self.assertNotIn('scaleX(-1)', bubble_css)
+        self.assertNotIn('rotate(45deg)', bubble_css)
+        self.assertIn('clip-path: polygon(', bubble_css)
+        self.assertNotIn('[data-tone="highlight"] { --_bubble-bg:', bubble_css)
 
     def test_missing_component_readme_fails(self):
         with tempfile.TemporaryDirectory() as directory:

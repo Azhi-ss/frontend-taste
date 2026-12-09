@@ -208,12 +208,21 @@ def publish(directory, repo, message, reviewed):
         commit, digest, ','.join(modules) or '-')
 
 
+def default_repo_dir():
+    configured = os.environ.get('FRONTEND_TASTE_DIR')
+    if configured:
+        return Path(configured)
+    bundled_root = Path(__file__).resolve().parents[3]
+    if (bundled_root / '.git').exists() and (bundled_root / 'DESIGN.md').is_file():
+        return bundled_root
+    return Path.home() / 'Projects' / 'frontend-taste'
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('sync', 'check', 'publish'))
     parser.add_argument('--repo', default=os.environ.get('FRONTEND_TASTE_REPO', DEFAULT_REPO))
-    parser.add_argument('--dir', type=Path, default=Path(os.environ.get(
-        'FRONTEND_TASTE_DIR', str(Path.home() / 'Projects' / 'frontend-taste'))))
+    parser.add_argument('--dir', type=Path, default=default_repo_dir())
     parser.add_argument('--message', default='Update frontend design taste')
     parser.add_argument('--reviewed', action='store_true')
     args = parser.parse_args(argv)
