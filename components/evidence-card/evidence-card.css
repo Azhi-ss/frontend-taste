@@ -1,0 +1,260 @@
+/* Evidence Card, Mineral Status Pills & Low-Noise Knowledge Table (v2.3 Scholarly Atlas). */
+
+/* Mineral Semantic Status Pills (5.3:1 - 6.37:1 AA contrast) */
+.ft-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--design-radius-pill, 999px);
+  font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.ft-status-pill[data-status="verified"] {
+  color: var(--design-success, #25634d);
+  background: var(--design-success-bg, #edf5f0);
+  border-color: #cde0d3;
+}
+.ft-status-pill[data-status="review"] {
+  color: var(--design-warning, #8f5b14);
+  background: var(--design-warning-bg, #fcf6ea);
+  border-color: #ead8b8;
+}
+.ft-status-pill[data-status="conflict"] {
+  color: var(--design-error, #a64438);
+  background: var(--design-error-bg, #fdf3f1);
+  border-color: #ebc9c3;
+}
+.ft-status-pill[data-status="inferred"] {
+  color: var(--design-info, #3f5878);
+  background: var(--design-info-bg, #eef2f6);
+  border-color: #ccd6e3;
+}
+
+/* AI Extraction & Traceability Card */
+.ft-prompt-pill {
+  inline-size: fit-content;
+  max-inline-size: min(46ch, 100%);
+  margin-inline-start: auto;
+  margin-block-end: var(--design-space-3, 12px);
+  padding: 8px 14px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: 12px;
+  background: var(--design-prompt-bg, #efece2);
+  color: var(--design-text-primary, #263b3a);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ft-evidence-card {
+  padding: var(--design-space-4, 16px) var(--design-space-5, 20px);
+  border: 1px solid var(--design-evidence-border, #d8e2d5);
+  border-radius: var(--design-radius-panel, 15px);
+  background: var(--design-raised, #fffdf7);
+  color: var(--design-text-primary, #263b3a);
+  font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
+}
+
+.ft-evidence-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 8px;
+}
+
+.ft-evidence-card__title {
+  margin: 0;
+  font-family: var(--design-font-serif, "Noto Serif SC", "Songti SC", serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ft-evidence-card__lead {
+  margin: 0 0 10px;
+  max-inline-size: 65ch;
+  color: var(--design-text-secondary, #5c6b66);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ft-citation {
+  font-style: normal;
+  color: var(--design-copper-ink, #965c39);
+  font-family: var(--design-font-numeral, Georgia, serif);
+}
+
+.ft-evidence-quote {
+  margin: 10px 0 12px;
+  max-inline-size: 65ch;
+  padding: 8px 12px;
+  border-inline-start: 2px solid var(--design-quote-rule, #bccbb8);
+  background: var(--design-subtle, #f2f4eb);
+  color: var(--design-text-primary, #263b3a);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.ft-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 14px;
+}
+.ft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: 7px;
+  background: #f3f4ec;
+  color: var(--design-text-primary, #263b3a);
+  font-size: 12px;
+}
+.ft-chip__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--design-marker-entity, #4d8d87);
+  flex: none;
+}
+.ft-chip__dot[data-kind="relation"] {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--design-marker-relation, #bd865b);
+}
+
+/* Three-tier Action Hierarchy: Primary Celadon / Secondary Ivory / Ghost Cinnabar */
+.ft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ft-btn {
+  padding: 7px 14px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-control, 9px);
+  background: var(--design-surface, #fffcf6);
+  color: var(--design-text-primary, #263b3a);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--design-motion-normal, 160ms),
+    border-color var(--design-motion-normal, 160ms);
+}
+.ft-btn:hover {
+  border-color: var(--design-accent, #296b68);
+  background: var(--design-hover, #edf3ed);
+}
+.ft-btn[data-variant="primary"] {
+  border-color: var(--design-accent, #296b68);
+  background: var(--design-accent, #296b68);
+  color: #ffffff;
+}
+.ft-btn[data-variant="primary"]:hover {
+  background: #215855;
+}
+.ft-btn[data-variant="danger-ghost"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--design-error, #a64438);
+}
+.ft-btn[data-variant="danger-ghost"]:hover {
+  background: var(--design-error-bg, #fdf3f1);
+  border-color: #ebc9c3;
+}
+.ft-btn:focus-visible,
+.ft-input:focus-visible {
+  outline: 3px solid var(--design-focus-ring, #b5775066);
+  outline-offset: 3px;
+}
+
+/* Form Input & Cinnabar Validation State */
+.ft-input {
+  inline-size: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: 8px;
+  background: var(--design-input-bg, #f7f6ef);
+  color: var(--design-text-primary, #263b3a);
+  font: inherit;
+  font-size: 13px;
+}
+.ft-input[aria-invalid="true"] {
+  border-color: var(--design-error, #a64438);
+  background: var(--design-surface, #fffcf6);
+}
+.ft-field-error {
+  margin: 5px 0 0;
+  color: var(--design-error, #a64438);
+  font-size: 12px;
+}
+
+/* Low-Noise Scholarly Knowledge Table */
+.ft-table-wrap {
+  inline-size: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-inner, 12px);
+  background: var(--design-surface, #fffcf6);
+}
+.ft-atlas-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.ft-atlas-table thead th {
+  padding: 9px 12px;
+  background: var(--design-table-head, #f5f3ec);
+  color: var(--design-text-secondary, #5c6b66);
+  font-size: 12px;
+  font-weight: 500;
+  border-block-end: 1px solid var(--design-row-divider, #e6e4da);
+}
+.ft-atlas-table tbody td {
+  padding: 10px 12px;
+  border-block-end: 1px solid var(--design-row-divider, #e6e4da);
+  overflow-wrap: anywhere;
+}
+.ft-atlas-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+.ft-atlas-table tbody tr:hover,
+.ft-atlas-table tbody tr[data-active="true"] {
+  background: var(--design-hover, #edf3ed);
+}
+.ft-atlas-table__id {
+  color: var(--design-text-secondary, #5c6b66);
+  font-family: var(--design-font-numeral, Georgia, serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-btn {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ft-status-pill,
+  .ft-evidence-card,
+  .ft-table-wrap,
+  .ft-btn,
+  .ft-input {
+    border-color: CanvasText;
+  }
+  .ft-btn[data-variant="primary"] {
+    border-width: 2px;
+  }
+}

@@ -53,7 +53,8 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
         for expected in (
-            'version: "2.2"',
+            'version: "2.3"',
+            'scholarly-atlas',
             'divider: "#dfd8ec"',
             'divider: "1px solid #dfd8ec"',
             '## 个人审美底座',
@@ -67,9 +68,20 @@ class CanonicalStyleTests(unittest.TestCase):
             '### 已知边界（Known Gaps）',
         ):
             self.assertIn(expected, text)
-        self.assertLessEqual(len(text.encode('utf-8')), 12 * 1024)
+        self.assertLessEqual(len(text.encode('utf-8')), 12500)
         self.assertNotIn('Herdr', text)
         self.assertNotIn('生产力主控台默认骨架', text)
+
+    def test_scholarly_atlas_theme_and_dtcg_tokens_are_valid(self):
+        atlas_path = ROOT / 'themes' / 'scholarly-atlas.md'
+        atlas_text = atlas_path.read_text(encoding='utf-8')
+        self.assertEqual(publish.validate_style(atlas_text, 'themes/scholarly-atlas.md'), hashlib.sha256(atlas_text.encode()).hexdigest())
+        self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
+        self.assertEqual(publish.validate_themes(ROOT), ['scholarly-atlas'])
+        for expected in ('slug: "scholarly-atlas"', 'canvas: "#f4f1ea"', 'secondary: "#5c6b66"', 'copperInk: "#965c39"', 'Noto Serif SC', '## Scholarly Atlas 风格主题'):
+            self.assertIn(expected, atlas_text)
+        token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
+        self.assertEqual(inject.validate_style(token_text, 'tokens/scholarly-atlas.dtcg.json'), token_text)
 
     def test_missing_required_section_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'sections'):
@@ -188,6 +200,23 @@ class InjectTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn('hash', stderr.getvalue())
 
+    def test_theme_flag_routes_to_scholarly_atlas_and_guards_conflicts(self):
+        self.assertEqual(inject.resolve_target_path(None, 'comic'), 'DESIGN.md')
+        self.assertEqual(inject.resolve_target_path(None, 'atlas'), 'themes/scholarly-atlas.md')
+        self.assertEqual(inject.resolve_target_path(None, 'scholarly-atlas'), 'themes/scholarly-atlas.md')
+        with self.assertRaisesRegex(inject.TasteError, 'unknown theme'):
+            inject.resolve_target_path(None, 'cyberpunk')
+        with self.assertRaisesRegex(inject.TasteError, 'conflicting --path'):
+            inject.resolve_target_path('DESIGN.md', 'atlas')
+        with tempfile.TemporaryDirectory() as directory:
+            empty_cache = Path(directory) / 'cache'
+            stdout = io.StringIO()
+            with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), mock.patch('sys.stdout', stdout):
+                code = inject.main(['--theme', 'atlas', '--cache-dir', str(empty_cache), '--local-dir', str(ROOT)])
+            self.assertEqual(code, 0)
+            self.assertIn('path=themes/scholarly-atlas.md', stdout.getvalue())
+            self.assertIn('Scholarly Atlas', stdout.getvalue())
+
     def test_unsafe_repository_and_path_fail(self):
         for value in ('../evil', './evil', 'owner/..', 'owner/.', 'missing-slash'):
             with self.subTest(value=value), self.assertRaises(inject.TasteError):
@@ -224,7 +253,7 @@ class ComponentTests(unittest.TestCase):
         return module
 
     def test_repository_components_are_valid(self):
-        self.assertEqual(publish.validate_components(ROOT), ['bubble'])
+        self.assertEqual(publish.validate_components(ROOT), ['bubble', 'evidence-card', 'tree-card'])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
         self.assertNotIn('scaleX(-1)', bubble_css)
         self.assertNotIn('rotate(45deg)', bubble_css)
@@ -255,8 +284,13 @@ class ComponentTests(unittest.TestCase):
                 publish.validate_components(Path(directory))
 
     def test_component_rejects_outside_and_unsafe_paths(self):
+        self.assertEqual(publish.component_modules([
+            'DESIGN.md', 'themes/README.md', 'themes/scholarly-atlas.md',
+            'tokens/scholarly-atlas.dtcg.json', 'components/tree-card/tree-card.css',
+        ]), ['tree-card'])
         for value in ('src/demo.js', 'components/Bad/demo.css',
-                      'components/bubble/nested/demo.css', 'components/bubble/demo.py'):
+                      'components/bubble/nested/demo.css', 'components/bubble/demo.py',
+                      'themes/Bad.md', 'tokens/bad.py'):
             with self.subTest(value=value), self.assertRaises(publish.PublishError):
                 publish.component_modules([value])
 

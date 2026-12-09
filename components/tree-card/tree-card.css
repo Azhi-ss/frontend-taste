@@ -1,0 +1,200 @@
+/* Tree Card & Dual-Coded Ontology Markers (v2.3 Scholarly Atlas). */
+.ft-atlas-stage {
+  --_stage-bg: var(--design-raised, #fffdf7);
+  --_stage-line: var(--design-divider, #dddcd2);
+  --_dot-color: var(--design-dot-color, #dadfd3);
+  position: relative;
+  padding: var(--design-space-5, 20px);
+  border: var(--design-line-panel, 1px) solid var(--_stage-line);
+  border-radius: var(--design-radius-stage, 17px);
+  background-color: var(--_stage-bg);
+  background-image: radial-gradient(var(--_dot-color) 0.65px, transparent 0.65px);
+  background-size: 22px 22px;
+  color: var(--design-text-primary, #263b3a);
+  font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
+}
+
+/* 8x8 Dual Shape + Mineral Color Markers (>= 3.0:1 non-text contrast on #fffcf6) */
+.ft-marker {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  flex: none;
+  vertical-align: middle;
+  border-radius: 50%;
+  background-color: var(--design-marker-entity, #4d8d87);
+}
+.ft-marker[data-kind="relation"] {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background-color: var(--design-marker-relation, #bd865b);
+}
+.ft-marker[data-kind="attribute"] {
+  border-radius: 2px;
+  background-color: var(--design-marker-attribute, #8588aa);
+}
+.ft-marker[data-kind="metric"] {
+  border-radius: 50%;
+  background-color: var(--design-marker-metric, #8a9264);
+}
+
+.ft-atlas-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--design-space-4, 16px);
+  padding: 6px 14px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-pill, 999px);
+  background: var(--design-surface, #fffcf6);
+  color: var(--design-text-secondary, #5c6b66);
+  font-size: 12px;
+}
+.ft-atlas-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Structured Schema Tree Card */
+.ft-tree-card {
+  inline-size: 236px;
+  max-inline-size: 100%;
+  border: 1px solid var(--design-tree-border, #b6c9ba);
+  border-radius: var(--design-radius-inner, 12px);
+  background: var(--design-surface, #fffcf6);
+  box-shadow: var(--design-shadow-card, 0 4px 14px #294e4709);
+  overflow: hidden;
+  transition: border-color var(--design-motion-normal, 160ms),
+    box-shadow var(--design-motion-normal, 160ms);
+}
+
+.ft-tree-card[data-selected="true"],
+.ft-tree-card[aria-current="true"] {
+  border: 2px solid var(--design-selected-border, #b18a51);
+  box-shadow: var(--design-shadow-selected, 0 4px 18px #b18a5122);
+}
+
+.ft-tree-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: var(--design-tree-head-bg, #e5efe7);
+  color: var(--design-tree-head-ink, #275c55);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ft-tree-card[data-selected="true"] .ft-tree-card__head,
+.ft-tree-card[aria-current="true"] .ft-tree-card__head {
+  background: var(--design-selected-head-bg, #f3eadc);
+  color: var(--design-text-primary, #263b3a);
+}
+
+.ft-tree-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ft-tree-card__state {
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: var(--design-radius-pill, 999px);
+  font-family: var(--design-font-numeral, Georgia, serif);
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.ft-tree-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  color: var(--design-text-secondary, #5c6b66);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.ft-tree-card__attrs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ft-tree-card__attrs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 28px;
+  padding: 4px 12px;
+  border-block-start: 1px solid var(--design-row-divider, #eeeee4);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ft-tree-card__attrs small {
+  flex: none;
+  color: var(--design-copper-ink, #965c39);
+  font-family: var(--design-font-numeral, Georgia, serif);
+  font-size: 11px;
+}
+
+.ft-tree-card__head:focus-visible {
+  outline: 3px solid var(--design-focus-ring, #b5775066);
+  outline-offset: -3px;
+}
+
+/* Edge Semantics: Solid Explicit vs Dashed Parent-Inherited */
+.ft-edge-explicit {
+  stroke: var(--design-edge-explicit, #a57551);
+  stroke-width: 1.5;
+  fill: none;
+}
+.ft-edge-inherited {
+  stroke: var(--design-edge-inherited, #a8a197);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+@media (max-width: 720px) {
+  .ft-tree-card {
+    inline-size: 100%;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-tree-card {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ft-atlas-stage {
+    background-image: none;
+    border-color: CanvasText;
+  }
+  .ft-marker {
+    background-color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .ft-tree-card {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .ft-tree-card[data-selected="true"],
+  .ft-tree-card[aria-current="true"] {
+    border-width: 3px;
+    border-color: Highlight;
+  }
+}

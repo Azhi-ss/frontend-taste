@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Card · Scholarly Atlas Preview</title>
+  <link rel="stylesheet" href="tree-card.css">
+  <style>
+    :root {
+      --design-canvas: #f4f1ea;
+      --design-surface: #fffcf6;
+      --design-raised: #fffdf7;
+      --design-divider: #dddcd2;
+      --design-text-primary: #263b3a;
+      --design-text-secondary: #5c6b66;
+      --design-copper-ink: #965c39;
+      --design-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      --design-font-numeral: Georgia, serif;
+      --design-font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: var(--design-canvas);
+      color: var(--design-text-primary);
+      font-family: var(--design-font-sans);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font: 600 22px/1.4 var(--design-font-serif);
+    }
+    .demo-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .demo-edges {
+      min-inline-size: 132px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--design-text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <h1>双编码本体节点与连线契约</h1>
+  <section class="ft-atlas-stage" aria-label="本体树节点样例">
+    <div class="ft-atlas-legend" aria-label="双编码语义图例">
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>实体 #4D8D87</span>
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="relation" aria-hidden="true"></i>关系 #BD865B</span>
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>属性 #8588AA</span>
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>指标 #8A9264</span>
+    </div>
+
+    <div class="demo-flow">
+      <article class="ft-tree-card">
+        <button type="button" class="ft-tree-card__head" aria-pressed="false">
+          <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>热处理上位工序</span>
+          <small class="ft-tree-card__state">Parent</small>
+        </button>
+        <div class="ft-tree-card__meta"><span>HeatTreatmentProcess</span><span>ENT_012</span></div>
+        <ul class="ft-tree-card__attrs">
+          <li><span>工序编码</span><small>string</small></li>
+          <li><span>额定功率</span><small>float · kW</small></li>
+        </ul>
+      </article>
+
+      <div class="demo-edges" aria-label="连线语义对照">
+        <div>显式允许关系</div>
+        <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
+          <path class="ft-edge-explicit" d="M4 11 H124 M118 6 L125 11 L118 16" />
+        </svg>
+        <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
+          <path class="ft-edge-inherited" d="M4 11 H124 M118 6 L125 11 L118 16" />
+        </svg>
+        <div>按父类继承适用</div>
+      </div>
+
+      <article class="ft-tree-card" data-selected="true" aria-current="true">
+        <button type="button" class="ft-tree-card__head" aria-pressed="true">
+          <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>固溶时效工序</span>
+          <small class="ft-tree-card__state">Selected</small>
+        </button>
+        <div class="ft-tree-card__meta"><span>SolutionAgingProcess</span><span>ENT_042</span></div>
+        <ul class="ft-tree-card__attrs">
+          <li><span>固溶温度</span><small>float · °C</small></li>
+          <li><span>淬火介质</span><small>enum</small></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

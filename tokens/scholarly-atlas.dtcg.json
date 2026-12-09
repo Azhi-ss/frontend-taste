@@ -1,0 +1,75 @@
+{
+  "$description": "Scholarly Atlas v1.0 (frontend-taste v2.3) W3C DTCG 2025.10 Design Tokens",
+  "color": {
+    "surface": {
+      "paper": { "$type": "color", "$value": "#f4f1ea", "$description": "Warm oatmeal archival paper canvas" },
+      "panel": { "$type": "color", "$value": "#fffcf6", "$description": "Soft ivory sidebar and card panel" },
+      "stage": { "$type": "color", "$value": "#fffdf7", "$description": "Interactive graph and tree stage background" },
+      "evidence": { "$type": "color", "$value": "#f2f4eb", "$description": "Pale sage source citation blockquote fill" },
+      "tableHeader": { "$type": "color", "$value": "#f5f3ec", "$description": "Low-noise warm stone table header fill" },
+      "input": { "$type": "color", "$value": "#f7f6ef", "$description": "Search and form field background" },
+      "promptBubble": { "$type": "color", "$value": "#efece2", "$description": "User query bubble in extraction studio" },
+      "hover": { "$type": "color", "$value": "#edf3ed", "$description": "Celadon-tinted hover surface" },
+      "selected": { "$type": "color", "$value": "#e4eee7", "$description": "Active catalog or table row fill" }
+    },
+    "ink": {
+      "primary": { "$type": "color", "$value": "#263b3a", "$description": "Pine-charcoal primary ink (10.52:1 AAA on paper)" },
+      "secondary": { "$type": "color", "$value": "#5c6b66", "$description": "Calibrated dark sage secondary ink (4.96:1 AA on paper)" },
+      "tertiary": { "$type": "color", "$value": "#74817c", "$description": "Non-text icons and decorative captions (>=3.6:1)" },
+      "copperInk": { "$type": "color", "$value": "#965c39", "$description": "Calibrated small-text copper eyebrow and section ink (4.79:1 AA)" }
+    },
+    "border": {
+      "hairline": { "$type": "color", "$value": "#dddcd2", "$description": "1px warm stone panel and control hairline" },
+      "rowDivider": { "$type": "color", "$value": "#e6e4da", "$description": "1px subtle table and attribute row divider" },
+      "treeCard": { "$type": "color", "$value": "#b6c9ba", "$description": "1px sage border on default schema tree cards" },
+      "evidenceRule": { "$type": "color", "$value": "#bccbb8", "$description": "2px left vertical rule on source blockquotes" },
+      "selectedCopper": { "$type": "color", "$value": "#b18a51", "$description": "2px oxidized-copper border on selected tree cards" },
+      "focusRing": { "$type": "color", "$value": "#b5775066", "$description": "3px focus-visible outline color" }
+    },
+    "brand": {
+      "celadon": { "$type": "color", "$value": "#296b68", "$description": "Primary active pill and CTA celadon teal (6.18:1 with white)" },
+      "celadonSoft": { "$type": "color", "$value": "#e9f0e9", "$description": "Soft celadon badge and tree card header tint" },
+      "copperAccent": { "$type": "color", "$value": "#b57750", "$description": "Large 28px+ KPI numerals and accent highlights" }
+    },
+    "ontology": {
+      "entity": { "$type": "color", "$value": "#4d8d87", "$description": "Circle marker for entity types (3.75:1 UI contrast)" },
+      "relation": { "$type": "color", "$value": "#bd865b", "$description": "45-deg diamond marker for relation types (3.05:1 UI contrast)" },
+      "attribute": { "$type": "color", "$value": "#8588aa", "$description": "2px rounded-square marker for data attributes (3.36:1 UI contrast)" },
+      "metric": { "$type": "color", "$value": "#8a9264", "$description": "Circle marker for parameter metrics (3.22:1 UI contrast)" },
+      "edgeExplicit": { "$type": "color", "$value": "#a57551", "$description": "Solid stroke for explicit allowed relations" },
+      "edgeInherited": { "$type": "color", "$value": "#a8a197", "$description": "Dashed stroke for parent-inherited relations" }
+    },
+    "status": {
+      "verifiedText": { "$type": "color", "$value": "#25634d" },
+      "verifiedBg": { "$type": "color", "$value": "#edf5f0" },
+      "reviewText": { "$type": "color", "$value": "#8f5b14" },
+      "reviewBg": { "$type": "color", "$value": "#fcf6ea" },
+      "conflictText": { "$type": "color", "$value": "#a64438" },
+      "conflictBg": { "$type": "color", "$value": "#fdf3f1" },
+      "inferredText": { "$type": "color", "$value": "#3f5878" },
+      "inferredBg": { "$type": "color", "$value": "#eef2f6" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "serif": { "$type": "fontFamily", "$value": ["Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "serif"] },
+      "numeral": { "$type": "fontFamily", "$value": ["Georgia", "Source Serif 4", "Times New Roman", "serif"] },
+      "sans": { "$type": "fontFamily", "$value": ["PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "system-ui", "sans-serif"] },
+      "mono": { "$type": "fontFamily", "$value": ["SFMono-Regular", "Cascadia Code", "Consolas", "monospace"] }
+    }
+  },
+  "dimension": {
+    "radius": {
+      "xs": { "$type": "dimension", "$value": "5px" },
+      "control": { "$type": "dimension", "$value": "9px" },
+      "inner": { "$type": "dimension", "$value": "12px" },
+      "panel": { "$type": "dimension", "$value": "15px" },
+      "stage": { "$type": "dimension", "$value": "17px" },
+      "pill": { "$type": "dimension", "$value": "999px" }
+    },
+    "grid": {
+      "dotSpacing": { "$type": "dimension", "$value": "22px" },
+      "dotRadius": { "$type": "dimension", "$value": "0.65px" }
+    }
+  }
+}

@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -12,10 +13,18 @@ import sys
 MARKER = '<!-- frontend-taste:v1 -->'
 DEFAULT_REPO = 'Azhi-ss/frontend-taste'
 MAX_BYTES = 128 * 1024
+SHARED_SECTIONS = (
+    '## 个人审美底座', '## 交互与动效品味',
+    '## 响应式与可访问性', '## 验收清单',
+)
 REQUIRED_SECTIONS = (
     '## 个人审美底座', '## Comic 风格主题', '## 交互与动效品味',
     '## 响应式与可访问性', '## 验收清单',
 )
+THEME_HEADINGS = {
+    'DESIGN.md': '## Comic 风格主题',
+    'themes/scholarly-atlas.md': '## Scholarly Atlas 风格主题',
+}
 REQUIRED_FRONTMATTER = (
     'version:', 'name:', 'slug:', 'tags:', 'colors:',
     'typography:', 'radius:', 'motion:',
@@ -25,6 +34,8 @@ COMPONENT_EXTENSIONS = {'.md', '.css', '.html', '.js', '.jsx', '.ts', '.tsx', '.
 COMPONENT_IMPLEMENTATIONS = {'.css', '.html', '.js', '.jsx', '.ts', '.tsx', '.svg'}
 COMPONENT_PATH = re.compile(
     r'components/([a-z0-9][a-z0-9-]*)/([A-Za-z0-9][A-Za-z0-9_.-]*)')
+THEME_PATH = re.compile(r'themes/([a-z0-9][a-z0-9-]*)\.md')
+TOKEN_PATH = re.compile(r'tokens/([a-z0-9][a-z0-9-]*)\.dtcg\.json')
 SECRET_PATTERNS = (
     re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}'),
     re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----'),
@@ -36,26 +47,30 @@ class PublishError(RuntimeError):
     pass
 
 
-def validate_style(text):
+def validate_style(text, label='DESIGN.md', theme_heading=None):
     if not text or MARKER not in text:
-        raise PublishError('DESIGN.md is missing the frontend-taste:v1 marker')
+        raise PublishError(label + ' is missing the frontend-taste:v1 marker')
     if not text.startswith('---\n') or '\n---\n' not in text:
-        raise PublishError('DESIGN.md requires YAML front matter')
+        raise PublishError(label + ' requires YAML front matter')
     frontmatter = text[4:].split('\n---\n', 1)[0]
     missing_keys = [key for key in REQUIRED_FRONTMATTER if key not in frontmatter]
     if missing_keys:
-        raise PublishError('DESIGN.md front matter is missing: ' + ', '.join(missing_keys))
+        raise PublishError(label + ' front matter is missing: ' + ', '.join(missing_keys))
     if len(text.encode('utf-8')) > MAX_BYTES:
-        raise PublishError('DESIGN.md exceeds 128 KiB; keep the canonical file focused')
+        raise PublishError(label + ' exceeds 128 KiB; keep the canonical file focused')
     if len(text.splitlines()) > 240:
-        raise PublishError('DESIGN.md exceeds 240 lines; disclose implementation detail elsewhere')
-    missing = [heading for heading in REQUIRED_SECTIONS if heading not in text]
+        raise PublishError(label + ' exceeds 240 lines; disclose implementation detail elsewhere')
+    expected_theme = theme_heading or THEME_HEADINGS.get(label)
+    required = SHARED_SECTIONS + ((expected_theme,) if expected_theme else ())
+    missing = [heading for heading in required if heading not in text]
+    if not expected_theme and not re.search(r'^## .+风格主题$', text, re.MULTILINE):
+        missing.append('## <Theme> 风格主题')
     if missing:
-        raise PublishError('DESIGN.md is missing sections: ' + ', '.join(missing))
+        raise PublishError(label + ' is missing sections: ' + ', '.join(missing))
     if re.search(r'(?:/Users/|/home/)[^/\s]+', text):
-        raise PublishError('DESIGN.md contains a machine-specific home directory')
+        raise PublishError(label + ' contains a machine-specific home directory')
     if any(pattern.search(text) for pattern in SECRET_PATTERNS):
-        raise PublishError('DESIGN.md appears to contain a credential')
+        raise PublishError(label + ' appears to contain a credential')
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
@@ -72,8 +87,7 @@ def validate_component_text(text, label):
 
 def status_paths(status):
     entries = status.split('\x00')
-    paths = []
-    index = 0
+    paths, index = [], 0
     while index < len(entries):
         entry = entries[index]
         if not entry:
@@ -91,14 +105,62 @@ def status_paths(status):
 def component_modules(paths):
     modules = set()
     for value in paths:
-        if value in ('DESIGN.md', 'components/README.md'):
+        if value in ('DESIGN.md', 'components/README.md', 'themes/README.md'):
+            continue
+        if THEME_PATH.fullmatch(value) or TOKEN_PATH.fullmatch(value):
             continue
         match = COMPONENT_PATH.fullmatch(value)
         if not match or Path(value).suffix not in COMPONENT_EXTENSIONS:
-            raise PublishError('only DESIGN.md and flat, supported component modules may be published: '
-                               + value)
+            raise PublishError(
+                'only DESIGN.md, themes/*, tokens/*.dtcg.json, and flat component modules may be published: '
+                + value)
         modules.add(match.group(1))
     return sorted(modules)
+
+
+def validate_themes(directory):
+    themes_dir = directory / 'themes'
+    theme_names = []
+    if themes_dir.exists():
+        if not themes_dir.is_dir():
+            raise PublishError('themes must be a directory')
+        index_file = themes_dir / 'README.md'
+        if not index_file.is_file():
+            raise PublishError('themes/README.md is required as the theme index')
+        index_text = index_file.read_text(encoding='utf-8')
+        validate_component_text(index_text, 'themes/README.md')
+        for item in sorted(themes_dir.iterdir()):
+            if item.name == 'README.md':
+                continue
+            if not item.is_file():
+                raise PublishError('themes must remain flat: ' + item.name)
+            relative = item.relative_to(directory).as_posix()
+            match = THEME_PATH.fullmatch(relative)
+            if not match:
+                raise PublishError('invalid theme file name: ' + relative)
+            if '({})'.format(item.name) not in index_text:
+                raise PublishError('theme is missing from themes/README.md: ' + item.name)
+            validate_style(item.read_text(encoding='utf-8'), relative)
+            theme_names.append(match.group(1))
+    tokens_dir = directory / 'tokens'
+    if tokens_dir.exists():
+        if not tokens_dir.is_dir():
+            raise PublishError('tokens must be a directory')
+        for item in sorted(tokens_dir.iterdir()):
+            if not item.is_file():
+                raise PublishError('tokens must remain flat: ' + item.name)
+            relative = item.relative_to(directory).as_posix()
+            if not TOKEN_PATH.fullmatch(relative):
+                raise PublishError('invalid token file name: ' + relative)
+            raw = item.read_text(encoding='utf-8')
+            validate_component_text(raw, relative)
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError as error:
+                raise PublishError(relative + ' is not valid JSON') from error
+            if not isinstance(parsed, dict):
+                raise PublishError(relative + ' must contain a JSON object')
+    return theme_names
 
 
 def validate_components(directory):
@@ -142,8 +204,7 @@ def validate_components(directory):
 
 
 def run(args, cwd=None, capture=True, strip=True):
-    result = subprocess.run(args, cwd=cwd, check=False, text=True,
-                            capture_output=capture)
+    result = subprocess.run(args, cwd=cwd, check=False, text=True, capture_output=capture)
     if result.returncode:
         detail = ((result.stderr or '') + (result.stdout or '')).strip()
         raise PublishError('command failed: {}\n{}'.format(' '.join(args), detail))
@@ -198,14 +259,15 @@ def publish(directory, repo, message, reviewed):
     if not changed:
         return 'No design or component changes; nothing to publish.'
     component_modules(changed)
+    themes = validate_themes(directory)
     modules = validate_components(directory)
     git(directory, 'diff', '--check', '--', *changed)
     git(directory, 'add', '--', *changed)
     git(directory, 'commit', '-m', message, '--', *changed)
     git(directory, 'push', 'origin', 'main')
     commit = git(directory, 'rev-parse', 'HEAD')
-    return 'published commit={} content_sha256={} components={}'.format(
-        commit, digest, ','.join(modules) or '-')
+    return 'published commit={} content_sha256={} themes={} components={}'.format(
+        commit, digest, ','.join(['comic'] + themes), ','.join(modules) or '-')
 
 
 def default_repo_dir():
@@ -235,8 +297,10 @@ def main(argv=None):
         elif args.action == 'check':
             checked_repo(directory, args.repo)
             digest = validate_style((directory / 'DESIGN.md').read_text(encoding='utf-8'))
+            themes = validate_themes(directory)
             modules = validate_components(directory)
             print('DESIGN.md valid; content_sha256=' + digest)
+            print('themes=' + ','.join(['comic'] + themes))
             print('components=' + (','.join(modules) or '-'))
         else:
             print(publish(directory, args.repo, args.message, args.reviewed))

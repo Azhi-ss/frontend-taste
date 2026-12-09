@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the user's canonical frontend taste into the agent's context."""
+"""Fetch the user's canonical frontend taste or named theme into the agent's context."""
 
 import argparse
 import base64
@@ -16,6 +16,11 @@ from urllib.parse import quote
 MARKER = '<!-- frontend-taste:v1 -->'
 MAX_BYTES = 128 * 1024
 DEFAULT_REPO = 'Azhi-ss/frontend-taste'
+THEME_PATHS = {
+    'comic': 'DESIGN.md',
+    'scholarly-atlas': 'themes/scholarly-atlas.md',
+    'atlas': 'themes/scholarly-atlas.md',
+}
 
 
 class TasteError(RuntimeError):
@@ -26,17 +31,44 @@ class CacheMissError(TasteError):
     pass
 
 
+def resolve_target_path(path_arg, theme_arg):
+    if theme_arg:
+        key = theme_arg.strip().lower()
+        if key not in THEME_PATHS:
+            raise TasteError(
+                'unknown theme {!r}; supported: comic, scholarly-atlas (atlas)'.format(theme_arg))
+        resolved = THEME_PATHS[key]
+        if path_arg is not None and path_arg != resolved:
+            raise TasteError('--theme cannot be combined with a conflicting --path')
+        return resolved
+    if path_arg is not None:
+        return path_arg
+    return os.environ.get('FRONTEND_TASTE_PATH', 'DESIGN.md')
+
+
 def validate_style(text, path='DESIGN.md'):
-    is_component = path == 'components/README.md' or bool(re.fullmatch(
-        r'components/[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', path))
+    is_auxiliary = (
+        path in ('components/README.md', 'themes/README.md')
+        or bool(re.fullmatch(
+            r'components/[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', path))
+        or bool(re.fullmatch(r'tokens/[a-z0-9][a-z0-9-]*\.dtcg\.json', path))
+    )
     if not text:
         raise TasteError(path + ' is empty')
-    if not is_component and MARKER not in text:
-        raise TasteError(path + ' is missing the frontend-taste:v1 marker')
     if '\x00' in text:
         raise TasteError(path + ' contains a NUL byte')
     if len(text.encode('utf-8')) > MAX_BYTES:
         raise TasteError(path + ' exceeds the 128 KiB context budget')
+    if path.endswith('.json'):
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError as error:
+            raise TasteError(path + ' is not valid JSON') from error
+        if not isinstance(parsed, dict):
+            raise TasteError(path + ' must contain a JSON object')
+        return text
+    if not is_auxiliary and MARKER not in text:
+        raise TasteError(path + ' is missing the frontend-taste:v1 marker')
     return text
 
 
@@ -199,7 +231,10 @@ def render(text, metadata, status, warning=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', default=os.environ.get('FRONTEND_TASTE_REPO', DEFAULT_REPO))
-    parser.add_argument('--path', default=os.environ.get('FRONTEND_TASTE_PATH', 'DESIGN.md'))
+    parser.add_argument('--theme', default=os.environ.get('FRONTEND_TASTE_THEME'),
+                        help='named visual theme: comic (default) or scholarly-atlas (atlas)')
+    parser.add_argument('--path', default=None,
+                        help='repository-relative file path (DESIGN.md, themes/*, components/*)')
     parser.add_argument('--ref', default=os.environ.get('FRONTEND_TASTE_REF', 'main'))
     parser.add_argument('--require-live', action='store_true',
                         help='fail instead of using a previously verified cache or local checkout')
@@ -212,7 +247,8 @@ def main(argv=None):
                             / 'frontend-taste')))
     args = parser.parse_args(argv)
     try:
-        repo, path = valid_repo(args.repo), valid_path(args.path)
+        resolved_path = resolve_target_path(args.path, args.theme)
+        repo, path = valid_repo(args.repo), valid_path(resolved_path)
         try:
             text, metadata = fetch_live(repo, path, args.ref)
             save_cache(args.cache_dir, text, metadata)

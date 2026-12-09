@@ -1,49 +1,43 @@
 ---
 name: frontend-taste-publish
-description: Save and publish updates to the user's personal frontend aesthetic taste, Comic visual style, and reusable component modules. Use when the user asks to summarize a finished UI's style, save a component, update/upload/sync/push their frontend-taste GitHub repository, or turn a design into reusable preferences (整理风格、保存组件、上传风格、更新个人审美). Not for ordinary UI implementation without a save/upload request.
+description: Save and publish updates to the user's personal frontend aesthetic taste, visual themes (Comic and Scholarly Atlas), DTCG design tokens, and reusable component modules. Use when the user asks to summarize a finished UI's style, save a theme or component, update/upload/sync/push their frontend-taste GitHub repository, or turn a design into reusable preferences (整理风格、沉淀主题、保存组件、上传风格、更新个人审美). Not for ordinary UI implementation without a save/upload request.
 ---
 
 # Frontend Taste Publish
 
-从真实实现和用户反馈中提炼可复用的个人审美、Comic 主题细节与组件模块，发布 `DESIGN.md` 与经过审查的 `components/`。本 Skill 的调用本身就是上传授权；普通前端任务结束后不要自动推送。
+从真实实现和用户反馈中提炼可复用的个人审美底座、视觉主题（`comic` / `scholarly-atlas`）、DTCG Tokens 与组件模块，校验后发布至 `frontend-taste` 仓库。普通前端实现任务结束后不要自动推送。
 
 ## 步骤
 
-1. **确认证据。** 阅读最终实现、相关样式和截图，并纳入用户对成品的明确评价。规范稿与实现冲突时以实现为准。
+1. **确认设计证据**：核对最终实现代码、样式变量、对比度与视觉稿，纳入用户明确确认的审美决策；规范稿与实现冲突时以实现为准。
 
-2. 将 `<skill-dir>` 解析为本 SKILL.md 所在目录，同步独立仓库：
+2. **同步本地仓库**（将 `<skill-dir>` 解析为本 `SKILL.md` 所在目录；若当前环境仅托管单文件 `SKILL.md`，回退至 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/skills/frontend-taste-publish`）：
 
    ```bash
    python3 "<skill-dir>/scripts/publish.py" sync
    ```
 
-   默认目录是 `~/Projects/frontend-taste`，可用 `FRONTEND_TASTE_DIR` 覆盖；默认远端是 `Azhi-ss/frontend-taste`，可用 `FRONTEND_TASTE_REPO` 覆盖。
+3. **先读现有规范，再按职责分层归档**：
+   - 跨所有皮肤通用的构图秩序、行宽尺度、反套路禁令与无障碍规则 → 更新 `DESIGN.md`（及对应主题）的「个人审美底座」「交互与动效品味」「响应式与可访问性」。
+   - `Comic` 主题色板、墨线与硬阴影规则 → 更新 `DESIGN.md` 的 YAML front matter 与「Comic 风格主题」。
+   - `Scholarly Atlas` 或新并列主题的色板、衬线混排与领域图谱契约 → 更新 `themes/<slug>.md`、`themes/README.md` 索引及可选的 `tokens/<slug>.dtcg.json`。
+   - 小型可复用组件 → 新建或更新 `components/<slug>/`（含 `README.md` 与最小 HTML/CSS 参考实现），并登记到 `components/README.md`。
+   - 具体项目的业务路由、接口与私有数据留在原项目内，不写入风格仓库。
 
-3. **先读现有文件，再按两层 + 组件职责归类：**
-   - 跨皮肤、跨页面形态成立的排版、留白、反套路与交互原则 → 更新 `DESIGN.md` 的「个人审美底座」与「交互与动效品味」。
-   - 漫画色彩、墨线、硬阴影、纹理与贴纸点缀规则 → 更新 `DESIGN.md` front matter tokens 与「Comic 风格主题」。
-   - 可复用组件 → 新建或更新 `components/<slug>/`，并更新 `components/README.md` 索引。
-   - 具体项目的页面骨架、业务 API、文案与产品专属领域逻辑 → 留在原项目，不写入个人设计库。
-
-4. **组件保持小型参考模块。** 优先一份 HTML/CSS 或最小框架实现，并配 `README.md`，包含“使用场景、设计 Tokens、可访问性、参考实现”。组件消费 `--design-*` 语义变量，覆盖长文本、窄屏、reduced-motion 与 forced-colors；不粘贴整份项目代码，不写机器路径、凭证或私有业务数据。
-
-5. 校验并审查完整差异：
+4. **执行自动化校验与完整 diff 审查**：
 
    ```bash
    python3 "<skill-dir>/scripts/publish.py" check
-   git -C "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}" diff -- DESIGN.md components
+   python3 -m unittest discover -s "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/tests" -v
+   git -C "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}" diff -- DESIGN.md themes tokens components
    ```
 
-   若当前就在完整仓库中，同时运行 `python3 -m unittest discover -s tests -v`。差异只能包含预期的 `DESIGN.md` 与组件模块变化；若为空则停止，不制造空提交。
+   确保所有主题包含 `<!-- frontend-taste:v1 -->` 与完整必需章节，组件消费 `--design-*` 语义变量并覆盖 `prefers-reduced-motion` 与 `forced-colors`。
 
-6. 确认 diff 后发布：
+5. **确认无误后发布**：
 
    ```bash
    python3 "<skill-dir>/scripts/publish.py" publish --reviewed --message "Update frontend taste: <本次变化>"
    ```
 
-   发布脚本会再次验证远端、分支、内容、模块索引与文件范围，只提交已审查的设计资产。
-
-7. 返回仓库 URL、远端 commit、DESIGN 的 `content_sha256` 和组件模块名。若 push 失败，区分“本地已提交”和“远端已更新”，不得把前者说成后者。
-
-完成判据：GitHub `main` 包含预期的 DESIGN 与组件模块，本地与远端 commit 一致，模块可被 inject 按需读取。
+6. **汇报结果**：返回仓库 URL、最新远端 commit、`DESIGN.md` 及更新主题的 `content_sha256`、主题列表与组件模块名；若远端推送受阻，明确区分「本地已提交」与「远端已更新」。
