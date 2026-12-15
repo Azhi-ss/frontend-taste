@@ -1,11 +1,11 @@
 ---
 name: frontend-taste-publish
-description: Save and publish updates to the user's personal frontend aesthetic taste, visual themes (Comic and Scholarly Atlas), DTCG design tokens, and reusable component modules. Use when the user asks to summarize a finished UI's style, save a theme or component, update/upload/sync/push their frontend-taste GitHub repository, or turn a design into reusable preferences (整理风格、沉淀主题、保存组件、上传风格、更新个人审美). Not for ordinary UI implementation without a save/upload request.
+description: Save and publish updates to the user's personal frontend aesthetic taste, visual themes (Comic, Cupertino Tonal, and Scholarly Atlas), DTCG design tokens, and reusable component modules. Use when the user asks to summarize a finished UI's style, save a theme or component, update/upload/sync/push their frontend-taste GitHub repository, or turn a design into reusable preferences (整理风格、沉淀主题、保存组件、上传风格、更新个人审美). Not for ordinary UI implementation without a save/upload request.
 ---
 
 # Frontend Taste Publish
 
-从真实实现和用户反馈中提炼可复用的个人审美底座、视觉主题（`comic` / `scholarly-atlas`）、DTCG Tokens 与组件模块，校验后发布至 `frontend-taste` 仓库。普通前端实现任务结束后不要自动推送。
+从真实实现和用户反馈中提炼可复用的个人审美底座、视觉主题（`comic` / `cupertino-tonal` / `scholarly-atlas`）、DTCG Tokens 与组件模块，校验后发布至 `frontend-taste` 仓库。普通前端实现任务结束后不要自动推送。
 
 ## 步骤
 
@@ -20,7 +20,7 @@ description: Save and publish updates to the user's personal frontend aesthetic 
 3. **先读现有规范，再按职责分层归档**：
    - 跨所有皮肤通用的构图秩序、行宽尺度、反套路禁令与无障碍规则 → 更新 `DESIGN.md`（及对应主题）的「个人审美底座」「交互与动效品味」「响应式与可访问性」。
    - `Comic` 主题色板、墨线与硬阴影规则 → 更新 `DESIGN.md` 的 YAML front matter 与「Comic 风格主题」。
-   - `Scholarly Atlas` 或新并列主题的色板、衬线混排与领域图谱契约 → 更新 `themes/<slug>.md`、`themes/README.md` 索引及可选的 `tokens/<slug>.dtcg.json`。
+   - `Cupertino Tonal`、`Scholarly Atlas` 或新并列主题的色板、字体层级与交互契约 → 更新 `themes/<slug>.md`、`themes/README.md` 索引及可选的 `tokens/<slug>.dtcg.json`。
    - 小型可复用组件 → 新建或更新 `components/<slug>/`（含 `README.md` 与最小 HTML/CSS 参考实现），并登记到 `components/README.md`。
    - 具体项目的业务路由、接口与私有数据留在原项目内，不写入风格仓库。
 

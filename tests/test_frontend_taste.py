@@ -53,7 +53,8 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
         for expected in (
-            'version: "2.3"',
+            'version: "2.4"',
+            'cupertino-tonal',
             'scholarly-atlas',
             'divider: "#dfd8ec"',
             'divider: "1px solid #dfd8ec"',
@@ -77,11 +78,31 @@ class CanonicalStyleTests(unittest.TestCase):
         atlas_text = atlas_path.read_text(encoding='utf-8')
         self.assertEqual(publish.validate_style(atlas_text, 'themes/scholarly-atlas.md'), hashlib.sha256(atlas_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
-        self.assertEqual(publish.validate_themes(ROOT), ['scholarly-atlas'])
+        self.assertEqual(publish.validate_themes(ROOT), ['cupertino-tonal', 'scholarly-atlas'])
         for expected in ('slug: "scholarly-atlas"', 'canvas: "#f4f1ea"', 'secondary: "#5c6b66"', 'copperInk: "#965c39"', 'Noto Serif SC', '## Scholarly Atlas 风格主题'):
             self.assertIn(expected, atlas_text)
         token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(token_text, 'tokens/scholarly-atlas.dtcg.json'), token_text)
+
+    def test_cupertino_tonal_theme_and_dtcg_tokens_are_valid(self):
+        clean_path = ROOT / 'themes' / 'cupertino-tonal.md'
+        clean_text = clean_path.read_text(encoding='utf-8')
+        self.assertEqual(
+            publish.validate_style(clean_text, 'themes/cupertino-tonal.md'),
+            hashlib.sha256(clean_text.encode()).hexdigest())
+        self.assertEqual(inject.validate_style(clean_text, 'themes/cupertino-tonal.md'), clean_text)
+        for expected in (
+            'slug: "cupertino-tonal"',
+            'canvas: "#f5f5f7"',
+            'secondary: "#6e6e73"',
+            'accent: "#0071e3"',
+            '## Cupertino Tonal 风格主题',
+            'isOnSurface',
+        ):
+            self.assertIn(expected, clean_text)
+        token_text = (ROOT / 'tokens' / 'cupertino-tonal.dtcg.json').read_text(encoding='utf-8')
+        self.assertEqual(
+            inject.validate_style(token_text, 'tokens/cupertino-tonal.dtcg.json'), token_text)
 
     def test_missing_required_section_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'sections'):
@@ -204,6 +225,9 @@ class InjectTests(unittest.TestCase):
         self.assertEqual(inject.resolve_target_path(None, 'comic'), 'DESIGN.md')
         self.assertEqual(inject.resolve_target_path(None, 'atlas'), 'themes/scholarly-atlas.md')
         self.assertEqual(inject.resolve_target_path(None, 'scholarly-atlas'), 'themes/scholarly-atlas.md')
+        self.assertEqual(inject.resolve_target_path(None, 'clean'), 'themes/cupertino-tonal.md')
+        self.assertEqual(inject.resolve_target_path(None, 'cupertino'), 'themes/cupertino-tonal.md')
+        self.assertEqual(inject.resolve_target_path(None, 'cupertino-tonal'), 'themes/cupertino-tonal.md')
         with self.assertRaisesRegex(inject.TasteError, 'unknown theme'):
             inject.resolve_target_path(None, 'cyberpunk')
         with self.assertRaisesRegex(inject.TasteError, 'conflicting --path'):
@@ -253,7 +277,7 @@ class ComponentTests(unittest.TestCase):
         return module
 
     def test_repository_components_are_valid(self):
-        self.assertEqual(publish.validate_components(ROOT), ['bubble', 'evidence-card', 'tree-card'])
+        self.assertEqual(publish.validate_components(ROOT), ['bubble', 'evidence-card', 'tonal-panel', 'tree-card'])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
         self.assertNotIn('scaleX(-1)', bubble_css)
         self.assertNotIn('rotate(45deg)', bubble_css)

@@ -1,0 +1,325 @@
+/* Tonal Panel, 10px Precision Controls & De-noised Status Table (v2.4 Cupertino Tonal). */
+.ft-tonal-shell {
+  background: var(--design-canvas, #f5f5f7);
+  color: var(--design-text-primary, #1d1d1f);
+  font-family: var(
+    --design-font-sans,
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Inter",
+    "PingFang SC",
+    system-ui,
+    sans-serif
+  );
+}
+
+/* L1 Main White Stage (20px, zero border, zero shadow) */
+.ft-tonal-stage {
+  padding: var(--design-space-7, 32px);
+  border: 0;
+  border-radius: var(--design-radius-panel, 20px);
+  background: var(--design-surface, #ffffff);
+}
+
+/* L2 Recessed Tonal Well / KPI / Drawer (14px, flips back to #f5f5f7) */
+.ft-tonal-well {
+  padding: var(--design-space-4, 16px) var(--design-space-5, 20px);
+  border: 0;
+  border-radius: var(--design-radius-inner, 14px);
+  background: var(--design-subtle, #f5f5f7);
+}
+
+/* L3 Inner Card inside a Tonal Well (10px, flips back to #ffffff) */
+.ft-tonal-card {
+  padding: var(--design-space-3, 12px) var(--design-space-4, 16px);
+  border: 0;
+  border-radius: var(--design-radius-control, 10px);
+  background: var(--design-surface, #ffffff);
+  max-inline-size: 65ch;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Overlay (Floating Menu / Command Palette ONLY) */
+.ft-tonal-overlay {
+  padding: var(--design-space-3, 12px);
+  border: 1px solid var(--design-overlay-ring, rgba(0, 0, 0, 0.06));
+  border-radius: var(--design-radius-inner, 14px);
+  background: var(--design-surface, #ffffff);
+  box-shadow: var(
+    --design-shadow-overlay,
+    0 12px 32px rgba(29, 29, 31, 0.1),
+    0 2px 6px rgba(29, 29, 31, 0.04)
+  );
+}
+
+/* Typography: 600 Weight Cap + CJK/Latin Tracking Isolation */
+.ft-tonal-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ft-tonal-subtitle {
+  margin: 4px 0 0;
+  max-inline-size: 65ch;
+  color: var(--design-text-secondary, #6e6e73);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.ft-tonal-kpi__label {
+  display: block;
+  color: var(--design-text-secondary, #6e6e73);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ft-tonal-kpi__value {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 10px Precision Controls & isOnSurface Bi-Directional Inversion */
+.ft-tonal-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--design-radius-control, 10px);
+  background: transparent;
+  color: var(--design-text-primary, #1d1d1f);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--design-motion-fast, 120ms);
+}
+.ft-tonal-nav-item:hover {
+  background: var(--design-recessed, #eaeaef);
+}
+.ft-tonal-nav-item[aria-current="page"],
+.ft-tonal-nav-item[aria-pressed="true"] {
+  background: var(--design-selected, #e8f2ff);
+  color: var(--design-accent-soft-ink, #0051a8);
+  font-weight: 600;
+}
+
+.ft-tonal-input {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--design-radius-control, 10px);
+  background: var(--design-subtle, #f5f5f7);
+  color: var(--design-text-primary, #1d1d1f);
+  font: inherit;
+  font-size: 13px;
+  transition: background var(--design-motion-fast, 120ms),
+    border-color var(--design-motion-fast, 120ms),
+    box-shadow var(--design-motion-fast, 120ms);
+}
+.ft-tonal-input::placeholder {
+  color: var(--design-text-disabled, #86868b);
+}
+/* isOnSurface: inputs placed inside #f5f5f7 wells or shell invert cleanly */
+.ft-tonal-well .ft-tonal-input {
+  background: var(--design-surface, #ffffff);
+}
+.ft-tonal-shell > aside .ft-tonal-input {
+  background: var(--design-recessed, #eaeaef);
+}
+.ft-tonal-input:focus-visible {
+  outline: none;
+  background: var(--design-surface, #ffffff);
+  border-color: var(--design-accent, #0071e3);
+  box-shadow: 0 0 0 3px var(--design-focus-ring, rgba(0, 113, 227, 0.24));
+}
+.ft-tonal-input[aria-invalid="true"] {
+  background: var(--design-error-bg, #feeceb);
+  border-color: rgba(201, 52, 43, 0.35);
+}
+
+.ft-tonal-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--design-radius-control, 10px);
+  background: var(--design-subtle, #f5f5f7);
+  gap: 2px;
+}
+.ft-tonal-segmented button {
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--design-text-secondary, #6e6e73);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ft-tonal-segmented button[aria-pressed="true"] {
+  background: var(--design-surface, #ffffff);
+  color: var(--design-text-primary, #1d1d1f);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.ft-tonal-btn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--design-radius-control, 10px);
+  background: var(--design-subtle, #f5f5f7);
+  color: var(--design-text-primary, #1d1d1f);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--design-motion-fast, 120ms);
+}
+.ft-tonal-well .ft-tonal-btn {
+  background: var(--design-surface, #ffffff);
+}
+.ft-tonal-btn:hover {
+  background: var(--design-recessed, #eaeaef);
+}
+.ft-tonal-btn[data-variant="primary"] {
+  background: var(--design-accent, #0071e3);
+  color: #ffffff;
+  font-weight: 600;
+}
+.ft-tonal-btn[data-variant="primary"]:hover {
+  background: #0077ed;
+}
+.ft-tonal-btn[data-variant="ghost"] {
+  background: transparent;
+  color: var(--design-text-secondary, #6e6e73);
+}
+.ft-tonal-btn:focus-visible,
+.ft-tonal-nav-item:focus-visible,
+.ft-tonal-segmented button:focus-visible {
+  outline: 2px solid var(--design-accent, #0071e3);
+  outline-offset: 2px;
+}
+
+/* De-noised Table & Status Rule ("Normal Muted, Exception Tinted") */
+.ft-tonal-table-wrap {
+  inline-size: 100%;
+  overflow-x: auto;
+}
+.ft-tonal-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.ft-tonal-table thead th {
+  padding: 10px 12px;
+  color: var(--design-text-secondary, #6e6e73);
+  font-size: 12px;
+  font-weight: 500;
+  border-block-end: 1px solid var(--design-divider, #efeff4);
+}
+.ft-tonal-table tbody td {
+  block-size: 46px;
+  padding: 0 12px;
+  border-block-end: 1px solid var(--design-divider, #efeff4);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ft-tonal-table tbody tr:hover,
+.ft-tonal-table tbody tr[data-active="true"] {
+  background: var(--design-row-hover, #f5f9ff);
+}
+
+/* Default status = Muted normal state (6px dot + plain gray text, ZERO pill fill) */
+.ft-tonal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--design-text-secondary, #6e6e73);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ft-tonal-status::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--design-muted-dot, #248a3d);
+}
+/* Active / Exception states get 6px soft tinted badges */
+.ft-tonal-status[data-status="running"],
+.ft-tonal-status[data-status="review"],
+.ft-tonal-status[data-status="failed"],
+.ft-tonal-status[data-status="gain"] {
+  padding: 2px 8px;
+  border-radius: var(--design-radius-xs, 6px);
+  font-weight: 600;
+}
+.ft-tonal-status[data-status="running"]::before,
+.ft-tonal-status[data-status="review"]::before,
+.ft-tonal-status[data-status="failed"]::before,
+.ft-tonal-status[data-status="gain"]::before {
+  display: none;
+}
+.ft-tonal-status[data-status="running"] {
+  background: var(--design-info-bg, #e8f2ff);
+  color: var(--design-accent-soft-ink, #0051a8);
+}
+.ft-tonal-status[data-status="review"] {
+  background: var(--design-warning-bg, #fff5e5);
+  color: var(--design-warning, #9e5e00);
+}
+.ft-tonal-status[data-status="failed"] {
+  background: var(--design-error-bg, #feeceb);
+  color: var(--design-error, #c9342b);
+}
+.ft-tonal-status[data-status="gain"] {
+  background: var(--design-success-bg, #eaf7ef);
+  color: var(--design-success, #1d7a46);
+}
+
+@media (max-width: 768px) {
+  .ft-tonal-stage {
+    padding: var(--design-space-5, 20px);
+    border-radius: var(--design-radius-inner, 14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-tonal-nav-item,
+  .ft-tonal-input,
+  .ft-tonal-btn {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ft-tonal-stage,
+  .ft-tonal-well,
+  .ft-tonal-card,
+  .ft-tonal-overlay,
+  .ft-tonal-input,
+  .ft-tonal-btn,
+  .ft-tonal-segmented {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .ft-tonal-nav-item[aria-current="page"],
+  .ft-tonal-segmented button[aria-pressed="true"],
+  .ft-tonal-btn[data-variant="primary"] {
+    border: 2px solid Highlight;
+  }
+}

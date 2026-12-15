@@ -20,6 +20,9 @@ THEME_PATHS = {
     'comic': 'DESIGN.md',
     'scholarly-atlas': 'themes/scholarly-atlas.md',
     'atlas': 'themes/scholarly-atlas.md',
+    'cupertino-tonal': 'themes/cupertino-tonal.md',
+    'cupertino': 'themes/cupertino-tonal.md',
+    'clean': 'themes/cupertino-tonal.md',
 }
 
 
@@ -36,7 +39,8 @@ def resolve_target_path(path_arg, theme_arg):
         key = theme_arg.strip().lower()
         if key not in THEME_PATHS:
             raise TasteError(
-                'unknown theme {!r}; supported: comic, scholarly-atlas (atlas)'.format(theme_arg))
+                'unknown theme {!r}; supported: comic, cupertino-tonal (clean), scholarly-atlas (atlas)'.format(
+                    theme_arg))
         resolved = THEME_PATHS[key]
         if path_arg is not None and path_arg != resolved:
             raise TasteError('--theme cannot be combined with a conflicting --path')

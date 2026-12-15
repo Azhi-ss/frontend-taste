@@ -24,6 +24,7 @@ REQUIRED_SECTIONS = (
 THEME_HEADINGS = {
     'DESIGN.md': '## Comic 风格主题',
     'themes/scholarly-atlas.md': '## Scholarly Atlas 风格主题',
+    'themes/cupertino-tonal.md': '## Cupertino Tonal 风格主题',
 }
 REQUIRED_FRONTMATTER = (
     'version:', 'name:', 'slug:', 'tags:', 'colors:',

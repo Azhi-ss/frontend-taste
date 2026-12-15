@@ -9,6 +9,7 @@
 | [Bubble](bubble/) | `comic` | HTML + CSS | 消息、状态说明、轻量提醒、带代码内容的漫画气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
 | [Tree Card](tree-card/) | `scholarly-atlas` | HTML + CSS | 几何+色彩双编码本体语义微标、结构化继承属性树卡片、显式/继承实虚连线图例 | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
 | [Evidence Card](evidence-card/) | `scholarly-atlas` | HTML + CSS | AI 抽取问答溯源卡片、标准原文引用块、矿物语义状态胶囊与低噪知识表格行 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
+| [Tonal Panel](tonal-panel/) | `cupertino-tonal` | HTML + CSS | 双向无框色阶舞台与内嵌槽、`isOnSurface` 反色输入框、`10px` 分段控制器及「正常态静音」数据表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
 
 ## 模块契约
 

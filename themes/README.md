@@ -8,12 +8,18 @@
 | --- | --- | --- | --- | --- |
 | `comic`（默认） | [DESIGN.md](../DESIGN.md) | YAML front matter | 个人效率工具、创意应用、轻量看板、对话产品 | [Bubble](../components/bubble/) |
 | `scholarly-atlas`（别名 `atlas`） | [scholarly-atlas.md](scholarly-atlas.md) | [scholarly-atlas.dtcg.json](../tokens/scholarly-atlas.dtcg.json) | 知识图谱、工业本体工作台、AI4S 科研平台、严肃政企 B 端交付 | [Tree Card](../components/tree-card/) · [Evidence Card](../components/evidence-card/) |
+| `cupertino-tonal`（别名 `clean` / `cupertino`） | [cupertino-tonal.md](cupertino-tonal.md) | [cupertino-tonal.dtcg.json](../tokens/cupertino-tonal.dtcg.json) | 现代 AI 原生产品、通用 SaaS 控制台、macOS 质感效率工具、极简纯净官网 | [Tonal Panel](../components/tonal-panel/) |
 
 ## 按需注入命令
 
 ```bash
 # 默认加载 Comic 主题（DESIGN.md）
 python3 skills/frontend-taste-inject/scripts/inject.py
+
+# 切换加载 Cupertino Tonal 纯净冷灰无框色阶主题
+python3 skills/frontend-taste-inject/scripts/inject.py --theme cupertino-tonal
+# 或简写：
+python3 skills/frontend-taste-inject/scripts/inject.py --theme clean
 
 # 切换加载 Scholarly Atlas 温润博物图谱主题
 python3 skills/frontend-taste-inject/scripts/inject.py --theme scholarly-atlas
