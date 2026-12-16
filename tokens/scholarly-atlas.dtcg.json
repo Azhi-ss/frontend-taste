@@ -1,5 +1,5 @@
 {
-  "$description": "Scholarly Atlas v1.0 (frontend-taste v2.3) W3C DTCG 2025.10 Design Tokens",
+  "$description": "Scholarly Atlas v2.5 (frontend-taste v2.5) W3C DTCG 2025.10 Design Tokens",
   "color": {
     "surface": {
       "paper": { "$type": "color", "$value": "#f4f1ea", "$description": "Warm oatmeal archival paper canvas" },
@@ -9,6 +9,7 @@
       "tableHeader": { "$type": "color", "$value": "#f5f3ec", "$description": "Low-noise warm stone table header fill" },
       "input": { "$type": "color", "$value": "#f7f6ef", "$description": "Search and form field background" },
       "promptBubble": { "$type": "color", "$value": "#efece2", "$description": "User query bubble in extraction studio" },
+      "copperTint": { "$type": "color", "$value": "#f5ece0", "$description": "Selected tree card warm copper header tint" },
       "hover": { "$type": "color", "$value": "#edf3ed", "$description": "Celadon-tinted hover surface" },
       "selected": { "$type": "color", "$value": "#e4eee7", "$description": "Active catalog or table row fill" }
     },
@@ -16,28 +17,30 @@
       "primary": { "$type": "color", "$value": "#263b3a", "$description": "Pine-charcoal primary ink (10.52:1 AAA on paper)" },
       "secondary": { "$type": "color", "$value": "#5c6b66", "$description": "Calibrated dark sage secondary ink (4.96:1 AA on paper)" },
       "tertiary": { "$type": "color", "$value": "#74817c", "$description": "Non-text icons and decorative captions (>=3.6:1)" },
-      "copperInk": { "$type": "color", "$value": "#965c39", "$description": "Calibrated small-text copper eyebrow and section ink (4.79:1 AA)" }
+      "copperInk": { "$type": "color", "$value": "#965c39", "$description": "Calibrated small-text copper eyebrow and KPI ink (4.79:1-5.28:1 AA)" },
+      "attributeInk": { "$type": "color", "$value": "#5e6287", "$description": "Calibrated slate-violet ink for attribute KPI numerals and text (5.70:1 AA)" }
     },
     "border": {
       "hairline": { "$type": "color", "$value": "#dddcd2", "$description": "1px warm stone panel and control hairline" },
       "rowDivider": { "$type": "color", "$value": "#e6e4da", "$description": "1px subtle table and attribute row divider" },
       "treeCard": { "$type": "color", "$value": "#b6c9ba", "$description": "1px sage border on default schema tree cards" },
-      "evidenceRule": { "$type": "color", "$value": "#bccbb8", "$description": "2px left vertical rule on source blockquotes" },
+      "evidenceRule": { "$type": "color", "$value": "#b57750", "$description": "2px left vertical warm copper rule on source blockquotes" },
       "selectedCopper": { "$type": "color", "$value": "#b18a51", "$description": "2px oxidized-copper border on selected tree cards" },
-      "focusRing": { "$type": "color", "$value": "#b5775066", "$description": "3px focus-visible outline color" }
+      "focusRing": { "$type": "color", "$value": "rgba(181, 119, 80, 0.45)", "$description": "3px focus-visible outline color" }
     },
     "brand": {
       "celadon": { "$type": "color", "$value": "#296b68", "$description": "Primary active pill and CTA celadon teal (6.18:1 with white)" },
+      "celadonStrong": { "$type": "color", "$value": "#215855", "$description": "Primary CTA hover and tree header deep celadon ink" },
       "celadonSoft": { "$type": "color", "$value": "#e9f0e9", "$description": "Soft celadon badge and tree card header tint" },
-      "copperAccent": { "$type": "color", "$value": "#b57750", "$description": "Large 28px+ KPI numerals and accent highlights" }
+      "copperAccent": { "$type": "color", "$value": "#b57750", "$description": "2px accent borders and citation rule" }
     },
     "ontology": {
-      "entity": { "$type": "color", "$value": "#4d8d87", "$description": "Circle marker for entity types (3.75:1 UI contrast)" },
-      "relation": { "$type": "color", "$value": "#bd865b", "$description": "45-deg diamond marker for relation types (3.05:1 UI contrast)" },
-      "attribute": { "$type": "color", "$value": "#8588aa", "$description": "2px rounded-square marker for data attributes (3.36:1 UI contrast)" },
-      "metric": { "$type": "color", "$value": "#8a9264", "$description": "Circle marker for parameter metrics (3.22:1 UI contrast)" },
-      "edgeExplicit": { "$type": "color", "$value": "#a57551", "$description": "Solid stroke for explicit allowed relations" },
-      "edgeInherited": { "$type": "color", "$value": "#a8a197", "$description": "Dashed stroke for parent-inherited relations" }
+      "entity": { "$type": "color", "$value": "#4d8d87", "$description": "8x8px solid circle marker for entity types (3.75:1 UI contrast)" },
+      "relation": { "$type": "color", "$value": "#bd865b", "$description": "7x7px 45-deg solid diamond marker for relation types (3.05:1 UI contrast)" },
+      "attribute": { "$type": "color", "$value": "#8588aa", "$description": "8x8px 2px-radius solid square marker for data attributes (3.36:1 UI contrast)" },
+      "metric": { "$type": "color", "$value": "#8a9264", "$description": "9x9px 2px-stroke hollow ring marker for parameter metrics (3.22:1 UI contrast, orthogonal shape)" },
+      "edgeExplicit": { "$type": "color", "$value": "#a57551", "$description": "Solid stroke and port ring for explicit allowed relations" },
+      "edgeInherited": { "$type": "color", "$value": "#a8a197", "$description": "Dashed stroke and port ring for parent-inherited relations" }
     },
     "status": {
       "verifiedText": { "$type": "color", "$value": "#25634d" },

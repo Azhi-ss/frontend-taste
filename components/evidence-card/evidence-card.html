@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Card &amp; Knowledge Table · Scholarly Atlas Preview</title>
+  <title>Evidence Card &amp; Editorial Masthead v2.5 · Scholarly Atlas Preview</title>
   <link rel="stylesheet" href="evidence-card.css">
   <style>
     :root {
@@ -15,7 +15,10 @@
       --design-text-primary: #263b3a;
       --design-text-secondary: #5c6b66;
       --design-accent: #296b68;
+      --design-accent-strong: #215855;
+      --design-highlight: #b57750;
       --design-copper-ink: #965c39;
+      --design-attribute-ink: #5e6287;
     }
     body {
       margin: 0;
@@ -24,13 +27,14 @@
       color: var(--design-text-primary);
       font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     }
+    .wrap { max-inline-size: 1080px; margin-inline: auto; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 18px;
-      max-inline-size: 1080px;
     }
     .panel {
+      box-sizing: border-box;
       padding: 20px;
       border: 1px solid var(--design-divider);
       border-radius: 15px;
@@ -40,61 +44,94 @@
   </style>
 </head>
 <body>
-  <main class="grid">
-    <section class="panel" aria-label="表单与知识表格样例">
-      <div class="field">
-        <input class="ft-input" type="text" value="固溶温度 530°C" aria-invalid="true" aria-describedby="temp-err">
-        <p id="temp-err" class="ft-field-error">值域与上位类 float · °C（495~515°C）定义不一致</p>
+  <div class="wrap">
+    <header class="ft-atlas-masthead">
+      <div>
+        <span class="ft-atlas-eyebrow">ONTOLOGY ATLAS / V2.5</span>
+        <h1 class="ft-atlas-heading">铝合金热处理本体抽取与溯源工作台</h1>
       </div>
-
-      <div class="ft-table-wrap">
-        <table class="ft-atlas-table">
-          <thead>
-            <tr>
-              <th scope="col">ID</th>
-              <th scope="col">类型名称</th>
-              <th scope="col">所属模块</th>
-              <th scope="col">状态</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-active="true">
-              <td class="ft-atlas-table__id">ENT_042</td>
-              <td><span class="ft-chip__dot" aria-hidden="true"></span> 固溶时效工序</td>
-              <td>热处理工艺</td>
-              <td><span class="ft-status-pill" data-status="verified">✓ 已校验</span></td>
-            </tr>
-            <tr>
-              <td class="ft-atlas-table__id">REL_015</td>
-              <td><span class="ft-chip__dot" data-kind="relation" aria-hidden="true"></span> 控制指标</td>
-              <td>质量控制</td>
-              <td><span class="ft-status-pill" data-status="review">⚠ 待复核</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="ft-atlas-kpis" aria-label="本体规模指标">
+        <div class="ft-atlas-kpi">
+          <span class="ft-atlas-kpi__label">已入库实体类</span>
+          <strong class="ft-atlas-kpi__value">128</strong>
+        </div>
+        <div class="ft-atlas-kpi">
+          <span class="ft-atlas-kpi__label">显式约束关系</span>
+          <strong class="ft-atlas-kpi__value" data-tone="copper">342</strong>
+        </div>
+        <div class="ft-atlas-kpi">
+          <span class="ft-atlas-kpi__label">量化工艺参数</span>
+          <strong class="ft-atlas-kpi__value" data-tone="attribute">1,064</strong>
+        </div>
       </div>
-    </section>
+    </header>
 
-    <section class="panel" aria-label="AI抽取问答溯源样例">
-      <div class="ft-prompt-pill">6061-T6 固溶关键控制参数？</div>
-      <article class="ft-evidence-card">
-        <header class="ft-evidence-card__head">
-          <h2 class="ft-evidence-card__title">6061-T6 固溶参数抽取</h2>
-          <span class="ft-status-pill" data-status="verified">置信度 0.94</span>
-        </header>
-        <p class="ft-evidence-card__lead">根据标准提取关键工艺参数 <cite class="ft-citation">[GB/T 16923 §4.2]</cite>：</p>
-        <blockquote class="ft-evidence-quote">『固溶保温温度应控制在 495~515°C 范围，淬火转移时间 ≤ 15s，时效硬化达到 T6 状态。』</blockquote>
-        <div class="ft-chip-group">
-          <span class="ft-chip"><i class="ft-chip__dot" aria-hidden="true"></i>固溶温度 495~515°C</span>
-          <span class="ft-chip"><i class="ft-chip__dot" data-kind="relation" aria-hidden="true"></i>转移时间 ≤ 15s</span>
+    <main class="grid">
+      <section class="panel" aria-label="表单与知识表格样例">
+        <div class="field">
+          <input class="ft-input" type="text" value="固溶温度 530°C" aria-invalid="true" aria-describedby="temp-err">
+          <p id="temp-err" class="ft-field-error">值域与上位类 float · °C（495~515°C）定义不一致</p>
         </div>
-        <div class="ft-actions">
-          <button type="button" class="ft-btn" data-variant="primary">确认入库</button>
-          <button type="button" class="ft-btn">退回修订</button>
-          <button type="button" class="ft-btn" data-variant="danger-ghost">驳回</button>
+
+        <div class="ft-table-wrap">
+          <table class="ft-atlas-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">类型名称</th>
+                <th scope="col" data-align="num">置信度</th>
+                <th scope="col">状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-active="true">
+                <td class="ft-atlas-table__id">ENT_042</td>
+                <td><span class="ft-atlas-table__type"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>固溶时效工序</span></td>
+                <td data-align="num">0.98</td>
+                <td><span class="ft-status-pill" data-status="verified">✓ 已校验</span></td>
+              </tr>
+              <tr>
+                <td class="ft-atlas-table__id">REL_015</td>
+                <td><span class="ft-atlas-table__type"><i class="ft-marker" data-kind="relation" aria-hidden="true"></i>控制工艺窗口</span></td>
+                <td data-align="num">0.87</td>
+                <td><span class="ft-status-pill" data-status="review">⚠ 待复核</span></td>
+              </tr>
+              <tr>
+                <td class="ft-atlas-table__id">MET_108</td>
+                <td><span class="ft-atlas-table__type"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>淬火转移时间</span></td>
+                <td data-align="num">0.94</td>
+                <td><span class="ft-status-pill" data-status="inferred">↳ 继承推导</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </article>
-    </section>
-  </main>
+      </section>
+
+      <section class="panel" aria-label="AI抽取问答溯源样例">
+        <div class="ft-prompt-pill">6061-T6 固溶关键控制参数？</div>
+        <article class="ft-evidence-card">
+          <header class="ft-evidence-card__head">
+            <h2 class="ft-evidence-card__title">6061-T6 固溶参数抽取</h2>
+            <span class="ft-status-pill" data-status="verified">置信度 0.94</span>
+          </header>
+          <p class="ft-evidence-card__lead">根据国家标准条款提取两项关键工艺参数与边界阈值：</p>
+          <blockquote class="ft-evidence-quote" cite="urn:std:gbt:16923:section-4.2">
+            <p>『固溶保温温度应控制在 495~515°C 范围，淬火转移时间 ≤ 15s，时效硬化达到 T6 状态。』</p>
+            <footer>依据标准：<cite class="ft-citation">GB/T 16923 §4.2 · 铝合金固溶与时效规范</cite></footer>
+          </blockquote>
+          <div class="ft-chip-group">
+            <span class="ft-chip"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>固溶温度 495~515°C</span>
+            <span class="ft-chip"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>转移时间 ≤ 15s</span>
+            <span class="ft-chip"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>交付态 T6</span>
+          </div>
+          <div class="ft-actions">
+            <button type="button" class="ft-btn" data-variant="primary">确认入库</button>
+            <button type="button" class="ft-btn">退回修订</button>
+            <button type="button" class="ft-btn" data-variant="danger-ghost">驳回</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

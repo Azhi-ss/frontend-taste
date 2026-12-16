@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic Panel &amp; Tactile Kit v2.5 · Preview</title>
+  <link rel="stylesheet" href="./comic-panel.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-block-size: 100vb;
+      padding: clamp(18px, 4vw, 44px);
+      background-color: #fff5df;
+      background-image: radial-gradient(circle at 1px 1px, rgb(108 92 231 / 9%) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+    }
+    .shell { max-inline-size: 880px; margin-inline: auto; }
+    .head-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 16px;
+      align-items: start;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 14px; }
+    .mono { font-family: SFMono-Regular, Cascadia Code, Consolas, monospace; font-size: 12px; }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="ft-comic-panel">
+      <header class="ft-comic-panel__head">
+        <div>
+          <div class="head-title-row">
+            <h1 class="ft-comic-title">分镜导出工作台</h1>
+            <span class="ft-comic-sticker">v2.5 纸感校准</span>
+          </div>
+          <p class="ft-comic-subtitle">外框 2px 墨线配 6px 硬阴影定调，内层分区与表格退回 1px 浅紫灰弱边界零阴影。</p>
+        </div>
+        <button type="button" class="ft-comic-btn" data-variant="primary">导出画板 PNG</button>
+      </header>
+
+      <div class="toolbar">
+        <div class="ft-comic-tabs" role="tablist" aria-label="画板状态筛选">
+          <button type="button" role="tab" class="ft-comic-tab" aria-selected="true">全部画板 (12)</button>
+          <button type="button" role="tab" class="ft-comic-tab" aria-selected="false">待校色 (3)</button>
+          <button type="button" role="tab" class="ft-comic-tab" aria-selected="false">已定稿 (9)</button>
+        </div>
+        <button type="button" class="ft-comic-btn">批量重命名</button>
+      </div>
+
+      <section class="grid" aria-label="画板列表与参数设置">
+        <div class="ft-comic-table-wrap">
+          <table class="ft-comic-table">
+            <thead>
+              <tr>
+                <th scope="col">画板编号</th>
+                <th scope="col">章节标题</th>
+                <th scope="col">输出尺寸</th>
+                <th scope="col">校色状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">PAGE-01</td>
+                <td>序章 · 奶油纸与墨线</td>
+                <td>2480 × 3508 px</td>
+                <td>✓ 已定稿</td>
+              </tr>
+              <tr>
+                <td class="mono">PAGE-02</td>
+                <td>第一幕 · 单黄防撞测试</td>
+                <td>2480 × 3508 px</td>
+                <td>待补出血线</td>
+              </tr>
+              <tr>
+                <td class="mono">PAGE-03</td>
+                <td>第二幕 · 底座锚定物理</td>
+                <td>2480 × 3508 px</td>
+                <td>✓ 已定稿</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="ft-comic-zone" aria-label="导出预设配置">
+          <div class="ft-comic-field">
+            <label class="ft-comic-label" for="dpi-input">印刷分辨率（DPI）</label>
+            <input id="dpi-input" class="ft-comic-input" type="text" value="72 DPI（低于印刷底线）" aria-invalid="true" aria-describedby="dpi-err">
+            <p id="dpi-err" class="ft-comic-error">印刷导出需设为 300 或 600 DPI</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="ft-comic-btn" data-variant="accent">设为 300 DPI</button>
+            <button type="button" class="ft-comic-btn" data-variant="ghost">重置参数</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

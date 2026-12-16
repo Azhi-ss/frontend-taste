@@ -1,12 +1,15 @@
 # frontend-taste
 
-个人前端审美底座与三套并列视觉主题（`comic` + `cupertino-tonal` + `scholarly-atlas`）的单一事实来源（single source of truth），供不同 Agent 在设计和实现界面前按需加载。
+个人前端审美底座与三套并列视觉主题（`comic` + `cupertino-tonal` + `scholarly-atlas`，v2.5）的单一事实来源（single source of truth），供不同 Agent 在设计和实现界面前按需加载。
 
-- **共享底座与默认主题：** [DESIGN.md](DESIGN.md)，包含全局常驻的「通用个人审美底座」与默认的「Comic 风格主题」（奶油纸、深紫墨线、外重内轻与单黄防撞）。
+- **共享底座与默认主题：** [DESIGN.md](DESIGN.md)，包含全局常驻的「通用个人审美底座」与默认的「Comic v2.5 风格主题」（奶油纸、深紫矢量墨线、外重内轻、单黄防撞与底座锚定按压物理），配套 [tokens/comic.dtcg.json](tokens/comic.dtcg.json)。
 - **并列主题库：** [themes/](themes/README.md)
-  - **[Cupertino Tonal v1.0](themes/cupertino-tonal.md)**（别名 `clean` / `cupertino`）：融合 Apple `#f5f5f7 + #ffffff + #1d1d1f` 精密留白、Google M3 无框色阶容器与 `Surface/Overlay` 分层的现代纯净白底系统，配套 [tokens/cupertino-tonal.dtcg.json](tokens/cupertino-tonal.dtcg.json)。
-  - **[Scholarly Atlas v1.0](themes/scholarly-atlas.md)**（别名 `atlas`）：亚麻宣纸、松烟深墨、青瓷矿物绿、双阶古铜、中英古典衬线混排与几何语义双编码的温润博物图谱系统，配套 [tokens/scholarly-atlas.dtcg.json](tokens/scholarly-atlas.dtcg.json)。
-- **组件模块：** [components/](components/README.md)，按需读取的轻量 HTML/CSS 参考实现，当前包含 `bubble`（漫画气泡）、`tonal-panel`（无框色阶舞台、反色输入框与静音状态表）、`tree-card`（双编码本体结构树卡片）与 `evidence-card`（AI 抽取溯源卡片与低噪知识表格）。
+  - **[Cupertino Tonal v2.5](themes/cupertino-tonal.md)**（别名 `clean` / `cupertino`）：融合 Apple `#f5f5f7 + #ffffff + #1d1d1f` 精密留白、Google M3 无框色阶、`[data-surface]` 变量级联反色、同心 `10px/7px` 分段几何与 Shadow-as-Border `Overlay` 浮层的现代纯净白底系统，配套 [tokens/cupertino-tonal.dtcg.json](tokens/cupertino-tonal.dtcg.json)。
+  - **[Scholarly Atlas v2.5](themes/scholarly-atlas.md)**（别名 `atlas`）：亚麻宣纸、松烟深墨、青瓷矿物绿、双阶古铜、中英古典衬线混排与**四形正交**（圆/菱/方/空心环）本体双编码的温润博物图谱系统，配套 [tokens/scholarly-atlas.dtcg.json](tokens/scholarly-atlas.dtcg.json)。
+- **组件模块：** [components/](components/README.md)，按需读取的零依赖 HTML/CSS 参考实现，包含：
+  - `comic`：`bubble`（原生矢量硬阴影与真实边框拼接漫画气泡）、`comic-panel`（外重内轻面板、底座锚定按钮、零抖动分段 Tab 与弱线表格）
+  - `cupertino-tonal`：`tonal-panel`（`[data-surface]` 级联无框舞台、同心分段器、Field/Switch/Kbd、`⌘K` 命令浮层与静音状态表）
+  - `scholarly-atlas`：`tree-card`（四形正交微标、跨界 `.ft-port` 端口句柄与可折叠结构树节点）、`evidence-card`（古典三色 KPI 刊头、Tufte `<blockquote cite>` 溯源卡片与 Booktabs 知识表格）
 - **两个 Skills：** `frontend-taste-inject`（按场景注入主题与组件）与 `frontend-taste-publish`（校验并发布设计资产）。
 
 ## 安装
@@ -56,10 +59,12 @@ python3 skills/frontend-taste-publish/scripts/publish.py publish \
 ## 组件与令牌按需读取
 
 ```bash
+python3 skills/frontend-taste-inject/scripts/inject.py --path components/comic-panel/comic-panel.css
 python3 skills/frontend-taste-inject/scripts/inject.py --path components/bubble/bubble.css
 python3 skills/frontend-taste-inject/scripts/inject.py --path components/tonal-panel/tonal-panel.css
 python3 skills/frontend-taste-inject/scripts/inject.py --path components/tree-card/tree-card.css
 python3 skills/frontend-taste-inject/scripts/inject.py --path components/evidence-card/evidence-card.css
+python3 skills/frontend-taste-inject/scripts/inject.py --path tokens/comic.dtcg.json
 python3 skills/frontend-taste-inject/scripts/inject.py --path tokens/cupertino-tonal.dtcg.json
 python3 skills/frontend-taste-inject/scripts/inject.py --path tokens/scholarly-atlas.dtcg.json
 ```

@@ -1,49 +1,70 @@
-/* Bubble reference module (v2.2). Map --design-* from DESIGN.md. */
+/* Bubble reference module (v2.5). Map --design-* from DESIGN.md / tokens/comic.dtcg.json. */
 .ft-bubble {
   --_bubble-bg: var(--design-surface, Canvas);
   --_bubble-text: var(--design-text-primary, CanvasText);
   --_bubble-meta: var(--design-text-secondary, CanvasText);
   --_bubble-ink: var(--design-ink, currentColor);
   --_bubble-highlight: var(--design-highlight, Highlight);
+  --_bubble-line: var(--design-line-control, 1.5px);
+  --_bubble-shadow-offset: var(--design-shadow-offset-control, 2px);
   position: relative;
   isolation: isolate;
+  box-sizing: border-box;
   inline-size: fit-content;
+  min-inline-size: 4.5rem;
   max-inline-size: min(42ch, 100%);
   padding: var(--design-space-3, 12px) var(--design-space-4, 16px);
-  border: var(--design-line-control, 1.5px) solid var(--_bubble-ink);
-  border-radius: var(--design-radius-panel, 18px) var(--design-radius-panel, 18px)
-    var(--design-radius-panel, 18px) var(--design-radius-xs, 6px);
+  border: var(--_bubble-line) solid var(--_bubble-ink);
+  border-start-start-radius: var(--design-radius-panel, 18px);
+  border-start-end-radius: var(--design-radius-panel, 18px);
+  border-end-end-radius: var(--design-radius-panel, 18px);
+  border-end-start-radius: var(--design-radius-xs, 6px);
   color: var(--_bubble-text);
   background-color: var(--_bubble-bg);
-  filter: drop-shadow(var(--design-shadow-control, 2px 2px 0 currentColor));
+  box-shadow: var(
+    --design-shadow-control,
+    var(--_bubble-shadow-offset) var(--_bubble-shadow-offset) 0 0 var(--_bubble-ink)
+  );
   font-family: var(--design-font-sans, ui-rounded, system-ui, sans-serif);
   font-size: var(--design-text-body, 14px);
   line-height: var(--design-leading-body, 22px);
   overflow-wrap: anywhere;
 }
 
-/* Asymmetric comic right-triangle bottom tail: ::before draws ink outline, ::after fills interior seamlessly. */
-.ft-bubble::before,
-.ft-bubble::after {
+.ft-bubble > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Vector CSS-border tail: crisp subpixel text without raster blur, survives forced-colors natively. */
+.ft-bubble::before {
   content: "";
   position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
   inset-inline-start: 22px;
-  inline-size: 14px;
+  inset-block-end: calc(-6px - (var(--_bubble-line) * 0.5));
+  inline-size: 12px;
+  block-size: 12px;
+  background-color: var(--_bubble-bg);
+  border-right: var(--_bubble-line) solid var(--_bubble-ink);
+  border-bottom: var(--_bubble-line) solid var(--_bubble-ink);
+  box-shadow: var(--_bubble-shadow-offset) var(--_bubble-shadow-offset) 0 0 var(--_bubble-ink);
+  transform: rotate(45deg);
   pointer-events: none;
 }
 
-.ft-bubble::before {
-  inset-block-end: -11px;
-  block-size: 11px;
-  background-color: var(--_bubble-ink);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-
+/* Interior seam pad masks upper half of rotated diamond inside padding box. */
 .ft-bubble::after {
-  inset-block-end: -11px;
-  block-size: 13px;
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 16px;
+  inset-block-end: 0;
+  inline-size: 26px;
+  block-size: 9px;
   background-color: var(--_bubble-bg);
-  clip-path: polygon(1.5px 0, 13.5px 0, 13.5px 0.5px, 1.5px 9.9px);
+  pointer-events: none;
 }
 
 /* Single-yellow anti-collision: warm-white surface + 4px inset marker bar + title highlighter underline. */
@@ -61,33 +82,43 @@
   background: linear-gradient(transparent 60%, var(--_bubble-highlight) 60%);
 }
 
-.ft-bubble[data-tone="accent"] { --_bubble-bg: var(--design-subtle, var(--design-list, Canvas)); }
-.ft-bubble[data-tone="success"] { --_bubble-bg: var(--design-success-bg, Canvas); }
+.ft-bubble[data-tone="accent"] {
+  --_bubble-bg: var(--design-subtle, Canvas);
+}
+.ft-bubble[data-tone="success"] {
+  --_bubble-bg: var(--design-success-bg, Canvas);
+}
+.ft-bubble[data-tone="warning"] {
+  --_bubble-bg: var(--design-warning-bg, Canvas);
+}
+.ft-bubble[data-tone="error"] {
+  --_bubble-bg: var(--design-error-bg, Canvas);
+}
 
 .ft-bubble[data-tail="right"] {
-  border-radius: var(--design-radius-panel, 18px) var(--design-radius-panel, 18px)
-    var(--design-radius-xs, 6px) var(--design-radius-panel, 18px);
+  border-end-start-radius: var(--design-radius-panel, 18px);
+  border-end-end-radius: var(--design-radius-xs, 6px);
 }
-.ft-bubble[data-tail="right"]::before,
-.ft-bubble[data-tail="right"]::after {
+.ft-bubble[data-tail="right"]::before {
   inset-inline-start: auto;
   inset-inline-end: 22px;
 }
-.ft-bubble[data-tail="right"]::before {
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
 .ft-bubble[data-tail="right"]::after {
-  clip-path: polygon(0.5px 0, 12.5px 0, 12.5px 9.9px, 0.5px 0.5px);
+  inset-inline-start: auto;
+  inset-inline-end: 16px;
 }
 
 .ft-bubble[data-tail="none"] {
-  border-radius: var(--design-radius-panel, 18px);
+  border-end-start-radius: var(--design-radius-panel, 18px);
+  border-end-end-radius: var(--design-radius-panel, 18px);
 }
 .ft-bubble[data-tail="none"]::before,
 .ft-bubble[data-tail="none"]::after {
   content: none;
 }
-.ft-bubble[data-align="end"] { margin-inline-start: auto; }
+.ft-bubble[data-align="end"] {
+  margin-inline-start: auto;
+}
 
 .ft-bubble > :first-child { margin-block-start: 0; }
 .ft-bubble > :last-child { margin-block-end: 0; }
@@ -109,15 +140,25 @@
   margin: var(--design-space-3, 12px) 0 0;
   padding: var(--design-space-2, 8px) var(--design-space-3, 12px);
   overflow-x: auto;
-  border: var(--design-line-divider, 1px) dashed var(--_bubble-ink);
+  border: var(--design-line-divider, 1px) solid var(--design-divider, #dfd8ec);
   border-radius: var(--design-radius-control, 10px);
   background: var(--design-raised, Canvas);
+  box-shadow: none;
   font-family: var(--design-font-mono, ui-monospace, monospace);
   font-size: var(--design-text-code, 12px);
   line-height: var(--design-leading-code, 20px);
   overflow-wrap: normal;
 }
-.ft-bubble[data-enter] { animation: ft-bubble-enter var(--design-motion-normal, 160ms) ease-out; }
+
+.ft-bubble a:focus-visible,
+.ft-bubble button:focus-visible {
+  outline: 2px solid var(--design-focus-ring, #6c5ce7);
+  outline-offset: 2px;
+}
+
+.ft-bubble[data-enter] {
+  animation: ft-bubble-enter var(--design-motion-normal, 160ms) ease-out;
+}
 
 @keyframes ft-bubble-enter {
   from { opacity: 0; transform: translateY(4px); }
@@ -135,9 +176,18 @@
 @media (forced-colors: active) {
   .ft-bubble {
     border-color: CanvasText;
+    background-color: Canvas;
     background-image: none;
-    filter: none;
+    box-shadow: none;
     forced-color-adjust: auto;
+  }
+  .ft-bubble::before {
+    background-color: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .ft-bubble::after {
+    background-color: Canvas;
   }
   .ft-bubble[data-tone="highlight"] {
     border-inline-start-width: 4px;
@@ -146,6 +196,4 @@
     background: none;
     text-decoration: underline;
   }
-  .ft-bubble::before { background-color: CanvasText; }
-  .ft-bubble::after { background-color: Canvas; }
 }

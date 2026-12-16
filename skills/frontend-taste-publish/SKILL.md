@@ -5,7 +5,7 @@ description: Save and publish updates to the user's personal frontend aesthetic 
 
 # Frontend Taste Publish
 
-从真实实现和用户反馈中提炼可复用的个人审美底座、视觉主题（`comic` / `cupertino-tonal` / `scholarly-atlas`）、DTCG Tokens 与组件模块，校验后发布至 `frontend-taste` 仓库。普通前端实现任务结束后不要自动推送。
+从真实实现和用户反馈中提炼可复用的个人审美底座、视觉主题（`comic` / `cupertino-tonal` / `scholarly-atlas`）、W3C DTCG Tokens 与组件模块，校验后发布至 `frontend-taste` 仓库。普通前端实现任务结束后不要自动推送。
 
 ## 步骤
 
@@ -19,9 +19,9 @@ description: Save and publish updates to the user's personal frontend aesthetic 
 
 3. **先读现有规范，再按职责分层归档**：
    - 跨所有皮肤通用的构图秩序、行宽尺度、反套路禁令与无障碍规则 → 更新 `DESIGN.md`（及对应主题）的「个人审美底座」「交互与动效品味」「响应式与可访问性」。
-   - `Comic` 主题色板、墨线与硬阴影规则 → 更新 `DESIGN.md` 的 YAML front matter 与「Comic 风格主题」。
-   - `Cupertino Tonal`、`Scholarly Atlas` 或新并列主题的色板、字体层级与交互契约 → 更新 `themes/<slug>.md`、`themes/README.md` 索引及可选的 `tokens/<slug>.dtcg.json`。
-   - 小型可复用组件 → 新建或更新 `components/<slug>/`（含 `README.md` 与最小 HTML/CSS 参考实现），并登记到 `components/README.md`。
+   - `Comic` 主题色板、矢量墨线与底座锚定硬阴影规则 → 更新 `DESIGN.md` 的 YAML front matter、「Comic 风格主题」及 `tokens/comic.dtcg.json`。
+   - `Cupertino Tonal`、`Scholarly Atlas` 或新并列主题的色板、字体层级与交互契约 → 更新 `themes/<slug>.md`（保留必需的 8 个 YAML front matter 键与 5 个一级章节）、`themes/README.md` 索引及 `tokens/<slug>.dtcg.json`。
+   - 小型可复用组件 → 新建或更新 `components/<slug>/`（含 `README.md` 必需四节与最小 HTML/CSS 参考实现），并登记到 `components/README.md`。
    - 具体项目的业务路由、接口与私有数据留在原项目内，不写入风格仓库。
 
 4. **执行自动化校验与完整 diff 审查**：
@@ -32,7 +32,7 @@ description: Save and publish updates to the user's personal frontend aesthetic 
    git -C "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}" diff -- DESIGN.md themes tokens components
    ```
 
-   确保所有主题包含 `<!-- frontend-taste:v1 -->` 与完整必需章节，组件消费 `--design-*` 语义变量并覆盖 `prefers-reduced-motion` 与 `forced-colors`。
+   确保所有主题包含 `<!-- frontend-taste:v1 -->` 与完整必需章节，组件消费 `--design-*` 语义变量（零硬编码孤儿色值）并覆盖触屏 `:hover` 门控、移动端 `16px` 输入防缩放、`prefers-reduced-motion` 与 `forced-colors`。
 
 5. **确认无误后发布**：
 

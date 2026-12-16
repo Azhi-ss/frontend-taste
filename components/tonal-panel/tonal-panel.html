@@ -3,75 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tonal Panel · Cupertino Tonal Preview</title>
+  <title>Tonal Panel v2.5 · Cupertino Tonal Preview</title>
   <link rel="stylesheet" href="tonal-panel.css">
   <style>
     body { margin: 0; }
     .layout {
       display: grid;
-      grid-template-columns: 224px minmax(0, 1fr);
+      grid-template-columns: 232px minmax(0, 1fr);
       gap: 12px;
       min-block-size: 100vh;
       padding: 12px;
       box-sizing: border-box;
     }
-    aside { padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .brand { font-size: 17px; font-weight: 600; padding: 4px 10px 10px; }
+    .sidebar { padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .brand { font-size: 17px; font-weight: 600; padding: 4px 10px 10px; letter-spacing: -0.02em; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .actions { display: flex; align-items: center; gap: 10px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
     .kpi-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
-    .kv { display: flex; justify-content: space-between; font-size: 13px; margin: 10px 0; color: #6e6e73; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 20px; align-items: start; }
+    .kv { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 10px 0; color: #6e6e73; }
     .kv b { color: #1d1d1f; font-family: "SF Mono", ui-monospace, monospace; font-weight: 500; }
+    .note-card { margin: 14px 0; }
+    .overlay-demo { margin-block-start: 20px; max-inline-size: 420px; }
     @media (max-width: 960px) {
       .layout, .workspace { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="ft-tonal-shell">
+<body class="ft-tonal-shell" data-surface="canvas">
   <div class="layout">
-    <aside aria-label="主导航">
+    <aside class="sidebar" data-surface="sidebar" aria-label="主导航">
       <div class="brand">Studio</div>
-      <input class="ft-tonal-input" type="search" placeholder="⌘K 搜索项目或实验" aria-label="搜索项目或实验">
-      <button type="button" class="ft-tonal-nav-item">工作概览</button>
-      <button type="button" class="ft-tonal-nav-item" aria-current="page">模型评测</button>
-      <button type="button" class="ft-tonal-nav-item">数据集管理</button>
-      <button type="button" class="ft-tonal-nav-item">推理节点</button>
+      <div class="ft-tonal-search">
+        <input class="ft-tonal-input" type="search" placeholder="搜索项目或实验" aria-label="搜索项目或实验">
+        <kbd class="ft-tonal-kbd">⌘K</kbd>
+      </div>
+      <button type="button" class="ft-tonal-nav-item"><span>工作概览</span></button>
+      <button type="button" class="ft-tonal-nav-item" aria-current="page"><span>模型评测</span></button>
+      <button type="button" class="ft-tonal-nav-item"><span>数据集管理</span></button>
+      <button type="button" class="ft-tonal-nav-item"><span>推理节点</span></button>
+
+      <section class="ft-tonal-overlay overlay-demo" data-surface="overlay" aria-label="命令面板浮层样例">
+        <div class="ft-tonal-search">
+          <input class="ft-tonal-input" type="text" value="RUN-2048" aria-label="快速跳转命令">
+          <kbd class="ft-tonal-kbd">ESC</kbd>
+        </div>
+        <ul class="ft-tonal-cmd-list" role="listbox" aria-label="匹配动作">
+          <li class="ft-tonal-cmd-item" role="option" aria-selected="true">
+            <span>对比 RUN-2048 与基线指标</span><kbd class="ft-tonal-kbd">↵</kbd>
+          </li>
+          <li class="ft-tonal-cmd-item" role="option" aria-selected="false">
+            <span>导出评测日志 CSV</span><kbd class="ft-tonal-kbd">⌘E</kbd>
+          </li>
+        </ul>
+      </section>
     </aside>
 
-    <main class="ft-tonal-stage">
+    <main class="ft-tonal-stage" data-surface="surface">
       <header class="topbar">
         <div>
           <h1 class="ft-tonal-title">多模态检索基线评测</h1>
           <p class="ft-tonal-subtitle">对比蒸馏模型在三组基准集上的召回率与端到端延迟</p>
         </div>
         <div class="actions">
-          <div class="ft-tonal-segmented" role="group" aria-label="批次筛选">
-            <button type="button" aria-pressed="true">全部批次</button>
-            <button type="button" aria-pressed="false">进行中</button>
-            <button type="button" aria-pressed="false">已归档</button>
+          <div class="ft-tonal-segmented" role="tablist" aria-label="批次筛选">
+            <button type="button" role="tab" aria-selected="true">全部批次</button>
+            <button type="button" role="tab" aria-selected="false">进行中</button>
+            <button type="button" role="tab" aria-selected="false">已归档</button>
           </div>
           <button type="button" class="ft-tonal-btn" data-variant="primary">新建评测</button>
         </div>
       </header>
 
       <section class="kpis" aria-label="核心评测指标">
-        <div class="ft-tonal-well">
+        <div class="ft-tonal-well" data-surface="recessed">
           <span class="ft-tonal-kpi__label">平均 Top-1 召回率</span>
           <div class="kpi-foot">
             <strong class="ft-tonal-kpi__value">94.8%</strong>
             <span class="ft-tonal-status" data-status="gain">+1.6% 较基线</span>
           </div>
         </div>
-        <div class="ft-tonal-well">
+        <div class="ft-tonal-well" data-surface="recessed">
           <span class="ft-tonal-kpi__label">P95 推理延迟</span>
           <div class="kpi-foot">
             <strong class="ft-tonal-kpi__value">38 ms</strong>
             <span class="ft-tonal-kpi__label">阈值 50 ms 以内</span>
           </div>
         </div>
-        <div class="ft-tonal-well">
+        <div class="ft-tonal-well" data-surface="recessed">
           <span class="ft-tonal-kpi__label">通过用例组</span>
           <div class="kpi-foot">
             <strong class="ft-tonal-kpi__value">1,240 / 1,248</strong>
@@ -117,20 +137,29 @@
               <tr>
                 <td>RUN-2044</td>
                 <td>Qwen-VL-Distill-7B</td>
-                <td>91.2%</td>
-                <td>48 ms</td>
-                <td><span class="ft-tonal-status" data-status="review">待复核</span></td>
+                <td>88.4%</td>
+                <td>64 ms</td>
+                <td><span class="ft-tonal-status" data-status="failed">超时失败</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <aside class="ft-tonal-well" aria-label="RUN-2048 配置摘要">
-          <h2 style="margin:0 0 12px;font-size:16px;font-weight:600;">RUN-2048 配置摘要</h2>
+        <aside class="ft-tonal-well" data-surface="recessed" aria-label="RUN-2048 配置摘要">
+          <h2 class="ft-tonal-section-title">RUN-2048 配置摘要</h2>
           <div class="kv"><span>量化精度</span><b>FP16</b></div>
           <div class="kv"><span>采样温度</span><b>0.20</b></div>
-          <div class="kv"><span>并发批次</span><b>32</b></div>
-          <div class="ft-tonal-card" style="margin:14px 0;">
+          <div class="kv">
+            <span>自动回归拦截</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="自动回归拦截" class="ft-tonal-switch"></button>
+          </div>
+          <hr class="ft-tonal-divider">
+          <div class="ft-tonal-field">
+            <label class="ft-tonal-label" for="latency-cap">延迟告警阈值（ms）</label>
+            <input id="latency-cap" class="ft-tonal-input" type="text" value="50" aria-describedby="latency-hint">
+            <p id="latency-hint" class="ft-tonal-hint">灰槽内输入框经 [data-surface] 自动反色为纯白</p>
+          </div>
+          <div class="ft-tonal-card note-card">
             在长文档跨页图表子集上较上一版减少 24% 误召回。
           </div>
           <div class="actions">

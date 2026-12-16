@@ -32,15 +32,15 @@ description: Load the user's personal frontend aesthetic taste and visual themes
 3. **按两层结构确定作用范围**（用户当前明确指令与宿主既有产品规范优先）：
    - **第一层 · 个人审美底座（始终生效）**：单一视觉焦点、连续表面与层级克制、`65ch` 阅读行宽与圆角严格递减、反 AI 暗号禁令、平实文案与无障碍底线。
    - **第二层 · 并列视觉主题（共用 `--design-*` 语义变量）**：
-     - **`comic`（默认皮肤）**：奶油纸 `#fff5df`、深紫墨线 `#29243d`、外重内轻硬阴影、`85/10/5` 色彩配额与单黄防撞（实心 `#ffd166` 全屏最多 1 处主 CTA）。
-     - **`cupertino-tonal`（纯净无框白底皮肤）**：冷银灰 `#f5f5f7` ↔ 纯白 `#ffffff` 双向无框色阶嵌套（`Surface` 页内零阴影 vs `Overlay` 浮层微影）、`isOnSurface` 输入框自动反色、近黑 `#1d1d1f` + 双底达标次级灰 `#6e6e73`、全屏唯一 `#0071e3` 行动蓝主按钮 + `#e8f2ff` 冰蓝激活块、字重封顶 `600`（中英负字距解耦）、按钮/输入框统一 `10px` 精密圆角，以及列表「正常态静音、异常态着色」。
-     - **`scholarly-atlas`（温润博物图谱皮肤）**：亚麻宣纸 `#f4f1ea`、象牙面板 `#fffcf6`、`1px #dddcd2` 暖石细线零厚重阴影、青瓷矿物绿 `#296b68` + 双阶古铜（大字/框线 `#b57750`、小字 `#965c39`）、`Noto Serif SC` + `Georgia tabular-nums` 古典衬线混排、圆/菱/方几何语义双编码与矿物四色状态胶囊。
+     - **`comic`（默认皮肤，v2.5）**：奶油纸 `#fff5df`、深紫矢量墨线 `#29243d`、外重内轻（外框 `2px + 6px` 硬阴影，内层 `1px #dfd8ec` 零阴影）、单黄防撞（实心 `#ffd166` 全屏最多 1 处主 CTA，Segmented Tab 激活项用 `#ffe998` 预留透明边零抖动）、底座锚定按压物理（$\vec{T} + \vec{S} = (2\text{px}, 2\text{px})$）与 `2px #6c5ce7` 正交焦点环。
+     - **`cupertino-tonal`（纯净无框白底皮肤，v2.5）**：冷银灰 `#f5f5f7` ↔ 纯白 `#ffffff` 无框色阶嵌套、`[data-surface]` 变量级联 `isOnSurface` 反色与自适应灰底细线、同心圆角几何（`10px` 外轨配 `7px` 滑块）、Shadow-as-Border `Overlay` 浮层、近黑 `#1d1d1f` + 双底达标次级灰 `#6e6e73`、全屏唯一 `#0071e3` 行动蓝主按钮、字重封顶 `600` 与列表「正常态静音、异常态着色」。
+     - **`scholarly-atlas`（温润博物图谱皮肤，v2.5）**：亚麻宣纸 `#f4f1ea`、象牙面板 `#fffcf6`、`1px #dddcd2` 暖石细线、青瓷矿物绿 `#296b68` + 双阶古铜（框线 `#b57750`、小字 `#965c39`）+ 深灰紫文本墨 `#5e6287`、`Noto Serif SC` + `Georgia tabular-nums` 古典衬线混排、**四形正交**本体双编码（实体实心圆/关系菱形/属性圆角方/指标空心环）、跨界 `.ft-port` 端口句柄与 `color-mix()` 零孤儿色值。
 
 4. **动笔前两步自检（Two-Pass Critique）**：
    - 本页唯一的视觉主舞台与单个主行动按钮是什么？
-   - 若用 `comic`：是否守住外层 `2px + 6px` 硬阴影、内层 `1px #dfd8ec` 零阴影，以及实心 `#ffd166` 全屏仅 1 处？
-   - 若用 `cupertino-tonal`：是否做到了 `#f5f5f7 ↔ #ffffff` 无框色阶嵌套（不画 `1px` 方框套娃、页内零悬浮阴影）、控件统一 `10px` 圆角、字重 `<=600` 且表格常规完成行去胶囊降噪？
-   - 若用 `scholarly-atlas`：是否守住 `1px #dddcd2` 细线、小字古铜 `#965c39` 与次级墨 `#5c6b66` 的 `>=4.5:1` 对比度、`Noto Serif SC` 防退化，以及微点阵仅限中央画布？
+   - 若用 `comic`：是否守住外层 `2px + 6px` 矢量硬阴影（禁用 `filter: drop-shadow`）、内层 `1px #dfd8ec` 零阴影、亮色填充锁死深紫字、实心 `#ffd166` 全屏仅 1 处且按钮符合底座锚定按压？
+   - 若用 `cupertino-tonal`：是否用 `[data-surface]` 驱动无框色阶反色（页内零悬浮阴影）、分段控件满足 `10px/7px` 同心圆角、字重 `<=600`、触屏 `:hover` 门控、移动端输入 `16px` 防缩放且表格常规完成行去胶囊降噪？
+   - 若用 `scholarly-atlas`：是否守住四形正交微标（指标为空心圆环）、小字 `#965c39/#5c6b66/#5e6287` 均 `>=4.5:1`、树节点 `.ft-port` 跨边不被裁切、数值列 `Georgia` 右对齐且微点阵仅限中央画布？
    - 是否排除了毛玻璃炫光、廉价渐变、标题单词斜体变色、普通卡片机械 `SECTION 01 //` 眉标、假 `01/02/03` 编号、按钮尾随 `→` 与空洞黑话？
 
-5. **组件与 DTCG Tokens 按需读取**：先查 `--path components/README.md`，再按需读取 `bubble`（Comic 气泡）、`tonal-panel`（无框色阶面板与静音状态表）、`tree-card`（双编码本体树节点）或 `evidence-card`（AI 抽取溯源卡片与知识表格）；跨工具构建可读取 `--path tokens/cupertino-tonal.dtcg.json` 或 `--path tokens/scholarly-atlas.dtcg.json`。
+5. **组件与 DTCG Tokens 按需读取**：先查 `--path components/README.md`，再按需读取 `comic-panel` / `bubble`（Comic）、`tonal-panel`（Cupertino Tonal）或 `tree-card` / `evidence-card`（Scholarly Atlas）；跨工具构建可读取 `--path tokens/comic.dtcg.json`、`tokens/cupertino-tonal.dtcg.json` 或 `tokens/scholarly-atlas.dtcg.json`。

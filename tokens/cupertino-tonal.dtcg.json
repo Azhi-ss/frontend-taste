@@ -1,11 +1,12 @@
 {
-  "$description": "Cupertino Tonal v1.0 (frontend-taste v2.4) W3C DTCG 2025.10 Design Tokens",
+  "$description": "Cupertino Tonal v2.5 (frontend-taste v2.5) W3C DTCG 2025.10 Design Tokens",
   "color": {
     "surface": {
       "shell": { "$type": "color", "$value": "#f5f5f7", "$description": "L0 outer app shell and L2 recessed tonal well" },
       "stage": { "$type": "color", "$value": "#ffffff", "$description": "L1 main workspace stage and L3 elevated inner card" },
       "recessed": { "$type": "color", "$value": "#eaeaef", "$description": "Control track and input well placed on #f5f5f7" },
-      "hover": { "$type": "color", "$value": "#f0f2f5", "$description": "Neutral tonal hover surface" },
+      "recessedHover": { "$type": "color", "$value": "#e2e2e8", "$description": "Hovered tonal control or inactive switch track" },
+      "hover": { "$type": "color", "$value": "#f0f2f5", "$description": "Neutral tonal hover surface on white stage" },
       "rowHover": { "$type": "color", "$value": "#f5f9ff", "$description": "Subtle blue-tinted active or hovered table row" },
       "selected": { "$type": "color", "$value": "#e8f2ff", "$description": "Google-M3 inspired borderless active navigation tonal fill" }
     },
@@ -17,13 +18,15 @@
       "accentSoftInk": { "$type": "color", "$value": "#0051a8", "$description": "Accessible foreground ink on #e8f2ff tonal active pill (6.7:1 AA+)" }
     },
     "border": {
-      "rowHairline": { "$type": "color", "$value": "#efeff4", "$description": "1px horizontal table row separator" },
+      "rowHairline": { "$type": "color", "$value": "#efeff4", "$description": "1px horizontal table row separator on #ffffff surfaces" },
+      "dividerOnCanvas": { "$type": "color", "$value": "rgba(0, 0, 0, 0.07)", "$description": "Adaptive 1px hairline inside #f5f5f7 wells and sidebars" },
+      "fieldRing": { "$type": "color", "$value": "rgba(0, 0, 0, 0.04)", "$description": "1px inset optical ring for borderless inputs on bright displays" },
       "subtle": { "$type": "color", "$value": "#e5e5ea", "$description": "Optional fallback subtle rule" },
-      "overlayRing": { "$type": "color", "$value": "rgba(0, 0, 0, 0.06)", "$description": "1px perimeter ring strictly for floating Overlays" },
+      "overlayRing": { "$type": "color", "$value": "rgba(0, 0, 0, 0.06)", "$description": "1px shadow-as-border perimeter ring strictly for floating Overlays" },
       "focusRing": { "$type": "color", "$value": "rgba(0, 113, 227, 0.24)", "$description": "3px outer focus-visible ring paired with 1px #0071e3 border" }
     },
     "brand": {
-      "actionBlue": { "$type": "color", "$value": "#0071e3", "$description": "Single primary CTA fill per viewport (4.70:1 AA with white)" },
+      "actionBlue": { "$type": "color", "$value": "#0071e3", "$description": "Single primary CTA and active switch fill (4.70:1 AA with white)" },
       "actionBlueHover": { "$type": "color", "$value": "#0077ed", "$description": "Primary CTA hover fill" }
     },
     "status": {
@@ -32,8 +35,8 @@
       "runningBg": { "$type": "color", "$value": "#e8f2ff" },
       "reviewText": { "$type": "color", "$value": "#9e5e00" },
       "reviewBg": { "$type": "color", "$value": "#fff5e5" },
-      "failedText": { "$type": "color", "$value": "#c9342b" },
-      "failedBg": { "$type": "color", "$value": "#feeceb" },
+      "failedText": { "$type": "color", "$value": "#c41c13" },
+      "failedBg": { "$type": "color", "$value": "#ffefee" },
       "deltaGainText": { "$type": "color", "$value": "#1d7a46" },
       "deltaGainBg": { "$type": "color", "$value": "#eaf7ef" }
     }
@@ -48,6 +51,7 @@
   "dimension": {
     "radius": {
       "xs": { "$type": "dimension", "$value": "6px" },
+      "segmentThumb": { "$type": "dimension", "$value": "7px", "$description": "Concentric inner thumb radius (10px outer track - 3px padding)" },
       "control": { "$type": "dimension", "$value": "10px" },
       "inner": { "$type": "dimension", "$value": "14px" },
       "panel": { "$type": "dimension", "$value": "20px" },

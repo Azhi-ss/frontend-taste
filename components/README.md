@@ -1,15 +1,16 @@
 # Component Modules
 
-可复用组件的按需参考层。全局原则与设计 tokens 以 [DESIGN.md](../DESIGN.md) 及 [themes/](../themes/README.md) 为准；这里保存可复制、可改造的小模块，不引入重型组件框架。
+可复用组件的按需参考层。全局原则与设计 tokens 以 [DESIGN.md](../DESIGN.md)、[themes/](../themes/README.md) 及 [tokens/](../tokens/) 为准；这里保存可复制、可改造的零依赖模块，不引入重型组件框架。
 
 ## 模块索引
 
 | 模块 | 主题亲和 | 类型 | 适用场景 | 参考实现 |
 | --- | --- | --- | --- | --- |
-| [Bubble](bubble/) | `comic` | HTML + CSS | 消息、状态说明、轻量提醒、带代码内容的漫画气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
-| [Tree Card](tree-card/) | `scholarly-atlas` | HTML + CSS | 几何+色彩双编码本体语义微标、结构化继承属性树卡片、显式/继承实虚连线图例 | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
-| [Evidence Card](evidence-card/) | `scholarly-atlas` | HTML + CSS | AI 抽取问答溯源卡片、标准原文引用块、矿物语义状态胶囊与低噪知识表格行 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
-| [Tonal Panel](tonal-panel/) | `cupertino-tonal` | HTML + CSS | 双向无框色阶舞台与内嵌槽、`isOnSurface` 反色输入框、`10px` 分段控制器及「正常态静音」数据表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
+| [Bubble](bubble/) | `comic` | HTML + CSS | 原生矢量硬阴影、真实边框拼接尖尾、单黄防撞局部黄标与带代码的对话漫画气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
+| [Comic Panel](comic-panel/) | `comic` | HTML + CSS | 外重内轻主工作台面板、底座锚定按压按钮组、零抖动 `#ffe998` 分段 Tab、`-2deg` 贴纸与弱线表格 | [CSS](comic-panel/comic-panel.css) · [HTML](comic-panel/comic-panel.html) |
+| [Tonal Panel](tonal-panel/) | `cupertino-tonal` | HTML + CSS | `[data-surface]` 变量级联无框色阶容器与反色表单、同心 `10px/7px` 分段器、Switch/Kbd、`⌘K` 命令浮层与静音状态表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
+| [Tree Card](tree-card/) | `scholarly-atlas` | HTML + CSS | 四形正交（圆/菱/方/空心环）双编码微标、跨界 `.ft-port` 端口句柄、可折叠继承属性树卡片与青瓷视图胶囊 | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
+| [Evidence Card](evidence-card/) | `scholarly-atlas` | HTML + CSS | 古典三色 `Georgia` KPI 刊头、Tufte `<blockquote cite>` 溯源抽取卡片、零孤儿色矿物状态胶囊与 Booktabs 知识表格 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
 
 ## 模块契约
 
@@ -17,7 +18,7 @@
 
 - `README.md`：使用场景、设计 Tokens、可访问性、参考实现与来源。
 - 一份最小参考实现：优先 HTML/CSS；只有交互语义确有需要时才引入框架代码。
-- 使用 `--design-*` 语义变量消费 DESIGN / Theme tokens，不复制项目 API、状态管理、业务文案或机器路径。
-- 覆盖长文本、窄屏、`prefers-reduced-motion` 与 `forced-colors`；交互元素使用语义 HTML。
+- 使用 `--design-*` 语义变量消费 DESIGN / Theme tokens，不散落硬编码孤儿色值，不复制项目 API、状态管理、业务文案或机器路径。
+- 覆盖长文本、窄屏（含移动端 `16px` 输入防缩放）、触屏 `:hover` 门控、`prefers-reduced-motion` 与 `forced-colors`；交互元素使用语义 HTML。
 
 Agent 只读取与当前任务匹配的模块，不一次注入整个组件库。新增模块时更新本索引。

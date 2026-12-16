@@ -53,9 +53,10 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
         for expected in (
-            'version: "2.4"',
+            'version: "2.5"',
             'cupertino-tonal',
             'scholarly-atlas',
+            'comic-panel',
             'divider: "#dfd8ec"',
             'divider: "1px solid #dfd8ec"',
             '## 个人审美底座',
@@ -66,12 +67,15 @@ class CanonicalStyleTests(unittest.TestCase):
             '85 / 10 / 5 稀缺配额预算',
             '单黄防撞',
             '外重内轻',
+            '底座锚定按压物理',
             '### 已知边界（Known Gaps）',
         ):
             self.assertIn(expected, text)
         self.assertLessEqual(len(text.encode('utf-8')), 12500)
         self.assertNotIn('Herdr', text)
         self.assertNotIn('生产力主控台默认骨架', text)
+        comic_tokens = (ROOT / 'tokens' / 'comic.dtcg.json').read_text(encoding='utf-8')
+        self.assertEqual(inject.validate_style(comic_tokens, 'tokens/comic.dtcg.json'), comic_tokens)
 
     def test_scholarly_atlas_theme_and_dtcg_tokens_are_valid(self):
         atlas_path = ROOT / 'themes' / 'scholarly-atlas.md'
@@ -79,7 +83,17 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(publish.validate_style(atlas_text, 'themes/scholarly-atlas.md'), hashlib.sha256(atlas_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
         self.assertEqual(publish.validate_themes(ROOT), ['cupertino-tonal', 'scholarly-atlas'])
-        for expected in ('slug: "scholarly-atlas"', 'canvas: "#f4f1ea"', 'secondary: "#5c6b66"', 'copperInk: "#965c39"', 'Noto Serif SC', '## Scholarly Atlas 风格主题'):
+        for expected in (
+            'version: "2.5"',
+            'slug: "scholarly-atlas"',
+            'canvas: "#f4f1ea"',
+            'secondary: "#5c6b66"',
+            'copperInk: "#965c39"',
+            'attributeInk: "#5e6287"',
+            'Noto Serif SC',
+            '空心圆环',
+            '## Scholarly Atlas 风格主题',
+        ):
             self.assertIn(expected, atlas_text)
         token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(token_text, 'tokens/scholarly-atlas.dtcg.json'), token_text)
@@ -92,10 +106,13 @@ class CanonicalStyleTests(unittest.TestCase):
             hashlib.sha256(clean_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(clean_text, 'themes/cupertino-tonal.md'), clean_text)
         for expected in (
+            'version: "2.5"',
             'slug: "cupertino-tonal"',
             'canvas: "#f5f5f7"',
             'secondary: "#6e6e73"',
             'accent: "#0071e3"',
+            'segmentThumb: "7px"',
+            '[data-surface]',
             '## Cupertino Tonal 风格主题',
             'isOnSurface',
         ):
@@ -277,12 +294,34 @@ class ComponentTests(unittest.TestCase):
         return module
 
     def test_repository_components_are_valid(self):
-        self.assertEqual(publish.validate_components(ROOT), ['bubble', 'evidence-card', 'tonal-panel', 'tree-card'])
+        self.assertEqual(
+            publish.validate_components(ROOT),
+            ['bubble', 'comic-panel', 'evidence-card', 'tonal-panel', 'tree-card'])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
         self.assertNotIn('scaleX(-1)', bubble_css)
-        self.assertNotIn('rotate(45deg)', bubble_css)
-        self.assertIn('clip-path: polygon(', bubble_css)
+        self.assertNotIn('filter: drop-shadow', bubble_css)
+        self.assertIn('min-inline-size: 4.5rem', bubble_css)
         self.assertNotIn('[data-tone="highlight"] { --_bubble-bg:', bubble_css)
+
+        comic_panel_css = (ROOT / 'components' / 'comic-panel' / 'comic-panel.css').read_text(encoding='utf-8')
+        self.assertIn('translate(1px, 1px)', comic_panel_css)
+        self.assertIn('outline: 2px solid', comic_panel_css)
+
+        tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')
+        tonal_html = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.html').read_text(encoding='utf-8')
+        self.assertIn('[data-surface="recessed"]', tonal_css)
+        self.assertIn('--design-radius-segment-thumb, 7px', tonal_css)
+        self.assertIn('(hover: hover) and (pointer: fine)', tonal_css)
+        self.assertNotIn('style="', tonal_html)
+
+        tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')
+        evidence_css = (ROOT / 'components' / 'evidence-card' / 'evidence-card.css').read_text(encoding='utf-8')
+        self.assertNotIn('overflow: hidden', tree_css)
+        self.assertIn('.ft-port', tree_css)
+        self.assertIn('.ft-marker[data-kind="metric"]', tree_css)
+        self.assertIn('.ft-marker[data-kind="metric"]', evidence_css)
+        self.assertNotIn('.ft-chip__dot', evidence_css)
+        self.assertIn('color-mix(in srgb', evidence_css)
 
     def test_missing_component_readme_fails(self):
         with tempfile.TemporaryDirectory() as directory:

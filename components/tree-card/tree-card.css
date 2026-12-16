@@ -1,8 +1,9 @@
-/* Tree Card & Dual-Coded Ontology Markers (v2.3 Scholarly Atlas). */
+/* Tree Card, 4-Shape Orthogonal Ontology Markers & Out-of-Bounds Ports (v2.5 Scholarly Atlas). */
 .ft-atlas-stage {
   --_stage-bg: var(--design-raised, #fffdf7);
   --_stage-line: var(--design-divider, #dddcd2);
   --_dot-color: var(--design-dot-color, #dadfd3);
+  box-sizing: border-box;
   position: relative;
   padding: var(--design-space-5, 20px);
   border: var(--design-line-panel, 1px) solid var(--_stage-line);
@@ -14,8 +15,44 @@
   font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
 }
 
-/* 8x8 Dual Shape + Mineral Color Markers (>= 3.0:1 non-text contrast on #fffcf6) */
+/* Celadon Pill View Switcher */
+.ft-pill-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ft-pill-tab {
+  box-sizing: border-box;
+  padding: 5px 13px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-pill, 999px);
+  background: var(--design-surface, #fffcf6);
+  color: var(--design-text-secondary, #5c6b66);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--design-motion-normal, 160ms),
+    border-color var(--design-motion-normal, 160ms),
+    color var(--design-motion-normal, 160ms);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-pill-tab:not([aria-pressed="true"]):hover {
+    border-color: var(--design-accent, #296b68);
+    background: var(--design-hover, #edf3ed);
+    color: var(--design-text-primary, #263b3a);
+  }
+}
+.ft-pill-tab[aria-pressed="true"] {
+  border-color: var(--design-accent, #296b68);
+  background: var(--design-accent, #296b68);
+  color: #ffffff;
+}
+
+/* 4-Shape Orthogonal Semantic Markers (>= 3.05:1 non-text contrast + 100% grayscale/high-contrast distinct):
+   entity = solid circle | relation = 45-deg diamond | attribute = rounded square | metric = 2px hollow ring */
 .ft-marker {
+  box-sizing: border-box;
   display: inline-block;
   inline-size: 8px;
   block-size: 8px;
@@ -25,6 +62,8 @@
   background-color: var(--design-marker-entity, #4d8d87);
 }
 .ft-marker[data-kind="relation"] {
+  inline-size: 7px;
+  block-size: 7px;
   border-radius: 1px;
   transform: rotate(45deg);
   background-color: var(--design-marker-relation, #bd865b);
@@ -34,8 +73,11 @@
   background-color: var(--design-marker-attribute, #8588aa);
 }
 .ft-marker[data-kind="metric"] {
+  inline-size: 9px;
+  block-size: 9px;
   border-radius: 50%;
-  background-color: var(--design-marker-metric, #8a9264);
+  background-color: var(--design-surface, #fffcf6);
+  border: 2px solid var(--design-marker-metric, #8a9264);
 }
 
 .ft-atlas-legend {
@@ -55,15 +97,17 @@
   gap: 7px;
 }
 
-/* Structured Schema Tree Card */
+/* Structured Schema Tree Card: NO overflow:hidden on root so out-of-bounds .ft-port handles straddle borders cleanly */
 .ft-tree-card {
+  --_card-radius: var(--design-radius-inner, 12px);
+  box-sizing: border-box;
+  position: relative;
   inline-size: 236px;
   max-inline-size: 100%;
   border: 1px solid var(--design-tree-border, #b6c9ba);
-  border-radius: var(--design-radius-inner, 12px);
+  border-radius: var(--_card-radius);
   background: var(--design-surface, #fffcf6);
-  box-shadow: var(--design-shadow-card, 0 4px 14px #294e4709);
-  overflow: hidden;
+  box-shadow: var(--design-shadow-card, 0 4px 14px rgba(38, 59, 58, 0.04));
   transition: border-color var(--design-motion-normal, 160ms),
     box-shadow var(--design-motion-normal, 160ms);
 }
@@ -71,10 +115,35 @@
 .ft-tree-card[data-selected="true"],
 .ft-tree-card[aria-current="true"] {
   border: 2px solid var(--design-selected-border, #b18a51);
-  box-shadow: var(--design-shadow-selected, 0 4px 18px #b18a5122);
+  box-shadow: var(--design-shadow-selected, 0 4px 18px rgba(177, 138, 81, 0.14));
+}
+
+/* Out-of-bounds React-Flow style connection port handles */
+.ft-port {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 20px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--design-surface, #fffcf6);
+  border: 2px solid var(--design-edge-explicit, #a57551);
+  z-index: 2;
+}
+.ft-port[data-side="in"] {
+  inset-inline-start: -5px;
+}
+.ft-port[data-side="out"] {
+  inset-inline-end: -5px;
+}
+.ft-port[data-edge="inherited"] {
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: var(--design-edge-inherited, #a8a197);
 }
 
 .ft-tree-card__head {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,8 +151,10 @@
   inline-size: 100%;
   padding: 9px 12px;
   border: 0;
-  background: var(--design-tree-head-bg, #e5efe7);
-  color: var(--design-tree-head-ink, #275c55);
+  border-start-start-radius: calc(var(--_card-radius) - 1px);
+  border-start-end-radius: calc(var(--_card-radius) - 1px);
+  background: var(--design-accent-soft, #e9f0e9);
+  color: var(--design-accent-strong, #215855);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -92,7 +163,9 @@
 }
 .ft-tree-card[data-selected="true"] .ft-tree-card__head,
 .ft-tree-card[aria-current="true"] .ft-tree-card__head {
-  background: var(--design-selected-head-bg, #f3eadc);
+  border-start-start-radius: calc(var(--_card-radius) - 2px);
+  border-start-end-radius: calc(var(--_card-radius) - 2px);
+  background: var(--design-copper-tint, #f5ece0);
   color: var(--design-text-primary, #263b3a);
 }
 
@@ -106,12 +179,11 @@
 
 .ft-tree-card__state {
   padding: 1px 7px;
-  border: 1px solid currentColor;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   border-radius: var(--design-radius-pill, 999px);
   font-family: var(--design-font-numeral, Georgia, serif);
   font-size: 10px;
   font-weight: 400;
-  opacity: 0.85;
 }
 
 .ft-tree-card__meta {
@@ -122,6 +194,8 @@
   padding: 6px 12px;
   color: var(--design-text-secondary, #5c6b66);
   font-size: 11px;
+  font-family: var(--design-font-numeral, Georgia, serif);
+  font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
 }
 
@@ -131,26 +205,48 @@
   padding: 0;
 }
 .ft-tree-card__attrs li {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   min-block-size: 28px;
   padding: 4px 12px;
-  border-block-start: 1px solid var(--design-row-divider, #eeeee4);
+  border-block-start: 1px solid
+    color-mix(in srgb, var(--design-row-divider, #e6e4da) 75%, var(--design-surface, #fffcf6));
   font-size: 12px;
   overflow-wrap: anywhere;
+}
+.ft-tree-card__attrs li:last-child {
+  border-end-start-radius: calc(var(--_card-radius) - 1px);
+  border-end-end-radius: calc(var(--_card-radius) - 1px);
+}
+.ft-tree-card__attr-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .ft-tree-card__attrs small {
   flex: none;
   color: var(--design-copper-ink, #965c39);
   font-family: var(--design-font-numeral, Georgia, serif);
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: 11px;
 }
 
-.ft-tree-card__head:focus-visible {
-  outline: 3px solid var(--design-focus-ring, #b5775066);
-  outline-offset: -3px;
+/* Collapsed drawer state for dense ontology graphs */
+.ft-tree-card[data-collapsed="true"] .ft-tree-card__attrs {
+  display: none;
+}
+.ft-tree-card[data-collapsed="true"] .ft-tree-card__meta {
+  border-end-start-radius: calc(var(--_card-radius) - 1px);
+  border-end-end-radius: calc(var(--_card-radius) - 1px);
+}
+
+.ft-tree-card__head:focus-visible,
+.ft-pill-tab:focus-visible {
+  outline: 3px solid var(--design-focus-ring, rgba(181, 119, 80, 0.45));
+  outline-offset: 2px;
 }
 
 /* Edge Semantics: Solid Explicit vs Dashed Parent-Inherited */
@@ -174,7 +270,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ft-tree-card {
+  .ft-tree-card,
+  .ft-pill-tab {
     transition: none;
   }
 }
@@ -188,13 +285,23 @@
     background-color: CanvasText;
     border: 1px solid CanvasText;
   }
-  .ft-tree-card {
+  .ft-marker[data-kind="metric"] {
+    background-color: Canvas;
+    border: 2px solid CanvasText;
+  }
+  .ft-port {
+    background-color: Canvas;
+    border-color: CanvasText;
+  }
+  .ft-tree-card,
+  .ft-pill-tab {
     border-color: CanvasText;
     box-shadow: none;
   }
   .ft-tree-card[data-selected="true"],
-  .ft-tree-card[aria-current="true"] {
-    border-width: 3px;
+  .ft-tree-card[aria-current="true"],
+  .ft-pill-tab[aria-pressed="true"] {
+    border-width: 2px;
     border-color: Highlight;
   }
 }
