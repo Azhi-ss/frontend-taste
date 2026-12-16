@@ -1,44 +1,52 @@
 {
-  "$description": "Cupertino Tonal v2.5 (frontend-taste v2.5) W3C DTCG 2025.10 Design Tokens",
+  "$description": "Cupertino Tonal v2.6 (frontend-taste v2.6) W3C DTCG 2025.10 Design Tokens — Refined Clean White for FDE Industrial Briefings & Modern SaaS",
   "color": {
     "surface": {
-      "shell": { "$type": "color", "$value": "#f5f5f7", "$description": "L0 outer app shell and L2 recessed tonal well" },
-      "stage": { "$type": "color", "$value": "#ffffff", "$description": "L1 main workspace stage and L3 elevated inner card" },
-      "recessed": { "$type": "color", "$value": "#eaeaef", "$description": "Control track and input well placed on #f5f5f7" },
-      "recessedHover": { "$type": "color", "$value": "#e2e2e8", "$description": "Hovered tonal control or inactive switch track" },
-      "hover": { "$type": "color", "$value": "#f0f2f5", "$description": "Neutral tonal hover surface on white stage" },
+      "shell": { "$type": "color", "$value": "#f4f6f9", "$description": "L0 cool architectural silver-white app canvas" },
+      "stage": { "$type": "color", "$value": "#ffffff", "$description": "L1 crisp white card/panel surface paired with 1px optical cardRing" },
+      "subtle": { "$type": "color", "$value": "#f8fafc", "$description": "Tinted table header band and subtle inner KPI/inspector well" },
+      "recessed": { "$type": "color", "$value": "#eef1f6", "$description": "Segmented control track and recessed neutral control background" },
+      "recessedHover": { "$type": "color", "$value": "#e2e7ef", "$description": "Hovered tonal control or inactive switch track" },
+      "charcoal": { "$type": "color", "$value": "#18181b", "$description": "5% obsidian charcoal visual anchor for header pill, active filter thumb, and edge telemetry terminal" },
+      "hover": { "$type": "color", "$value": "#f1f5f9", "$description": "Neutral tonal hover surface on white cards" },
       "rowHover": { "$type": "color", "$value": "#f5f9ff", "$description": "Subtle blue-tinted active or hovered table row" },
-      "selected": { "$type": "color", "$value": "#e8f2ff", "$description": "Google-M3 inspired borderless active navigation tonal fill" }
+      "selected": { "$type": "color", "$value": "#eff6ff", "$description": "Active navigation tonal pill and selected table row background" }
     },
     "ink": {
-      "primary": { "$type": "color", "$value": "#1d1d1f", "$description": "Near-black primary ink (16.83:1 AAA on white, 15.46:1 AAA on #f5f5f7)" },
-      "secondary": { "$type": "color", "$value": "#6e6e73", "$description": "Dual-surface secondary ink (5.07:1 on white, 4.66:1 AA on #f5f5f7)" },
-      "disabled": { "$type": "color", "$value": "#86868b", "$description": "Placeholder and disabled label ink only" },
+      "primary": { "$type": "color", "$value": "#1d1d1f", "$description": "Near-black primary ink (16.83:1 AAA on white, 15.55:1 AAA on #f4f6f9)" },
+      "secondary": { "$type": "color", "$value": "#525e6f", "$description": "Cool slate secondary ink (6.58:1 on white, 6.29:1 on #f8fafc, 6.08:1 on #f4f6f9 — AA+ everywhere)" },
+      "disabled": { "$type": "color", "$value": "#8492a6", "$description": "Placeholder, chart minor grid label, and disabled ink" },
       "onAccent": { "$type": "color", "$value": "#ffffff", "$description": "Label ink on solid #0071e3 primary CTA" },
-      "accentSoftInk": { "$type": "color", "$value": "#0051a8", "$description": "Accessible foreground ink on #e8f2ff tonal active pill (6.7:1 AA+)" }
+      "onCharcoal": { "$type": "color", "$value": "#e4e4e7", "$description": "Primary monospace ink inside #18181b charcoal terminal (13.96:1 AAA)" },
+      "onCharcoalMuted": { "$type": "color", "$value": "#a1a1aa", "$description": "Header/muted ink inside #18181b charcoal terminal (6.91:1 AA+)" },
+      "accentSoftInk": { "$type": "color", "$value": "#0051a8", "$description": "Accessible foreground ink on #eff6ff tonal active pill (7.04:1 AAA)" }
     },
     "border": {
-      "rowHairline": { "$type": "color", "$value": "#efeff4", "$description": "1px horizontal table row separator on #ffffff surfaces" },
-      "dividerOnCanvas": { "$type": "color", "$value": "rgba(0, 0, 0, 0.07)", "$description": "Adaptive 1px hairline inside #f5f5f7 wells and sidebars" },
-      "fieldRing": { "$type": "color", "$value": "rgba(0, 0, 0, 0.04)", "$description": "1px inset optical ring for borderless inputs on bright displays" },
-      "subtle": { "$type": "color", "$value": "#e5e5ea", "$description": "Optional fallback subtle rule" },
-      "overlayRing": { "$type": "color", "$value": "rgba(0, 0, 0, 0.06)", "$description": "1px shadow-as-border perimeter ring strictly for floating Overlays" },
+      "cardRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.075)", "$description": "1px optical hairline border preventing white cards from washing out on projectors" },
+      "rowHairline": { "$type": "color", "$value": "#ebeef3", "$description": "1px horizontal table row and panel header divider" },
+      "dividerOnCanvas": { "$type": "color", "$value": "rgba(15, 23, 42, 0.075)", "$description": "Adaptive 1px hairline inside recessed wells and sidebars" },
+      "fieldRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.08)", "$description": "1px crisp optical border for inputs and secondary buttons" },
+      "charcoalBorder": { "$type": "color", "$value": "#27272a", "$description": "1px divider and perimeter border inside #18181b charcoal terminal" },
+      "subtle": { "$type": "color", "$value": "#e2e8f0", "$description": "Fallback subtle structural rule" },
+      "overlayRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.08)", "$description": "1px shadow-as-border perimeter ring for floating Overlays" },
       "focusRing": { "$type": "color", "$value": "rgba(0, 113, 227, 0.24)", "$description": "3px outer focus-visible ring paired with 1px #0071e3 border" }
     },
     "brand": {
-      "actionBlue": { "$type": "color", "$value": "#0071e3", "$description": "Single primary CTA and active switch fill (4.70:1 AA with white)" },
+      "actionBlue": { "$type": "color", "$value": "#0071e3", "$description": "Single primary CTA, chart primary spline, and active switch fill (4.70:1 AA with white)" },
       "actionBlueHover": { "$type": "color", "$value": "#0077ed", "$description": "Primary CTA hover fill" }
     },
     "status": {
-      "mutedCompletedDot": { "$type": "color", "$value": "#248a3d", "$description": "6px dot for normal completed rows (no pill background)" },
+      "mutedCompletedDot": { "$type": "color", "$value": "#16a34a", "$description": "6px live pulse or completed indicator dot" },
+      "terminalOk": { "$type": "color", "$value": "#34d399", "$description": "Emerald online/gain readout on #18181b charcoal terminal (9.22:1 AAA)" },
+      "terminalInfo": { "$type": "color", "$value": "#60a5fa", "$description": "Image/tag highlight on #18181b charcoal terminal (6.97:1 AA+)" },
       "runningText": { "$type": "color", "$value": "#0051a8" },
-      "runningBg": { "$type": "color", "$value": "#e8f2ff" },
+      "runningBg": { "$type": "color", "$value": "#eff6ff" },
       "reviewText": { "$type": "color", "$value": "#9e5e00" },
       "reviewBg": { "$type": "color", "$value": "#fff5e5" },
       "failedText": { "$type": "color", "$value": "#c41c13" },
       "failedBg": { "$type": "color", "$value": "#ffefee" },
-      "deltaGainText": { "$type": "color", "$value": "#1d7a46" },
-      "deltaGainBg": { "$type": "color", "$value": "#eaf7ef" }
+      "deltaGainText": { "$type": "color", "$value": "#047857" },
+      "deltaGainBg": { "$type": "color", "$value": "#ecfdf5" }
     }
   },
   "typography": {
@@ -50,15 +58,15 @@
   },
   "dimension": {
     "radius": {
-      "xs": { "$type": "dimension", "$value": "6px" },
-      "segmentThumb": { "$type": "dimension", "$value": "7px", "$description": "Concentric inner thumb radius (10px outer track - 3px padding)" },
-      "control": { "$type": "dimension", "$value": "10px" },
-      "inner": { "$type": "dimension", "$value": "14px" },
-      "panel": { "$type": "dimension", "$value": "20px" },
+      "xs": { "$type": "dimension", "$value": "5px", "$description": "Micro badges, code chips, and keycaps" },
+      "segmentThumb": { "$type": "dimension", "$value": "6px", "$description": "Concentric inner thumb radius (8px outer track - 2px padding)" },
+      "control": { "$type": "dimension", "$value": "8px", "$description": "Buttons, inputs, and segmented outer track" },
+      "inner": { "$type": "dimension", "$value": "9px", "$description": "KPI cards, charcoal terminal block, and inspector inner wells" },
+      "panel": { "$type": "dimension", "$value": "12px", "$description": "Crisp engineering panel radius (tightened from consumer 20px)" },
       "pill": { "$type": "dimension", "$value": "999px" }
     },
     "table": {
-      "rowHeight": { "$type": "dimension", "$value": "46px" }
+      "rowHeight": { "$type": "dimension", "$value": "44px" }
     }
   }
 }

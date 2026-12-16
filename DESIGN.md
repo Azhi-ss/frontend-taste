@@ -96,12 +96,12 @@ texture:
 <!-- frontend-taste:v1 -->
 # 我的前端审美与多主题规范（`DESIGN.md`）
 
-> 一句话：**克制、耐看、反 AI 套路的个人审美底座，默认搭载 `comic` 漫画主题，并列提供 `cupertino-tonal` 纯净无框白底主题与 `scholarly-atlas` 温润博物图谱主题。**
+> 一句话：**克制、耐看、反 AI 套路的个人审美底座，默认搭载 `comic` 漫画主题，并列提供 `cupertino-tonal` 精修白底汇报主题与 `scholarly-atlas` 温润博物图谱主题。**
 
 ### 两层与三主题注入规则
 
 - **第一层 · 个人审美底座（全局常驻）**：无论构建落地页、对话应用、内容排版、小工具还是专业工作台，本文件的构图秩序、可观测尺度、反套路禁令、文案克制与可访问性规则始终生效（仅服从用户明确指令与宿主既有规范）。
-- **第二层 · 并列视觉主题（`comic` 默认 / `cupertino-tonal` 纯净白底 / `scholarly-atlas` 学术图谱）**：个人创意界面默认用 `Comic`（配套 `tokens/comic.dtcg.json`）；现代 AI 产品、通用 SaaS 与苹果/谷歌式极简白底界面切 `themes/cupertino-tonal.md`（`--theme clean`）；知识图谱与科研政企工作台切 `themes/scholarly-atlas.md`（`--theme atlas`）；成熟宿主项目未要求换肤时仅注入第一层底座。
+- **第二层 · 并列视觉主题（`comic` 默认 / `cupertino-tonal` 纯净白底 / `scholarly-atlas` 学术图谱）**：个人创意界面默认用 `Comic`（配套 `tokens/comic.dtcg.json`）；FDE 工业交付汇报、现代 AI 与 SaaS 界面切 `themes/cupertino-tonal.md`（`--theme clean`）；知识图谱与档案工作台切 `themes/scholarly-atlas.md`（`--theme atlas`）；成熟宿主项目未要求换肤时仅注入第一层底座。
 - **按需组件模块**：可复用元件（`bubble`、`comic-panel`、`tonal-panel`、`tree-card`、`evidence-card`）放在 `components/<slug>/` 中按需读取，全局规范不绑定单一业务骨架。
 
 ## 个人审美底座

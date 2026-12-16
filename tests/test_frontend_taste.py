@@ -106,13 +106,17 @@ class CanonicalStyleTests(unittest.TestCase):
             hashlib.sha256(clean_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(clean_text, 'themes/cupertino-tonal.md'), clean_text)
         for expected in (
-            'version: "2.5"',
+            'version: "2.6"',
             'slug: "cupertino-tonal"',
-            'canvas: "#f5f5f7"',
-            'secondary: "#6e6e73"',
+            'canvas: "#f4f6f9"',
+            'charcoal: "#18181b"',
+            'secondary: "#525e6f"',
             'accent: "#0071e3"',
-            'segmentThumb: "7px"',
+            'cardRing: "rgba(15, 23, 42, 0.075)"',
+            'panel: "12px"',
+            'segmentThumb: "6px"',
             '[data-surface]',
+            'preserveAspectRatio="none"',
             '## Cupertino Tonal 风格主题',
             'isOnSurface',
         ):
@@ -120,6 +124,9 @@ class CanonicalStyleTests(unittest.TestCase):
         token_text = (ROOT / 'tokens' / 'cupertino-tonal.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(
             inject.validate_style(token_text, 'tokens/cupertino-tonal.dtcg.json'), token_text)
+        token_data = json.loads(token_text)
+        self.assertEqual(token_data['color']['surface']['charcoal']['$value'], '#18181b')
+        self.assertEqual(token_data['dimension']['radius']['panel']['$value'], '12px')
 
     def test_missing_required_section_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'sections'):
@@ -310,9 +317,13 @@ class ComponentTests(unittest.TestCase):
         tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')
         tonal_html = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.html').read_text(encoding='utf-8')
         self.assertIn('[data-surface="recessed"]', tonal_css)
-        self.assertIn('--design-radius-segment-thumb, 7px', tonal_css)
+        self.assertIn('--design-radius-segment-thumb, 6px', tonal_css)
+        self.assertIn('.ft-tonal-terminal', tonal_css)
+        self.assertIn('.ft-tonal-icon-tile', tonal_css)
+        self.assertIn('.ft-tonal-inline-bar', tonal_css)
         self.assertIn('(hover: hover) and (pointer: fine)', tonal_css)
         self.assertNotIn('style="', tonal_html)
+        self.assertNotIn('preserveAspectRatio="none"', tonal_html)
 
         tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')
         evidence_css = (ROOT / 'components' / 'evidence-card' / 'evidence-card.css').read_text(encoding='utf-8')

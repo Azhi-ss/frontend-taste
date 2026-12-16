@@ -3,29 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tonal Panel v2.5 · Cupertino Tonal Preview</title>
+  <title>Tonal Panel v2.6 · Cupertino Tonal Refined Preview</title>
   <link rel="stylesheet" href="tonal-panel.css">
   <style>
     body { margin: 0; }
     .layout {
       display: grid;
-      grid-template-columns: 232px minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: 228px minmax(0, 1fr);
+      gap: 14px;
       min-block-size: 100vh;
-      padding: 12px;
+      padding: 14px;
       box-sizing: border-box;
     }
-    .sidebar { padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .brand { font-size: 17px; font-weight: 600; padding: 4px 10px 10px; letter-spacing: -0.02em; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
-    .kpi-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 20px; align-items: start; }
-    .kv { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 10px 0; color: #6e6e73; }
-    .kv b { color: #1d1d1f; font-family: "SF Mono", ui-monospace, monospace; font-weight: 500; }
-    .note-card { margin: 14px 0; }
-    .overlay-demo { margin-block-start: 20px; max-inline-size: 420px; }
+    .sidebar { padding: 12px 8px; display: flex; flex-direction: column; gap: 6px; }
+    .brand { font-size: 16px; font-weight: 600; padding: 4px 10px 10px; letter-spacing: -0.02em; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin-block-end: 6px; font-size: 12px; color: #525e6f; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 18px 0; }
+    .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kpi-mid { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+    .kpi-nums { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+    .kpi-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: #525e6f; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 16px; align-items: start; }
+    .kv { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin: 8px 0; color: #525e6f; }
+    .kv b { color: #1d1d1f; font-family: "SF Mono", ui-monospace, monospace; font-weight: 600; }
+    .terminal-wrap { margin: 12px 0; }
+    .note-card { margin: 12px 0; }
+    .overlay-demo { margin-block-start: 18px; max-inline-size: 420px; }
+    .num { text-align: right; }
     @media (max-width: 960px) {
       .layout, .workspace { grid-template-columns: 1fr; }
     }
@@ -34,27 +40,27 @@
 <body class="ft-tonal-shell" data-surface="canvas">
   <div class="layout">
     <aside class="sidebar" data-surface="sidebar" aria-label="主导航">
-      <div class="brand">Studio</div>
+      <div class="brand">FDE Studio</div>
       <div class="ft-tonal-search">
-        <input class="ft-tonal-input" type="search" placeholder="搜索项目或实验" aria-label="搜索项目或实验">
+        <input class="ft-tonal-input" type="search" placeholder="搜索工单或产线批次" aria-label="搜索工单或产线批次">
         <kbd class="ft-tonal-kbd">⌘K</kbd>
       </div>
-      <button type="button" class="ft-tonal-nav-item"><span>工作概览</span></button>
-      <button type="button" class="ft-tonal-nav-item" aria-current="page"><span>模型评测</span></button>
-      <button type="button" class="ft-tonal-nav-item"><span>数据集管理</span></button>
-      <button type="button" class="ft-tonal-nav-item"><span>推理节点</span></button>
+      <button type="button" class="ft-tonal-nav-item"><span>总览看板</span></button>
+      <button type="button" class="ft-tonal-nav-item" aria-current="page"><span>驻场交付评审</span></button>
+      <button type="button" class="ft-tonal-nav-item"><span>基准数据集</span></button>
+      <button type="button" class="ft-tonal-nav-item"><span>边缘推理节点</span></button>
 
       <section class="ft-tonal-overlay overlay-demo" data-surface="overlay" aria-label="命令面板浮层样例">
         <div class="ft-tonal-search">
-          <input class="ft-tonal-input" type="text" value="RUN-2048" aria-label="快速跳转命令">
+          <input class="ft-tonal-input" type="text" value="WP-15" aria-label="快速跳转命令">
           <kbd class="ft-tonal-kbd">ESC</kbd>
         </div>
         <ul class="ft-tonal-cmd-list" role="listbox" aria-label="匹配动作">
           <li class="ft-tonal-cmd-item" role="option" aria-selected="true">
-            <span>对比 RUN-2048 与基线指标</span><kbd class="ft-tonal-kbd">↵</kbd>
+            <span>对比 WP-15 预标注与人工基线</span><kbd class="ft-tonal-kbd">↵</kbd>
           </li>
           <li class="ft-tonal-cmd-item" role="option" aria-selected="false">
-            <span>导出评测日志 CSV</span><kbd class="ft-tonal-kbd">⌘E</kbd>
+            <span>导出阶段评审报表 CSV</span><kbd class="ft-tonal-kbd">⌘E</kbd>
           </li>
         </ul>
       </section>
@@ -63,108 +69,171 @@
     <main class="ft-tonal-stage" data-surface="surface">
       <header class="topbar">
         <div>
-          <h1 class="ft-tonal-title">多模态检索基线评测</h1>
-          <p class="ft-tonal-subtitle">对比蒸馏模型在三组基准集上的召回率与端到端延迟</p>
+          <div class="eyebrow">
+            <span class="ft-tonal-badge-dark">FDE PHASE-1</span>
+            <span>LCO 产线表征质检闭环 · 5,200 颗粒基准集</span>
+          </div>
+          <h1 class="ft-tonal-title">产线智能体驻场交付与一期评审看板</h1>
+          <p class="ft-tonal-subtitle">对比智能体闭环与传统人工串联在连续 8 个产线批次上的交付周期与在线精度</p>
         </div>
         <div class="actions">
-          <div class="ft-tonal-segmented" role="tablist" aria-label="批次筛选">
-            <button type="button" role="tab" aria-selected="true">全部批次</button>
-            <button type="button" role="tab" aria-selected="false">进行中</button>
-            <button type="button" role="tab" aria-selected="false">已归档</button>
+          <div class="ft-tonal-segmented" data-tone="charcoal" role="tablist" aria-label="工单状态筛选">
+            <button type="button" role="tab" aria-selected="true">全部 6</button>
+            <button type="button" role="tab" aria-selected="false">已投产 3</button>
+            <button type="button" role="tab" aria-selected="false">联调中 2</button>
           </div>
-          <button type="button" class="ft-tonal-btn" data-variant="primary">新建评测</button>
+          <button type="button" class="ft-tonal-btn" data-variant="primary">导出评审快照</button>
         </div>
       </header>
 
-      <section class="kpis" aria-label="核心评测指标">
-        <div class="ft-tonal-well" data-surface="recessed">
-          <span class="ft-tonal-kpi__label">平均 Top-1 召回率</span>
-          <div class="kpi-foot">
-            <strong class="ft-tonal-kpi__value">94.8%</strong>
-            <span class="ft-tonal-status" data-status="gain">+1.6% 较基线</span>
+      <section class="kpis" aria-label="核心交付指标">
+        <article class="ft-tonal-kpi-card">
+          <div class="kpi-head">
+            <span class="ft-tonal-kpi__label">单批次串联交付周期</span>
+            <span class="ft-tonal-icon-tile" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            </span>
           </div>
-        </div>
-        <div class="ft-tonal-well" data-surface="recessed">
-          <span class="ft-tonal-kpi__label">P95 推理延迟</span>
-          <div class="kpi-foot">
-            <strong class="ft-tonal-kpi__value">38 ms</strong>
-            <span class="ft-tonal-kpi__label">阈值 50 ms 以内</span>
+          <div class="kpi-mid">
+            <div class="kpi-nums">
+              <strong class="ft-tonal-kpi__value">5.6 天</strong>
+              <span class="ft-tonal-status" data-status="gain">-55.2%</span>
+            </div>
+            <svg class="ft-tonal-spark" viewBox="0 0 68 24" aria-hidden="true">
+              <polyline fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" points="3,4 15,10 27,13 39,16 51,18 63,20"/>
+              <circle cx="63" cy="20" r="2.4" fill="#0071e3"/>
+            </svg>
           </div>
-        </div>
-        <div class="ft-tonal-well" data-surface="recessed">
-          <span class="ft-tonal-kpi__label">通过用例组</span>
-          <div class="kpi-foot">
-            <strong class="ft-tonal-kpi__value">1,240 / 1,248</strong>
-            <span class="ft-tonal-status" data-status="review">8 项待复核</span>
+          <div class="ft-tonal-meter"><span class="ft-tonal-meter__fill"></span></div>
+          <div class="kpi-meta"><span>人工基线 12.5 天</span><span>目标 ≤ 6.0 天</span></div>
+        </article>
+
+        <article class="ft-tonal-kpi-card">
+          <div class="kpi-head">
+            <span class="ft-tonal-kpi__label">在线粒径识别准确率</span>
+            <span class="ft-tonal-icon-tile" data-tone="green" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
           </div>
-        </div>
+          <div class="kpi-mid">
+            <div class="kpi-nums">
+              <strong class="ft-tonal-kpi__value">96.2%</strong>
+              <span class="ft-tonal-status" data-status="gain">+5.1 pt</span>
+            </div>
+            <svg class="ft-tonal-spark" viewBox="0 0 68 24" aria-hidden="true">
+              <polyline fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round" points="3,19 15,16 27,13 39,10 51,7 63,5"/>
+              <circle cx="63" cy="5" r="2.4" fill="#047857"/>
+            </svg>
+          </div>
+          <div class="ft-tonal-meter"><span class="ft-tonal-meter__fill" data-tone="green"></span></div>
+          <div class="kpi-meta"><span>留存红线 ≥ 80.0%</span><span>连续 8 批稳态</span></div>
+        </article>
+
+        <article class="ft-tonal-kpi-card">
+          <div class="kpi-head">
+            <span class="ft-tonal-kpi__label">核心工作包闭环率</span>
+            <span class="ft-tonal-icon-tile" data-tone="amber" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 14 12 19 22 14"/></svg>
+            </span>
+          </div>
+          <div class="kpi-mid">
+            <div class="kpi-nums">
+              <strong class="ft-tonal-kpi__value">14 / 17</strong>
+              <span class="ft-tonal-status" data-status="review">2 项联调</span>
+            </div>
+            <svg class="ft-tonal-spark" viewBox="0 0 68 24" aria-hidden="true">
+              <polyline fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" points="3,20 18,16 33,13 48,9 63,6"/>
+              <circle cx="63" cy="6" r="2.4" fill="#d97706"/>
+            </svg>
+          </div>
+          <div class="ft-tonal-meter"><span class="ft-tonal-meter__fill" data-tone="amber"></span></div>
+          <div class="kpi-meta"><span>完成度 82.4%</span><span>卡点 WP-28</span></div>
+        </article>
       </section>
 
-      <section class="workspace" aria-label="批次记录与配置摘要">
-        <div class="ft-tonal-table-wrap">
-          <table class="ft-tonal-table">
-            <thead>
-              <tr>
-                <th scope="col">批次编号</th>
-                <th scope="col">模型配置</th>
-                <th scope="col">Top-1 召回</th>
-                <th scope="col">P95 延迟</th>
-                <th scope="col">状态</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-active="true">
-                <td>RUN-2048</td>
-                <td>Qwen-VL-Distill-7B</td>
-                <td>94.8%</td>
-                <td>38 ms</td>
-                <td><span class="ft-tonal-status">已完成</span></td>
-              </tr>
-              <tr>
-                <td>RUN-2047</td>
-                <td>Qwen-VL-Distill-7B</td>
-                <td>93.5%</td>
-                <td>42 ms</td>
-                <td><span class="ft-tonal-status" data-status="running">进行中</span></td>
-              </tr>
-              <tr>
-                <td>RUN-2046</td>
-                <td>Qwen-VL-Distill-7B</td>
-                <td>92.1%</td>
-                <td>45 ms</td>
-                <td><span class="ft-tonal-status">已完成</span></td>
-              </tr>
-              <tr>
-                <td>RUN-2044</td>
-                <td>Qwen-VL-Distill-7B</td>
-                <td>88.4%</td>
-                <td>64 ms</td>
-                <td><span class="ft-tonal-status" data-status="failed">超时失败</span></td>
-              </tr>
-            </tbody>
-          </table>
+      <section class="workspace" aria-label="工作包台账与检视面板">
+        <div class="ft-tonal-panel">
+          <div class="ft-tonal-table-wrap">
+            <table class="ft-tonal-table">
+              <thead>
+                <tr>
+                  <th scope="col">工单</th>
+                  <th scope="col">交付工作包</th>
+                  <th scope="col">状态</th>
+                  <th scope="col" class="num">数据覆盖</th>
+                  <th scope="col" class="num">周期变化</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-active="true">
+                  <td><span class="ft-tonal-code">WP-15</span></td>
+                  <td>AI 预标注与粒径分布自动提取</td>
+                  <td><span class="ft-tonal-status" data-status="gain">已投产</span></td>
+                  <td class="num">
+                    <span class="ft-tonal-inline-bar">
+                      <span class="ft-tonal-inline-bar__track"><span class="ft-tonal-inline-bar__fill"></span></span>
+                      <span>94%</span>
+                    </span>
+                  </td>
+                  <td class="num">4.0d → 1.1d</td>
+                </tr>
+                <tr>
+                  <td><span class="ft-tonal-code">WP-27</span></td>
+                  <td>跨批次配方质检工作流复用</td>
+                  <td><span class="ft-tonal-status">已投产</span></td>
+                  <td class="num">
+                    <span class="ft-tonal-inline-bar">
+                      <span class="ft-tonal-inline-bar__track"><span class="ft-tonal-inline-bar__fill"></span></span>
+                      <span>88%</span>
+                    </span>
+                  </td>
+                  <td class="num">2.5d → 1.0d</td>
+                </tr>
+                <tr>
+                  <td><span class="ft-tonal-code">WP-28</span></td>
+                  <td>后验校准模型一键容器镜像构建</td>
+                  <td><span class="ft-tonal-status" data-status="review">联调中</span></td>
+                  <td class="num">
+                    <span class="ft-tonal-inline-bar">
+                      <span class="ft-tonal-inline-bar__track"><span class="ft-tonal-inline-bar__fill" data-tone="amber"></span></span>
+                      <span>68%</span>
+                    </span>
+                  </td>
+                  <td class="num">1.5d → 0.9d</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <aside class="ft-tonal-well" data-surface="recessed" aria-label="RUN-2048 配置摘要">
-          <h2 class="ft-tonal-section-title">RUN-2048 配置摘要</h2>
-          <div class="kv"><span>量化精度</span><b>FP16</b></div>
-          <div class="kv"><span>采样温度</span><b>0.20</b></div>
+        <aside class="ft-tonal-well" data-surface="recessed" aria-label="WP-15 现场标定摘要">
+          <h2 class="ft-tonal-section-title">WP-15 现场标定与边缘状态</h2>
+          <div class="kv"><span>推理精度</span><b>96.2%</b></div>
+          <div class="kv"><span>边缘节点 P95</span><b>114 ms</b></div>
           <div class="kv">
             <span>自动回归拦截</span>
             <button type="button" role="switch" aria-checked="true" aria-label="自动回归拦截" class="ft-tonal-switch"></button>
           </div>
+          <section class="ft-tonal-terminal terminal-wrap" aria-label="边缘节点遥测摘要">
+            <div class="ft-tonal-terminal__head">
+              <span>EDGE TELEMETRY · NODE-A3</span>
+              <span class="ft-tonal-terminal__ok">● ONLINE</span>
+            </div>
+            <div>$ image: <span class="ft-tonal-terminal__hi">fde/sem-seg:v1.8.2</span></div>
+            <div>$ conf_gate=0.84 → auto_pass=<span class="ft-tonal-terminal__ok">81%</span></div>
+          </section>
           <hr class="ft-tonal-divider">
           <div class="ft-tonal-field">
-            <label class="ft-tonal-label" for="latency-cap">延迟告警阈值（ms）</label>
-            <input id="latency-cap" class="ft-tonal-input" type="text" value="50" aria-describedby="latency-hint">
-            <p id="latency-hint" class="ft-tonal-hint">灰槽内输入框经 [data-surface] 自动反色为纯白</p>
+            <label class="ft-tonal-label" for="conf-gate">自动放行置信度阈值</label>
+            <input id="conf-gate" class="ft-tonal-input" type="text" value="0.84" aria-describedby="conf-hint">
+            <p id="conf-hint" class="ft-tonal-hint">浅槽内输入框经 [data-surface] 自动反色为纯白</p>
           </div>
           <div class="ft-tonal-card note-card">
-            在长文档跨页图表子集上较上一版减少 24% 误召回。
+            直接标注人工成本下降 80%，复核仅抽检边界样本。
           </div>
           <div class="actions">
-            <button type="button" class="ft-tonal-btn">导出报告</button>
-            <button type="button" class="ft-tonal-btn" data-variant="ghost">重新运行</button>
+            <button type="button" class="ft-tonal-btn">保存现场结论</button>
+            <button type="button" class="ft-tonal-btn" data-variant="ghost">重置阈值</button>
           </div>
         </aside>
       </section>

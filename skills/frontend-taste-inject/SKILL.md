@@ -1,11 +1,10 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend aesthetic taste and visual themes (default Comic style, Cupertino Tonal clean Apple/Google white style, or Scholarly Atlas archival ontology style) before creating, changing, or reviewing UI, frontend, web pages, React/Vue components, CSS, SaaS dashboards, knowledge-graph workbenches, or visual styles (前端、页面、界面、组件、样式、审美、漫画风、苹果风、极简白底、博物图谱风). Read DESIGN.md or themes/*.md tokens and layout rules before writing UI code.
+description: Load the user's personal frontend aesthetic taste and visual themes (default Comic style, Cupertino Tonal refined clean white style for FDE industrial briefings & modern SaaS, or Scholarly Atlas archival ontology style) before creating, changing, or reviewing UI, frontend, web pages, React/Vue components, CSS, FDE deployment briefings, SaaS dashboards, knowledge-graph workbenches, or visual styles (前端、页面、界面、组件、样式、审美、漫画风、FDE汇报、苹果风、精修白底、博物图谱风). Read DESIGN.md or themes/*.md tokens and layout rules before writing UI code.
 ---
-
 # Frontend Taste Inject
 
-在创建、修改或审查前端界面前，按场景加载个人前端审美底座与对应视觉主题（默认 `comic`、纯净无框白底风 `cupertino-tonal` 或温润博物图谱风 `scholarly-atlas`），并在落代码前完成反套路自检。
+在创建、修改或审查前端界面前，按场景加载个人前端审美底座与对应视觉主题（默认 `comic`、精修光学白底风 `cupertino-tonal` 或温润博物图谱风 `scholarly-atlas`），并在落代码前完成反套路自检。
 
 ## 步骤
 
@@ -15,11 +14,11 @@ description: Load the user's personal frontend aesthetic taste and visual themes
    # 默认：个人效率工具、创意产品、轻量应用 -> 加载 Comic 主题（DESIGN.md）
    python3 "<skill-dir>/scripts/inject.py"
 
-   # 现代 AI 产品、通用 SaaS 控制台、苹果/谷歌式简洁白底界面 -> 加载 Cupertino Tonal 主题
+   # FDE 工业驻场交付与高管评审汇报、现代 AI 产品、通用 SaaS 控制台、精修白底界面 -> 加载 Cupertino Tonal 主题
    python3 "<skill-dir>/scripts/inject.py" --theme cupertino-tonal
    # 简写：--theme clean 或 --theme cupertino
 
-   # 学术/工业知识图谱、本体工作台、AI4S 科研平台、严肃政企 B 端 -> 加载 Scholarly Atlas 主题
+   # 知识图谱、本体档案工作台、AI4S 文献与古典学术型平台 -> 加载 Scholarly Atlas 主题
    python3 "<skill-dir>/scripts/inject.py" --theme scholarly-atlas
    # 简写：--theme atlas
    ```
@@ -33,13 +32,13 @@ description: Load the user's personal frontend aesthetic taste and visual themes
    - **第一层 · 个人审美底座（始终生效）**：单一视觉焦点、连续表面与层级克制、`65ch` 阅读行宽与圆角严格递减、反 AI 暗号禁令、平实文案与无障碍底线。
    - **第二层 · 并列视觉主题（共用 `--design-*` 语义变量）**：
      - **`comic`（默认皮肤，v2.5）**：奶油纸 `#fff5df`、深紫矢量墨线 `#29243d`、外重内轻（外框 `2px + 6px` 硬阴影，内层 `1px #dfd8ec` 零阴影）、单黄防撞（实心 `#ffd166` 全屏最多 1 处主 CTA，Segmented Tab 激活项用 `#ffe998` 预留透明边零抖动）、底座锚定按压物理（$\vec{T} + \vec{S} = (2\text{px}, 2\text{px})$）与 `2px #6c5ce7` 正交焦点环。
-     - **`cupertino-tonal`（纯净无框白底皮肤，v2.5）**：冷银灰 `#f5f5f7` ↔ 纯白 `#ffffff` 无框色阶嵌套、`[data-surface]` 变量级联 `isOnSurface` 反色与自适应灰底细线、同心圆角几何（`10px` 外轨配 `7px` 滑块）、Shadow-as-Border `Overlay` 浮层、近黑 `#1d1d1f` + 双底达标次级灰 `#6e6e73`、全屏唯一 `#0071e3` 行动蓝主按钮、字重封顶 `600` 与列表「正常态静音、异常态着色」。
+     - **`cupertino-tonal`（精修光学白底皮肤，v2.6，FDE 工业汇报与现代 SaaS 首选）**：冷银白 `#f4f6f9` + 纯白 `#ffffff` 配 `1px rgba(15,23,42,0.075)` 光学微描边与贴地微影（防投屏泛白）、`12/9/8/6/5px` 干练工程同心圆角、`[data-surface]` 变量级联反色、KPI 淡彩 SVG 图标座 + 等比 Sparkline + 进度细轨 + 表内微型进度条、`5%` `#18181b` 深炭黑压舱锚点（阶段胶囊/激活筛选/边缘遥测终端窗）、主图表 `1:1` 高清 `<canvas>` 渲染（严禁 `<svg preserveAspectRatio="none">` 压扁圆点与拉扯刻度）以及全屏唯一 `#0071e3` 主 CTA。
      - **`scholarly-atlas`（温润博物图谱皮肤，v2.5）**：亚麻宣纸 `#f4f1ea`、象牙面板 `#fffcf6`、`1px #dddcd2` 暖石细线、青瓷矿物绿 `#296b68` + 双阶古铜（框线 `#b57750`、小字 `#965c39`）+ 深灰紫文本墨 `#5e6287`、`Noto Serif SC` + `Georgia tabular-nums` 古典衬线混排、**四形正交**本体双编码（实体实心圆/关系菱形/属性圆角方/指标空心环）、跨界 `.ft-port` 端口句柄与 `color-mix()` 零孤儿色值。
 
 4. **动笔前两步自检（Two-Pass Critique）**：
    - 本页唯一的视觉主舞台与单个主行动按钮是什么？
    - 若用 `comic`：是否守住外层 `2px + 6px` 矢量硬阴影（禁用 `filter: drop-shadow`）、内层 `1px #dfd8ec` 零阴影、亮色填充锁死深紫字、实心 `#ffd166` 全屏仅 1 处且按钮符合底座锚定按压？
-   - 若用 `cupertino-tonal`：是否用 `[data-surface]` 驱动无框色阶反色（页内零悬浮阴影）、分段控件满足 `10px/7px` 同心圆角、字重 `<=600`、触屏 `:hover` 门控、移动端输入 `16px` 防缩放且表格常规完成行去胶囊降噪？
+   - 若用 `cupertino-tonal`：是否给白卡配齐 `1px` 光学微描边与贴地微影、圆角收紧至 `12/9/8/6px`、KPI 卡与台账表补齐微视觉锚点（图标座/Sparkline/内联进度条）、引入 `<=5%` `#18181b` 炭黑压舱锚点，且主图表采用 `1:1` 高清渲染零拉伸变形（严禁 `preserveAspectRatio="none"`）？
    - 若用 `scholarly-atlas`：是否守住四形正交微标（指标为空心圆环）、小字 `#965c39/#5c6b66/#5e6287` 均 `>=4.5:1`、树节点 `.ft-port` 跨边不被裁切、数值列 `Georgia` 右对齐且微点阵仅限中央画布？
    - 是否排除了毛玻璃炫光、廉价渐变、标题单词斜体变色、普通卡片机械 `SECTION 01 //` 眉标、假 `01/02/03` 编号、按钮尾随 `→` 与空洞黑话？
 
