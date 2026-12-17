@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tree Card v2.5 · Scholarly Atlas Preview</title>
+  <title>Tree Card v2.7 · Scholarly Atlas De-AI Preview</title>
   <link rel="stylesheet" href="tree-card.css">
   <style>
     :root {
@@ -29,16 +29,8 @@
       color: var(--design-text-primary);
       font-family: var(--design-font-sans);
     }
-    .stage-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-block-end: 16px;
-    }
     h1 {
-      margin: 0;
+      margin: 0 0 14px;
       font: 600 22px/1.4 var(--design-font-serif);
     }
     .demo-flow {
@@ -46,7 +38,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 20px;
-      margin-block-start: 20px;
     }
     .demo-edges {
       min-inline-size: 132px;
@@ -57,34 +48,35 @@
   </style>
 </head>
 <body>
-  <header class="stage-bar">
-    <h1>四形正交本体节点与跨界端口契约</h1>
-    <div class="ft-pill-tabs" role="group" aria-label="画布视图切换">
-      <button type="button" class="ft-pill-tab" aria-pressed="true">继承结构树</button>
-      <button type="button" class="ft-pill-tab" aria-pressed="false">局部关联图</button>
-      <button type="button" class="ft-pill-tab" aria-pressed="false">属性矩阵</button>
+  <h1>四形正交本体节点与书刊底线导航契约</h1>
+
+  <div class="ft-atlas-toolbar">
+    <div class="ft-underline-tabs" role="tablist" aria-label="画布视图切换">
+      <button type="button" role="tab" class="ft-underline-tab" aria-selected="true">继承结构树<span class="ft-underline-tab__count">12</span></button>
+      <button type="button" role="tab" class="ft-underline-tab" aria-selected="false">局部关联图<span class="ft-underline-tab__count">34</span></button>
+      <button type="button" role="tab" class="ft-underline-tab" aria-selected="false">属性约束矩阵<span class="ft-underline-tab__count">86</span></button>
     </div>
-  </header>
+
+    <div class="ft-atlas-legend" aria-label="四形正交双编码图例">
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>实体</span>
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="relation" aria-hidden="true"></i>关系</span>
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>属性</span>
+      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>指标</span>
+    </div>
+  </div>
 
   <section class="ft-atlas-stage" aria-label="本体树节点样例">
-    <div class="ft-atlas-legend" aria-label="四形正交双编码图例">
-      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>实体 · 实心圆</span>
-      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="relation" aria-hidden="true"></i>关系 · 菱形</span>
-      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>属性 · 圆角方</span>
-      <span class="ft-atlas-legend__item"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>指标 · 空心环</span>
-    </div>
-
     <div class="demo-flow">
       <article class="ft-tree-card">
         <span class="ft-port" data-side="out" data-edge="explicit" aria-hidden="true"></span>
         <button type="button" class="ft-tree-card__head nodrag" aria-expanded="true" aria-pressed="false">
           <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>热处理上位工序</span>
-          <small class="ft-tree-card__state">Parent</small>
+          <small class="ft-tree-card__state">2 项</small>
         </button>
-        <div class="ft-tree-card__meta"><span>HeatTreatmentProcess</span><span>ENT_012</span></div>
+        <div class="ft-tree-card__meta"><span>ENT_012</span><span>上位基类</span></div>
         <ul class="ft-tree-card__attrs">
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>工序编码</span><small>string</small></li>
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>额定功率</span><small>float · kW</small></li>
+          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>适用合金</span><small>6xxx 系</small></li>
+          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>炉温均匀</span><small>±3.0 °C</small></li>
         </ul>
       </article>
 
@@ -104,12 +96,12 @@
         <span class="ft-port" data-side="out" data-edge="inherited" aria-hidden="true"></span>
         <button type="button" class="ft-tree-card__head nodrag" aria-expanded="true" aria-pressed="true">
           <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>固溶时效工序</span>
-          <small class="ft-tree-card__state">Selected</small>
+          <small class="ft-tree-card__state">2 项</small>
         </button>
-        <div class="ft-tree-card__meta"><span>SolutionAgingProcess</span><span>ENT_042</span></div>
+        <div class="ft-tree-card__meta"><span>ENT_042</span><span>继承自 ENT_012</span></div>
         <ul class="ft-tree-card__attrs">
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>固溶温度</span><small>float · °C</small></li>
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>淬火介质</span><small>enum</small></li>
+          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>固溶窗口</span><small>495~515°C</small></li>
+          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>交付状态</span><small>Temper T6</small></li>
         </ul>
       </article>
 
@@ -117,9 +109,9 @@
         <span class="ft-port" data-side="in" data-edge="inherited" aria-hidden="true"></span>
         <button type="button" class="ft-tree-card__head nodrag" aria-expanded="false">
           <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>人工时效子工序</span>
-          <small class="ft-tree-card__state">+4 项</small>
+          <small class="ft-tree-card__state">展开 4</small>
         </button>
-        <div class="ft-tree-card__meta"><span>ArtificialAging</span><span>ENT_049</span></div>
+        <div class="ft-tree-card__meta"><span>ENT_049</span><span>子类工序</span></div>
         <ul class="ft-tree-card__attrs">
           <li><span>时效保温时长</span><small>float · h</small></li>
         </ul>

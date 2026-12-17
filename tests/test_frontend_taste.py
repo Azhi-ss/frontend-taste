@@ -84,19 +84,29 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
         self.assertEqual(publish.validate_themes(ROOT), ['cupertino-tonal', 'scholarly-atlas'])
         for expected in (
-            'version: "2.5"',
+            'version: "2.7"',
             'slug: "scholarly-atlas"',
             'canvas: "#f4f1ea"',
             'secondary: "#5c6b66"',
             'copperInk: "#965c39"',
             'attributeInk: "#5e6287"',
+            'stage: "17px"',
+            'panel: "15px"',
+            'inner: "12px"',
+            'xs: "4px"',
             'Noto Serif SC',
             '空心圆环',
+            '书刊底线 Tab',
+            '三列对齐字段核验表',
             '## Scholarly Atlas 风格主题',
         ):
             self.assertIn(expected, atlas_text)
+        self.assertNotIn('ONTOLOGY ATLAS / V2.', atlas_text)
         token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(token_text, 'tokens/scholarly-atlas.dtcg.json'), token_text)
+        token_data = json.loads(token_text)
+        self.assertEqual(token_data['dimension']['radius']['stage']['$value'], '17px')
+        self.assertEqual(token_data['dimension']['radius']['xs']['$value'], '4px')
 
     def test_cupertino_tonal_theme_and_dtcg_tokens_are_valid(self):
         clean_path = ROOT / 'themes' / 'cupertino-tonal.md'
@@ -327,11 +337,17 @@ class ComponentTests(unittest.TestCase):
 
         tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')
         evidence_css = (ROOT / 'components' / 'evidence-card' / 'evidence-card.css').read_text(encoding='utf-8')
+        evidence_html = (ROOT / 'components' / 'evidence-card' / 'evidence-card.html').read_text(encoding='utf-8')
         self.assertNotIn('overflow: hidden', tree_css)
         self.assertIn('.ft-port', tree_css)
+        self.assertIn('.ft-underline-tab', tree_css)
         self.assertIn('.ft-marker[data-kind="metric"]', tree_css)
         self.assertIn('.ft-marker[data-kind="metric"]', evidence_css)
+        self.assertIn('.ft-spec-ledger', evidence_css)
+        self.assertIn('.ft-status-slip', evidence_css)
         self.assertNotIn('.ft-chip__dot', evidence_css)
+        self.assertNotIn('ONTOLOGY ATLAS', evidence_html)
+        self.assertNotIn('style="', evidence_html)
         self.assertIn('color-mix(in srgb', evidence_css)
 
     def test_missing_component_readme_fails(self):

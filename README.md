@@ -1,15 +1,15 @@
 # frontend-taste
 
-个人前端审美底座与三套并列视觉主题（`comic` + `cupertino-tonal` + `scholarly-atlas`，v2.6）的单一事实来源（single source of truth），供不同 Agent 在设计和实现界面前按需加载。
+个人前端审美底座与三套并列视觉主题（`comic` + `cupertino-tonal` + `scholarly-atlas`，v2.7）的单一事实来源（single source of truth），供不同 Agent 在设计和实现界面前按需加载。
 
 - **共享底座与默认主题：** [DESIGN.md](DESIGN.md)，包含全局常驻的「通用个人审美底座」与默认的「Comic v2.5 风格主题」（奶油纸、深紫矢量墨线、外重内轻、单黄防撞与底座锚定按压物理），配套 [tokens/comic.dtcg.json](tokens/comic.dtcg.json)。
 - **并列主题库：** [themes/](themes/README.md)
   - **[Cupertino Tonal v2.6](themes/cupertino-tonal.md)**（别名 `clean` / `cupertino`）：面向 **FDE 工业驻场交付、阶段评审汇报** 与现代 AI/SaaS 产品的精修白底系统——`#f4f6f9 + #ffffff` 清爽白底、`1px` 光学微描边与贴地微影、`12/9/8/6px` 工程同心圆角、KPI 淡彩图标座与迷你 Sparkline/表内进度轨、`5%` `#18181b` 炭黑遥测锚点及 `1:1` 高清图表反拉伸铁律，配套 [tokens/cupertino-tonal.dtcg.json](tokens/cupertino-tonal.dtcg.json)。
-  - **[Scholarly Atlas v2.5](themes/scholarly-atlas.md)**（别名 `atlas`）：亚麻宣纸、松烟深墨、青瓷矿物绿、双阶古铜、中英古典衬线混排与**四形正交**（圆/菱/方/空心环）本体双编码的温润博物图谱系统，配套 [tokens/scholarly-atlas.dtcg.json](tokens/scholarly-atlas.dtcg.json)。
+  - **[Scholarly Atlas v2.7](themes/scholarly-atlas.md)**（别名 `atlas`）：亚麻宣纸、松烟深墨、青瓷矿物绿、双阶古铜、温润 `17/15/12px` 纸本圆角层级与**四形正交**（圆/菱/方/空心环）本体双编码的博物图谱系统；深度剥离英文假眉标、彩虹数字、满屏圆胶囊雨与假聊天气泡等 AI 模板味，采用书刊底线 Tab、纯纸本引注与三列对齐字段核验表，配套 [tokens/scholarly-atlas.dtcg.json](tokens/scholarly-atlas.dtcg.json)。
 - **组件模块：** [components/](components/README.md)，按需读取的零依赖 HTML/CSS 参考实现，包含：
   - `comic`：`bubble`（原生矢量硬阴影与真实边框拼接漫画气泡）、`comic-panel`（外重内轻面板、底座锚定按钮、零抖动分段 Tab 与弱线表格）
   - `cupertino-tonal`：`tonal-panel`（`1px` 光学微描边白卡、`[data-surface]` 级联、同心 `8px/6px` 分段器、KPI 微视觉锚点、`5%` 炭黑终端窗与内联进度表）
-  - `scholarly-atlas`：`tree-card`（四形正交微标、跨界 `.ft-port` 端口句柄与可折叠结构树节点）、`evidence-card`（古典三色 KPI 刊头、Tufte `<blockquote cite>` 溯源卡片与 Booktabs 知识表格）
+  - `scholarly-atlas`：`tree-card`（四形正交微标、跨界 `.ft-port` 端口句柄、温润 `12px` 可折叠结构树节点与书刊底线 Tab）、`evidence-card`（中文学科面包屑与统一松烟墨刊头、纯纸本左铜线溯源引注、三列对齐字段核验表与 Booktabs 知识表格）
 - **两个 Skills：** `frontend-taste-inject`（按场景注入主题与组件）与 `frontend-taste-publish`（校验并发布设计资产）。
 
 ## 安装
@@ -36,7 +36,7 @@ python3 skills/frontend-taste-inject/scripts/inject.py --theme cupertino-tonal
 # 或简写：
 python3 skills/frontend-taste-inject/scripts/inject.py --theme clean
 
-# 切换加载 Scholarly Atlas 温润博物图谱主题（知识图谱、本体工作台、AI4S 科研与古典档案平台）
+# 切换加载 Scholarly Atlas 温润博物图谱主题（知识图谱、本体工作台、AI4S 科研与文献溯源平台）
 python3 skills/frontend-taste-inject/scripts/inject.py --theme scholarly-atlas
 # 或简写：
 python3 skills/frontend-taste-inject/scripts/inject.py --theme atlas

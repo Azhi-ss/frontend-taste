@@ -1,4 +1,4 @@
-/* Tree Card, 4-Shape Orthogonal Ontology Markers & Out-of-Bounds Ports (v2.5 Scholarly Atlas). */
+/* Tree Card v2.7: Editorial Underline Tabs, Borderless Inline Legend, 4-Shape Orthogonal Markers & Out-of-Bounds Ports (Preserves 17/15/12px Warm Paper Hierarchy). */
 .ft-atlas-stage {
   --_stage-bg: var(--design-raised, #fffdf7);
   --_stage-line: var(--design-divider, #dddcd2);
@@ -15,38 +15,59 @@
   font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
 }
 
-/* Celadon Pill View Switcher */
-.ft-pill-tabs {
+/* De-AI Editorial Monograph Underline Tabs (Replaces bubbly 999px pill tabs) */
+.ft-atlas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-block-end: 1px solid var(--design-divider, #dddcd2);
+  margin-block-end: var(--design-space-4, 16px);
+}
+
+.ft-underline-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 20px;
 }
-.ft-pill-tab {
+
+.ft-underline-tab {
   box-sizing: border-box;
-  padding: 5px 13px;
-  border: 1px solid var(--design-divider, #dddcd2);
-  border-radius: var(--design-radius-pill, 999px);
-  background: var(--design-surface, #fffcf6);
+  padding: 6px 2px 9px 2px;
+  margin-block-end: -1px;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
   color: var(--design-text-secondary, #5c6b66);
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--design-motion-normal, 160ms),
-    border-color var(--design-motion-normal, 160ms),
-    color var(--design-motion-normal, 160ms);
+  transition: color var(--design-motion-normal, 160ms),
+    border-color var(--design-motion-normal, 160ms);
 }
+
+.ft-underline-tab__count {
+  margin-inline-start: 4px;
+  font-family: var(--design-font-numeral, Georgia, serif);
+  font-size: 11.5px;
+  font-variant-numeric: lining-nums tabular-nums;
+  opacity: 0.85;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .ft-pill-tab:not([aria-pressed="true"]):hover {
-    border-color: var(--design-accent, #296b68);
-    background: var(--design-hover, #edf3ed);
+  .ft-underline-tab:not([aria-selected="true"]):not([aria-pressed="true"]):hover {
     color: var(--design-text-primary, #263b3a);
+    border-block-end-color: color-mix(in srgb, var(--design-accent, #296b68) 35%, transparent);
   }
 }
-.ft-pill-tab[aria-pressed="true"] {
-  border-color: var(--design-accent, #296b68);
-  background: var(--design-accent, #296b68);
-  color: #ffffff;
+
+.ft-underline-tab[aria-selected="true"],
+.ft-underline-tab[aria-pressed="true"] {
+  color: var(--design-accent-strong, #215855);
+  border-block-end-color: var(--design-accent, #296b68);
+  font-weight: 600;
 }
 
 /* 4-Shape Orthogonal Semantic Markers (>= 3.05:1 non-text contrast + 100% grayscale/high-contrast distinct):
@@ -80,24 +101,22 @@
   border: 2px solid var(--design-marker-metric, #8a9264);
 }
 
+/* Clean Borderless Inline Legend (No bubbly 999px pill wrapper) */
 .ft-atlas-legend {
   display: inline-flex;
   flex-wrap: wrap;
   gap: var(--design-space-4, 16px);
-  padding: 6px 14px;
-  border: 1px solid var(--design-divider, #dddcd2);
-  border-radius: var(--design-radius-pill, 999px);
-  background: var(--design-surface, #fffcf6);
+  padding: 4px 0 8px 0;
   color: var(--design-text-secondary, #5c6b66);
   font-size: 12px;
 }
 .ft-atlas-legend__item {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
-/* Structured Schema Tree Card: NO overflow:hidden on root so out-of-bounds .ft-port handles straddle borders cleanly */
+/* Structured Schema Tree Card: Preserves warm 12px radius & warm copper selected elevation; NO overflow:hidden on root */
 .ft-tree-card {
   --_card-radius: var(--design-radius-inner, 12px);
   box-sizing: border-box;
@@ -177,13 +196,17 @@
   overflow-wrap: anywhere;
 }
 
+/* 4px Archival Micro-Slip instead of 999px pill */
 .ft-tree-card__state {
-  padding: 1px 7px;
-  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: var(--design-radius-pill, 999px);
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: var(--design-radius-xs, 4px);
+  background: color-mix(in srgb, var(--design-surface, #fffcf6) 80%, transparent);
   font-family: var(--design-font-numeral, Georgia, serif);
   font-size: 10px;
   font-weight: 400;
+  white-space: nowrap;
+  flex: none;
 }
 
 .ft-tree-card__meta {
@@ -232,6 +255,7 @@
   font-family: var(--design-font-numeral, Georgia, serif);
   font-variant-numeric: lining-nums tabular-nums;
   font-size: 11px;
+  white-space: nowrap;
 }
 
 /* Collapsed drawer state for dense ontology graphs */
@@ -244,7 +268,7 @@
 }
 
 .ft-tree-card__head:focus-visible,
-.ft-pill-tab:focus-visible {
+.ft-underline-tab:focus-visible {
   outline: 3px solid var(--design-focus-ring, rgba(181, 119, 80, 0.45));
   outline-offset: 2px;
 }
@@ -271,7 +295,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ft-tree-card,
-  .ft-pill-tab {
+  .ft-underline-tab {
     transition: none;
   }
 }
@@ -294,14 +318,17 @@
     border-color: CanvasText;
   }
   .ft-tree-card,
-  .ft-pill-tab {
+  .ft-tree-card__state {
     border-color: CanvasText;
     box-shadow: none;
   }
   .ft-tree-card[data-selected="true"],
-  .ft-tree-card[aria-current="true"],
-  .ft-pill-tab[aria-pressed="true"] {
+  .ft-tree-card[aria-current="true"] {
     border-width: 2px;
     border-color: Highlight;
+  }
+  .ft-underline-tab[aria-selected="true"],
+  .ft-underline-tab[aria-pressed="true"] {
+    border-block-end: 3px solid Highlight;
   }
 }

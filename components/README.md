@@ -9,8 +9,8 @@
 | [Bubble](bubble/) | `comic` | HTML + CSS | 原生矢量硬阴影、真实边框拼接尖尾、单黄防撞局部黄标与带代码的对话漫画气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
 | [Comic Panel](comic-panel/) | `comic` | HTML + CSS | 外重内轻主工作台面板、底座锚定按压按钮组、零抖动 `#ffe998` 分段 Tab、`-2deg` 贴纸与弱线表格 | [CSS](comic-panel/comic-panel.css) · [HTML](comic-panel/comic-panel.html) |
 | [Tonal Panel](tonal-panel/) | `cupertino-tonal` | HTML + CSS | `1px` 光学微描边与贴地微影白卡、`[data-surface]` 变量级联、同心 `8px/6px` 分段器、KPI 图标座/Sparkline/进度轨、`5%` `#18181b` 炭黑终端块与内联进度台账表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
-| [Tree Card](tree-card/) | `scholarly-atlas` | HTML + CSS | 四形正交（圆/菱/方/空心环）双编码微标、跨界 `.ft-port` 端口句柄、可折叠继承属性树卡片与青瓷视图胶囊 | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
-| [Evidence Card](evidence-card/) | `scholarly-atlas` | HTML + CSS | 古典三色 `Georgia` KPI 刊头、Tufte `<blockquote cite>` 溯源抽取卡片、零孤儿色矿物状态胶囊与 Booktabs 知识表格 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
+| [Tree Card](tree-card/) | `scholarly-atlas` | HTML + CSS | 四形正交（圆/菱/方/空心环）双编码微标、跨界 `.ft-port` 端口句柄、温润 `12px` 可折叠属性树卡片与书刊底线视图 Tab | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
+| [Evidence Card](evidence-card/) | `scholarly-atlas` | HTML + CSS | 中文学科面包屑与统一松烟墨 KPI 刊头、纯纸本左铜线文献引注、三列对齐字段核验表、`4px` 档案方签与 Booktabs 知识表格 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
 
 ## 模块契约
 

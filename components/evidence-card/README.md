@@ -1,12 +1,12 @@
-# Evidence Card · 古典刊头、溯源抽取问答与 Booktabs 知识表格模块
+# Evidence Card · 去 AI 味典籍刊头、文献溯源档案与三列核验表模块
 
-面向科研与工业知识工作台的古典衬线三色 KPI 刊头（`.ft-atlas-masthead`）、AI 文献抽取复核卡片、Tufte 语义标准原文引用块、矿物四色状态胶囊及 Booktabs 低噪知识库表格（v2.5）。
+面向科研与工业知识工作台的去 AI 模板味典籍刊头（`.ft-atlas-masthead`）、文献/标准参数抽取核验档案卡片（`.ft-evidence-card`）、纯纸本原文引注、三列对齐字段核验表（`.ft-spec-ledger`）、`4px` 档案状态方签及 Booktabs 低噪知识库表格（v2.7）。
 
 ## 使用场景
 
-- 工作台顶栏刊头：仅保留唯一一处 `10px Georgia` 深红铜版本眉标（`ONTOLOGY ATLAS / V2.5`）、`Noto Serif SC` 主标题与松烟墨 / 深红铜 / 深灰紫三色 `Georgia tabular-nums` 统计指标带。
-- 文献/标准参数抽取结果的人工审核卡片（含提问气泡、置信度胶囊、带 `cite` 属性与 `<footer><cite>` 落款的语义 `blockquote`、统一四形正交 `.ft-marker` 参数胶囊与三级操作按钮）。
-- Booktabs 知识目录与抽取批次复核列表（`#f5f3ec` 暖石表头、`data-align="num"` 数值列严格右对齐与 `#e4eee7` 青瓷浅绿选中行）。
+- 工作台顶栏刊头：弃用全大写英文装饰假眉标与彩虹三色数字，采用**真实中文学科面包屑 + `Georgia` 标准号**（`.ft-atlas-breadcrumb`）、`Noto Serif SC` 主标题与**统一松烟深墨 `#263b3a` + `1px` 细竖线分隔**的统计指标带。
+- 文献/标准参数抽取核验档案卡：保留温润 `15px` 象牙面板圆角，移除假 AI 提问聊天气泡、豆绿底色『』块与散乱胶囊标签云，升级为**条款定位顶栏（`.ft-dossier-meta`）+ 纯纸本左铜线原文引注（`.ft-evidence-quote`）+ 三列对齐字段核验表（`.ft-spec-ledger`）**。
+- Booktabs 知识目录与复核台账：常规「已归档」行平实留白（零彩色胶囊、零 `✓` 装饰符），仅待复核/冲突/推导行使用克制的 `4px` 档案方签（`.ft-status-slip`）。
 
 ## 设计 Tokens
 
@@ -14,37 +14,37 @@
 
 | 组件变量 | Theme 来源 | 用途 |
 | --- | --- | --- |
-| `--design-surface` / `--design-raised` / `--design-subtle` | `colors.background.*` | 象牙面板（`#fffcf6`）、结果卡（`#fffdf7`）与引用块浅青底（`#f2f4eb`） |
+| `--design-surface` / `--design-raised` | `colors.background.*` | 象牙面板（`#fffcf6`，`15px` 圆角）与舞台底色（`#fffdf7`） |
 | `--design-accent` / `--design-accent-strong` | `colors.brand.accent*` | 主确认按钮青瓷绿（`#296b68` → hover `#215855`） |
-| `--design-copper-ink` / `--design-attribute-ink` | `colors.text.*` | 校准过 AA 的深红铜（`#965c39`）与深灰紫 KPI/文本墨（`#5e6287`，`5.70:1`） |
-| `--design-highlight` | `colors.brand.copper` | 原文引用块 `2px` 暖铜左竖线（`#b57750`） |
-| `--design-success` / `warning` / `error` / `info` | `colors.semantic.*` | 矿物四色状态文字与背景（`5.31:1–6.37:1` AA） |
+| `--design-text-primary` / `--design-copper-ink` | `colors.text.*` | 统一松烟墨 KPI 大数（`#263b3a`）与校准过 AA 的深红铜标准号/值域墨（`#965c39`） |
+| `--design-highlight` | `colors.brand.copper` | 纯纸本透明底原文引注 `1.5px` 暖铜左竖线（`#b57750`） |
+| `--design-warning` / `error` / `info` | `colors.semantic.*` | `4px` 档案异常/推导状态方签文字与浅底（AA 对比度） |
 | `--design-marker-entity` / `relation` / `attribute` / `metric` | `colors.semanticMarkers.*` | 与 `tree-card` 统一的四形正交微标（实心圆/菱形/圆角方/空心环） |
 
 ## 可访问性
 
-- 统一复用四形正交 `.ft-marker`（废弃早期仅支持 2 类的 `.ft-chip__dot`），确保指标（空心圆环）与实体（实心圆）在灰度及 `forced-colors: active` 下完全可辨；三色 KPI 数字全部满足 WCAG AA（深灰紫提升至 `#5e6287` 达 `5.70:1`）。
-- 原文摘录使用原生 `<blockquote cite="...">` 搭配 `<footer><cite>` 语义结构；表格数值列使用 `data-align="num"` 右对齐等宽衬线数字。
+- 统一复用四形正交 `.ft-marker`，确保指标（空心圆环）与实体（实心圆）在灰度及 `forced-colors: active` 下完全可辨；小号深红铜 `#965c39` 与次级墨 `#5c6b66` 均通过 WCAG AA。
+- 原文摘录使用原生 `<blockquote cite="...">` 搭配 `<footer><cite>` 语义结构；三列核验表与知识台账表数值列均使用 `data-align="num"` 右对齐等宽衬线数字。
 - 输入框强制 `box-sizing: border-box` 防止窄容器溢出，`<=720px` 自动升至 `16px` 字号防移动端缩放；聚焦统一展示 `3px` 暖铜焦点环。
 
 ## 参考实现
 
-- [evidence-card.css](evidence-card.css)：古典刊头、统一四形微标、零孤儿色状态胶囊、Tufte 引用块与 Booktabs 知识表格样式。
-- [evidence-card.html](evidence-card.html)：独立预览页，同屏展示三色 KPI 刊头、校验输入框、Booktabs 知识表格与 AI 抽取溯源卡片。
+- [evidence-card.css](evidence-card.css)：真实面包屑刊头、统一松烟墨 KPI、克制 `4px` 状态方签、纯纸本引注与三列对齐字段核验表样式。
+- [evidence-card.html](evidence-card.html)：零内联样式预览页，同屏展示去 AI 味刊头、Booktabs 台账表与结构化文献抽取核验档案。
 
 最小结构：
 
 ```html
 <article class="ft-evidence-card">
-  <header class="ft-evidence-card__head">
-    <h3 class="ft-evidence-card__title">6061-T6 固溶参数抽取</h3>
-    <span class="ft-status-pill" data-status="verified">置信度 0.94</span>
-  </header>
+  <div class="ft-dossier-meta">
+    <span>条款定位：<strong class="ft-dossier-meta__code">GB/T 16923 · §4.2</strong></span>
+    <span class="ft-dossier-meta__conf">抽取置信度 0.94</span>
+  </div>
   <blockquote class="ft-evidence-quote" cite="urn:std:gbt:16923:section-4.2">
     <p>固溶保温温度控制在 495~515°C，转移时间 ≤ 15s。</p>
-    <footer>依据标准：<cite class="ft-citation">GB/T 16923 §4.2</cite></footer>
+    <footer>原文出处：<cite class="ft-citation">GB/T 16923 §4.2</cite></footer>
   </blockquote>
 </article>
 ```
 
-来源：`Scholarly Atlas v2.5`（`themes/scholarly-atlas.md`）刊头、复核与问答溯源沉淀模块。
+来源：`Scholarly Atlas v2.7`（`themes/scholarly-atlas.md`）去 AI 味刊头、复核与文献溯源沉淀模块。
