@@ -98,11 +98,11 @@ texture:
 
 > 一句话：**克制、耐看、反 AI 套路的个人审美底座，默认搭载 `comic` 漫画主题，并列提供 `cupertino-tonal` 精修白底汇报主题与 `scholarly-atlas` 温润博物图谱主题。**
 
-### 两层与三主题注入规则
+### 两层架构与启发式主题选型
 
-- **第一层 · 个人审美底座（全局常驻）**：无论构建落地页、对话应用、内容排版、小工具还是专业工作台，本文件的构图秩序、可观测尺度、反套路禁令、文案克制与可访问性规则始终生效（仅服从用户明确指令与宿主既有规范）。
-- **第二层 · 并列视觉主题（`comic` 默认 / `cupertino-tonal` 纯净白底 / `scholarly-atlas` 学术图谱）**：个人创意界面默认用 `Comic`（配套 `tokens/comic.dtcg.json`）；FDE 工业交付汇报、现代 AI 与 SaaS 界面切 `themes/cupertino-tonal.md`（`--theme clean`）；知识图谱与档案工作台切 `themes/scholarly-atlas.md`（`--theme atlas`）；成熟宿主项目未要求换肤时仅注入第一层底座。
-- **按需组件模块**：可复用元件（`bubble`、`comic-panel`、`tonal-panel`、`tree-card`、`evidence-card`）放在 `components/<slug>/` 中按需读取，全局规范不绑定单一业务骨架。
+- **第一层 · 个人审美底座（常驻）**：所有界面共享构图秩序、尺度、反套路禁令、文案与无障碍底线（服从用户指令与成熟宿主规范）。
+- **第二层 · 启发式三主题空间**（CLI 缺省 `comic` ≠ 万能默认，按**「受众温度 × 屏幕主角」**自主决断）：自用把玩、轻快互动或硬核科普游乐场选 `comic`；FDE 工业交付汇报、定量实验榜单与现代 SaaS 选 `cupertino-tonal`（`--theme clean`）；知识图谱、条款文献溯源与沉静慢读选 `scholarly-atlas`（`--theme atlas`）。跨界需求果断拍板并用半句话说明考量。
+- **按需组件**：`bubble`、`comic-panel`、`tonal-panel`、`tree-card`、`evidence-card` 按匹配主题读取。
 
 ## 个人审美底座
 

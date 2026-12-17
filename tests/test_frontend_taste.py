@@ -401,6 +401,11 @@ class PackagingTests(unittest.TestCase):
             self.assertTrue(text.startswith('---\nname: ' + name + '\n'))
             self.assertIn('description:', text.split('---', 2)[1])
             self.assertTrue(any((skill_dir / 'scripts').glob('*.py')))
+        inject_skill = (ROOT / 'skills' / 'frontend-taste-inject' / 'SKILL.md').read_text(encoding='utf-8')
+        themes_readme = (ROOT / 'themes' / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('CLI 缺省 ≠ 万能默认', inject_skill)
+        self.assertIn('受众场合 × 屏幕主角 × 情绪温度', inject_skill)
+        self.assertIn('破格选用', themes_readme)
 
 
 if __name__ == '__main__':
