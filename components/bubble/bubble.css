@@ -1,4 +1,4 @@
-/* Bubble reference module (v2.5). Map --design-* from DESIGN.md / tokens/comic.dtcg.json. */
+/* Bubble reference module. Map --design-* from DESIGN.md / tokens/comic.dtcg.json. */
 .ft-bubble {
   --_bubble-bg: var(--design-surface, Canvas);
   --_bubble-text: var(--design-text-primary, CanvasText);

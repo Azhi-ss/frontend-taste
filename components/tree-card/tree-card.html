@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tree Card v2.7 · Scholarly Atlas De-AI Preview</title>
+  <title>Tree Card · Static HTML+CSS Specimen</title>
   <link rel="stylesheet" href="tree-card.css">
   <style>
     :root {
@@ -19,7 +19,7 @@
       --design-copper-tint: #f5ece0;
       --design-copper-ink: #965c39;
       --design-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
-      --design-font-numeral: Georgia, serif;
+      --design-font-numeral: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
       --design-font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     }
     body {
@@ -30,8 +30,13 @@
       font-family: var(--design-font-sans);
     }
     h1 {
-      margin: 0 0 14px;
+      margin: 0 0 6px;
       font: 600 22px/1.4 var(--design-font-serif);
+    }
+    .specimen-note {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--design-text-secondary);
     }
     .demo-flow {
       display: flex;
@@ -49,6 +54,7 @@
 </head>
 <body>
   <h1>四形正交本体节点与书刊底线导航契约</h1>
+  <p class="specimen-note" role="note">静态 HTML + CSS 样式样张（不含 JS 状态脚本）：同屏并排展示默认展开、选中态与折叠态（data-collapsed="true"）节点对照。</p>
 
   <div class="ft-atlas-toolbar">
     <div class="ft-underline-tabs" role="tablist" aria-label="画布视图切换">
@@ -89,6 +95,10 @@
           <path class="ft-edge-inherited" d="M4 11 H124 M118 6 L125 11 L118 16" />
         </svg>
         <div>按父类继承适用</div>
+        <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
+          <path class="ft-edge-converge" d="M4 11 H124 M118 6 L125 11 L118 16" />
+        </svg>
+        <div>多支汇合关系 · <span class="ft-stage-gate">汇合节点</span></div>
       </div>
 
       <article class="ft-tree-card" data-selected="true" aria-current="true">

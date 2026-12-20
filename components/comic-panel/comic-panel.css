@@ -1,4 +1,4 @@
-/* Comic Panel, Anchor-Preserving Tactile Controls & Inner-Light Table (v2.5 Comic). */
+/* Comic Panel, Anchor-Preserving Tactile Controls & Inner-Light Table. */
 .ft-comic-panel {
   --_panel-ink: var(--design-ink, #29243d);
   --_panel-divider: var(--design-divider, #dfd8ec);
@@ -242,6 +242,21 @@
   border-block-end: 1px solid var(--_panel-divider);
   font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
+}
+.ft-comic-table [data-align="num"] {
+  text-align: right;
+  font-family: var(--design-font-numeral, "Inter", -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.ft-comic-unit {
+  color: var(--design-text-tertiary, #6c6482);
+  font-weight: 400;
+  font-size: 12px;
+  margin-inline-start: 2px;
+}
+.ft-comic-empty {
+  color: var(--design-text-disabled, #998faa);
 }
 .ft-comic-table tbody tr:last-child td {
   border-block-end: 0;

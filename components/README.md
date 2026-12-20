@@ -1,24 +1,19 @@
 # Component Modules
 
-可复用组件的按需参考层。全局原则与设计 tokens 以 [DESIGN.md](../DESIGN.md)、[themes/](../themes/README.md) 及 [tokens/](../tokens/) 为准；这里保存可复制、可改造的零依赖模块，不引入重型组件框架。
+按需读取的零依赖 HTML/CSS 参考模块，全局原则与令牌见 [DESIGN.md](../DESIGN.md)、[themes/](../themes/README.md) 与 [tokens/](../tokens/)。
 
 ## 模块索引
 
-| 模块 | 主题亲和 | 类型 | 适用场景 | 参考实现 |
-| --- | --- | --- | --- | --- |
-| [Bubble](bubble/) | `comic` | HTML + CSS | 原生矢量硬阴影、真实边框拼接尖尾、单黄防撞局部黄标与带代码的对话漫画气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
-| [Comic Panel](comic-panel/) | `comic` | HTML + CSS | 外重内轻主工作台面板、底座锚定按压按钮组、零抖动 `#ffe998` 分段 Tab、`-2deg` 贴纸与弱线表格 | [CSS](comic-panel/comic-panel.css) · [HTML](comic-panel/comic-panel.html) |
-| [Tonal Panel](tonal-panel/) | `cupertino-tonal` | HTML + CSS | `1px` 光学微描边与贴地微影白卡、`[data-surface]` 变量级联、同心 `8px/6px` 分段器、KPI 图标座/Sparkline/进度轨、`5%` `#18181b` 炭黑终端块与内联进度台账表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
-| [Tree Card](tree-card/) | `scholarly-atlas` | HTML + CSS | 四形正交（圆/菱/方/空心环）双编码微标、跨界 `.ft-port` 端口句柄、温润 `12px` 可折叠属性树卡片与书刊底线视图 Tab | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
-| [Evidence Card](evidence-card/) | `scholarly-atlas` | HTML + CSS | 中文学科面包屑与统一松烟墨 KPI 刊头、纯纸本左铜线文献引注、三列对齐字段核验表、`4px` 档案方签与 Booktabs 知识表格 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
+| 模块 | 主题 | 职责 | 参考实现 |
+| --- | --- | --- | --- |
+| [Bubble](bubble/) | `comic` | 原生矢量硬阴影、CSS 边框尖尾与单黄防撞局部竖标对话气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
+| [Comic Panel](comic-panel/) | `comic` | 外重内轻面板、底座锚定按压按钮、零抖动 `#ffe998` Tab 与右对齐等高数字弱线表 | [CSS](comic-panel/comic-panel.css) · [HTML](comic-panel/comic-panel.html) |
+| [Tonal Panel](tonal-panel/) | `cupertino-tonal` | `1px` 光学微描边白卡、`[data-surface]` 级联、KPI 微锚点、`5%` 炭黑终端与置顶基线表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
+| [Tree Card](tree-card/) | `scholarly-atlas` | 四形正交微标、跨界端口、多支汇合谱系边、无衬线等高数字与书刊底线 Tab | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
+| [Evidence Card](evidence-card/) | `scholarly-atlas` | 中文学科刊头、单色松烟墨 KPI、多源出处签、透明底左铜线引注与三列核验表 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
+| [Spatial Panel](spatial-panel/) | `spatial-studio` | `#F7FAFE` 可折叠 `1.2px` 图标侧栏、`16px` 纯白浮岛、`20px` 零阴影指令舱与 `6px` 同心光晕卡 | [CSS](spatial-panel/spatial-panel.css) · [HTML](spatial-panel/spatial-panel.html) |
 
 ## 模块契约
 
-每个 `components/<slug>/` 目录保持扁平并包含：
-
-- `README.md`：使用场景、设计 Tokens、可访问性、参考实现与来源。
-- 一份最小参考实现：优先 HTML/CSS；只有交互语义确有需要时才引入框架代码。
-- 使用 `--design-*` 语义变量消费 DESIGN / Theme tokens，不散落硬编码孤儿色值，不复制项目 API、状态管理、业务文案或机器路径。
-- 覆盖长文本、窄屏（含移动端 `16px` 输入防缩放）、触屏 `:hover` 门控、`prefers-reduced-motion` 与 `forced-colors`；交互元素使用语义 HTML。
-
-Agent 只读取与当前任务匹配的模块，不一次注入整个组件库。新增模块时更新本索引。
+- 扁平目录 `components/<slug>/`，包含 `README.md`（四节）与零内联 `style=""` 的 **纯 HTML + CSS 静态样式样张**（不含业务 JS 状态机；交互态通过 DOM 属性或原生 CSS 伪类展示）。
+- 统一消费 `--design-*` 语义变量（零硬编码孤儿色值，不含具体项目接口或私有业务规则），支持触屏 `:hover` 门控、窄屏 `16px` 输入、`prefers-reduced-motion` 与 `forced-colors`。

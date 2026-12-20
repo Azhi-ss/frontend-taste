@@ -1,4 +1,4 @@
-/* Tree Card v2.7: Editorial Underline Tabs, Borderless Inline Legend, 4-Shape Orthogonal Markers & Out-of-Bounds Ports (Preserves 17/15/12px Warm Paper Hierarchy). */
+/* Tree Card: Editorial Underline Tabs, Borderless Inline Legend, 4-Shape Orthogonal Markers & Out-of-Bounds Ports (Preserves 17/15/12px Warm Paper Hierarchy). */
 .ft-atlas-stage {
   --_stage-bg: var(--design-raised, #fffdf7);
   --_stage-line: var(--design-divider, #dddcd2);
@@ -15,7 +15,7 @@
   font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
 }
 
-/* De-AI Editorial Monograph Underline Tabs (Replaces bubbly 999px pill tabs) */
+/* Editorial Monograph Underline Tabs */
 .ft-atlas-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -50,7 +50,7 @@
 
 .ft-underline-tab__count {
   margin-inline-start: 4px;
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-size: 11.5px;
   font-variant-numeric: lining-nums tabular-nums;
   opacity: 0.85;
@@ -101,7 +101,7 @@
   border: 2px solid var(--design-marker-metric, #8a9264);
 }
 
-/* Clean Borderless Inline Legend (No bubbly 999px pill wrapper) */
+/* Borderless Inline Legend */
 .ft-atlas-legend {
   display: inline-flex;
   flex-wrap: wrap;
@@ -196,13 +196,13 @@
   overflow-wrap: anywhere;
 }
 
-/* 4px Archival Micro-Slip instead of 999px pill */
+/* 4px Archival Micro-Slip */
 .ft-tree-card__state {
   padding: 1px 6px;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   border-radius: var(--design-radius-xs, 4px);
   background: color-mix(in srgb, var(--design-surface, #fffcf6) 80%, transparent);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-size: 10px;
   font-weight: 400;
   white-space: nowrap;
@@ -217,7 +217,7 @@
   padding: 6px 12px;
   color: var(--design-text-secondary, #5c6b66);
   font-size: 11px;
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -252,7 +252,7 @@
 .ft-tree-card__attrs small {
   flex: none;
   color: var(--design-copper-ink, #965c39);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
   font-size: 11px;
   white-space: nowrap;
@@ -284,6 +284,22 @@
   stroke-width: 1.4;
   stroke-dasharray: 4 3;
   fill: none;
+}
+.ft-edge-converge {
+  stroke: var(--design-edge-converge, #296b68);
+  stroke-width: 1.6;
+  fill: none;
+}
+.ft-stage-gate {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--design-info, #3f5878) 28%, transparent);
+  border-radius: var(--design-radius-xs, 4px);
+  background: var(--design-info-bg, #eef2f6);
+  color: var(--design-info, #3f5878);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 @media (max-width: 720px) {

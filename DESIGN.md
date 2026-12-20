@@ -1,8 +1,8 @@
 ---
-version: "2.5"
+version: "3.0"
 name: "Personal Frontend Taste & Comic Style"
 slug: "personal-comic-taste"
-updated: "2026-12-16"
+updated: "2026-12-19"
 tags:
   - personal-taste
   - comic
@@ -46,6 +46,9 @@ typography:
   sans:
     family: "ui-rounded, 'Arial Rounded MT Bold', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif"
     weights: [400, 500, 600, 700, 800]
+  numeral:
+    family: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif"
+    variantNumeric: "lining-nums tabular-nums"
   mono:
     family: "SFMono-Regular, Cascadia Code, Consolas, monospace"
     weights: [400, 500]
@@ -94,73 +97,44 @@ texture:
   halftoneOpacity: "0.09"
 ---
 <!-- frontend-taste:v1 -->
-# 我的前端审美与多主题规范（`DESIGN.md`）
+# 个人前端审美底座与 Comic 主题（`DESIGN.md`）
 
-> 一句话：**克制、耐看、反 AI 套路的个人审美底座，默认搭载 `comic` 漫画主题，并列提供 `cupertino-tonal` 精修白底汇报主题与 `scholarly-atlas` 温润博物图谱主题。**
+### 两层架构与四主题路由
 
-### 两层架构与启发式主题选型
-
-- **第一层 · 个人审美底座（常驻）**：所有界面共享构图秩序、尺度、反套路禁令、文案与无障碍底线（服从用户指令与成熟宿主规范）。
-- **第二层 · 启发式三主题空间**（CLI 缺省 `comic` ≠ 万能默认，按**「受众温度 × 屏幕主角」**自主决断）：自用把玩、轻快互动或硬核科普游乐场选 `comic`；FDE 工业交付汇报、定量实验榜单与现代 SaaS 选 `cupertino-tonal`（`--theme clean`）；知识图谱、条款文献溯源与沉静慢读选 `scholarly-atlas`（`--theme atlas`）。跨界需求果断拍板并用半句话说明考量。
-- **按需组件**：`bubble`、`comic-panel`、`tonal-panel`、`tree-card`、`evidence-card` 按匹配主题读取。
+- **第一层 · 通用审美底座**：跨主题共享构图秩序、尺度、数字排版、文案与无障碍底线（宿主已有成熟视觉规范时优先服从宿主）。
+- **第二层 · 四主题按场景直选**：
+  - `comic`（CLI 缺省）：日常效率小工具、对话/灵感流、任务闯关与机制科普游乐场（组件：`comic-panel`、`bubble`）。
+  - `cupertino-tonal`（`--theme clean`）：FDE 汇报投屏、定盘对比看板与消融定量大榜（组件：`tonal-panel`）。
+  - `scholarly-atlas`（`--theme atlas`）：知识图谱、谱系拓扑与文献/条款溯源慢读（组件：`tree-card`、`evidence-card`）。
+  - `spatial-studio`（`--theme studio`）：AI4S 与工程研发日常工作台、指令输入与多方案筛选审核（组件：`spatial-panel`）。
 
 ## 个人审美底座
 
-### 构图与可观测尺度
-
-1. **一屏一事，大胆只花在一处。** 每个视口只保留一个明确主焦点与一个主行动按钮（Primary CTA），其余元素退后保持安静；完稿前做一次减法，主动删掉一件纯装饰、不传达信息的元素。
-2. **连续表面、外重内轻与严格对齐。** 优先用完整画布、4px 基线留白（`4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48`）与轻量弱分隔线（`1px solid #dfd8ec`）组织内部层次，同一版心左右边缘严格对齐；不做“万物皆切卡片”，更严禁重边框套重边框、阴影套阴影的“卡中卡套娃”。
-3. **可验证的宽度与圆角层级。** 正文阅读单行控制在 `60–75` 英文字符（中文 `32–40` 字，约 `max-inline-size: 65ch`）以内，而数据表格、代码块与画布工具必须吃满可用容器宽度，不被正文窄列挤瘪；圆角随嵌套严格递减（外框 `18px` → 内层分区 `12px` → 按钮与输入框 `10px`），禁止内外同圆角。
-4. **版式服从内容本质。** 按任务形态选择最自然的构图（叙事流、对话流、居中画布、分栏或真实界面切片），展示真实产品内容而非空洞概念插画，不把轻量页面硬塞进后台仪表盘网格。
-
-### 反 AI 暗号清单（Anti-Tells）
-
-- **禁廉价质感套路**：不使用蓝紫大渐变、毛玻璃（glassmorphism）、霓虹光晕、彩色弥散阴影、装饰性假图表或千篇一律的“三栏圆角图标特性卡”。
-- **禁微排版暗号**：不在标题里专门挑单个词加斜体、换渐变色或换强调色；不在每个章节标题上方机械堆叠全大写字母小眉标（ALL-CAPS Eyebrow，如 `SECTION 01 // ...`）；非真实先后顺序的内容严禁硬标 `01 / 02 / 03`；不在所有按钮与链接末尾机械追加 `→`。
-
-### 界面文案品味（UX Copy）
-
-- **用户视角说人话**：使用用户一眼能懂的平实词汇，禁用“赋能、一站式、全链路、丝滑体验”等营销黑话，也不把底层实现词（如 Webhook/Payload）直接抛给普通用户；禁止编造虚假百分比、假趋势或客套填充语。
-- **按钮即具体动作**：按钮统一采用“动词 + 具体对象”（如“保存修改”“导出 PNG”，不用含糊的“提交”“立即开启”），且按钮词根与后续反馈提示保持一致。
-- **空态与报错指路不卖惨**：报错直接说明原因与可执行的下一步，不低声下气道歉（不写“哎呀出错了”）；空状态直接提供主操作入口或示例。
+1. **一屏一主焦点。** 每屏保留唯一视觉主舞台与单个主行动按钮（Primary CTA），其余控件退后；完稿前删掉纯装饰元素。
+2. **连续表面与外重内轻。** 用完整画布、4px 基线留白与 `1px` 弱分隔线组织内部层次，同版心边缘对齐；避免层层套框与阴影叠加。
+3. **行宽、圆角递减与等高数字。** 说明正文单行不超过 `65ch`（中文 `32–40` 字），表格、代码与画布吃满容器宽度；圆角随嵌套递减。所有定量读数、编号与区间统一使用现代无衬线等高等宽数字（`lining-nums tabular-nums`，不使用高低错落的旧式衬线数字），物理单位降为 `400` 字重退后。
+4. **纵向可扫视的数值对比。** 多方案或多批次参数比较采用置顶基线参照行 + 右对齐数值列 + 微增量角标，未变动或待填项以静音长横 `—` 表达，不堆叠横排参数胶囊墙。
+5. **去模板套路与平实文案。** 不用大面积炫光渐变、毛玻璃、全大写英文假眉标、非顺序 `01/02/03` 编号或按钮尾随 `→`；界面只呈现业务对象与控件状态（只读、禁用、锁态），不把需求规则或底层实现词印成说明横幅；按钮采用“动词 + 具体对象”，禁用空洞营销词。
 
 ## Comic 风格主题
 
-### 语义变量契约（`--design-*`）
-
-顶部 YAML front matter 与 `tokens/comic.dtcg.json` 是唯一 Token 来源，统一映射为 `--design-*` 语义变量（“宿主变量 → 本地语义变量 → 字面值”回退）：
-
-- **表面与前背景锁死**：`--design-canvas`、`--design-surface`、`--design-raised`、`--design-subtle`、`--design-selected`、`--design-highlight`（hover `#ffc642`）、`--design-hover`、`--design-ink`、`--design-divider`、`--design-accent`、`--design-playful`、`--design-mint`、`--design-text-{primary,secondary,tertiary,disabled,on-accent}`。**对比度硬约束**：`#ffd166`、`#ffe998`、`#ff8fa3`、`#2ec4a0` 上严禁配白字，必须配 `#29243d` 深紫墨（`6.74:1–12.28:1` AA/AAA）；仅实心 `#6c5ce7` 配 `#ffffff`（`4.86:1` AA）。
-- **尺度、标量阴影与线宽**：`--design-radius-{xs,control,inner,panel,pill}`、`--design-space-{1..9}`、纯线宽 `--design-line-{divider,control,panel}`（`1px` / `1.5px` / `2px`）、标量偏移 `--design-shadow-offset-control: 2px` / `--design-shadow-offset-panel: 6px` 及完整四值硬阴影 `--design-shadow-{control,control-hover,panel}`。
-
-### 色彩稀缺配额与表面层次
-
-- **85 / 10 / 5 稀缺配额预算与单黄防撞**：整页保持约 **85%** 奶油纸画布与干净阅读表面（`#fff5df` / `#fffdf7` / `#ffffff`）、**10%** 深紫墨线与正文（`#29243d` / `#514a6b`）、**不超过 5%** 荧光与贴纸高光（`#ffd166` / `#ff8fa3` / `#6c5ce7` / `#2ec4a0`）。**实心铺满的荧光黄（`#ffd166`）每屏最多出现 1 处，严格留给唯一主行动按钮（Primary CTA）**；气泡重点态、提示框或标题强调一律用暖白底配**局部 `#ffd166` 竖向马克笔条（`4px`）或荧光笔底纹**，Segmented Tabs 激活项用柔和暖黄 `#ffe998`（未激活项预留 `1.5px solid transparent` 透明边防文字跳动），严禁与主按钮撞色。
-- **奶油纸与点阵节奏**：底层为奶油纸（`#fff5df`）叠加低对比紫色 halftone 圆点（`#6c5ce7`，`18px` 间距、`1px` 点径、`9%` 透明度）。点阵只留在底层画布，阅读表面（`#fffdf7`）与抬升容器（`#ffffff`）保持纯色干净。
-- **外重内轻的矢量墨线与硬阴影**：不用死黑 `#000`，统一用深紫墨（`#29243d`）定骨架。外层主面板（`18px` 圆角）用 `2px` 墨线配 `6px 6px 0 0` 矢量硬阴影；**内层功能分区、表格外框与分组行（`12px` 圆角）降级为 `1px solid #dfd8ec` 浅紫灰弱边界且严禁叠加阴影（`box-shadow: none`）**；按钮、输入框与漫画气泡使用原生矢量 `box-shadow: 2px 2px 0 0 #29243d`（严禁用 `filter: drop-shadow` 导致汉字光栅化发虚，气泡尖尾采用真实 CSS `border` 旋转拼接以原生穿透高对比模式）。
-- **圆润标题与单点微倾**：标题与主按钮用 `ui-rounded` 圆体 `700/800` 字重，正文保持 `400`；每个主面板最多允许 **1 枚**非交互贴纸徽章（`#ff8fa3` 或 `#ffd166` 局部标）带 `-2deg` 微倾，按钮、输入框、文本段落与外框严禁旋转。
-
-### 已知边界（Known Gaps）
-
-- **默认仅亮色纸面**：Comic 奶油纸与深紫墨线专为亮色纸感校准；除非用户明确要求暗色模式，否则不自行捏造灰暗浑浊的“暗黑漫画主题”。
-- **重密度区域自动收敛**：在密集数据表格、长文阅读器或复杂表单内部，统一退回 `#ffffff` 纯净底与 `1px solid #dfd8ec` 弱分隔线，自动关闭微倾贴纸与大块荧光色干扰。
+- **语义令牌映射**：YAML front matter 与 `tokens/comic.dtcg.json` 映射为 `--design-*` 变量。亮色填充（`#ffd166`、`#ffe998`、`#ff8fa3`、`#2ec4a0`）一律配深紫墨 `#29243d` 文字，仅实心 `#6c5ce7` 配白字。
+- **85 / 10 / 5 配额与单黄防撞**：约 85% 奶油纸与白底阅读面、10% 深紫墨线与正文、不超过 5% 高光点缀。实心 `#ffd166` 每屏仅限唯一主 CTA；重点提示用暖白底配 `4px` 局部竖条，Segmented Tab 激活项用 `#ffe998`（未激活项预留透明边防跳动）。
+- **外重内轻与矢量阴影**：底层画布 `#fff5df` 叠低对比圆点，内表面保持纯色；外框 `18px` 圆角配 `2px` 墨线与 `6px` 矢量硬阴影，内层分区与表格（`12px`）退回 `1px solid #dfd8ec` 弱边且零阴影；禁用 `filter: drop-shadow` 防文字发虚，每个面板最多 1 枚非交互贴纸带 `-2deg` 微倾。
+- **适用边界**：默认仅亮色纸感；内嵌密集表格自动关闭贴纸与荧光块，收敛为纯白底与右对齐等高数字；面向外部严肃汇报或工程研发作业时切换其余三套主题。
 
 ## 交互与动效品味
 
-- **动效只解释状态变化**：按压物理响应 `80ms cubic-bezier(0.2, 0, 0, 1)`，悬停与选中 `120ms`，视图过渡 `160ms`，展开 `180ms`、收起 `140ms`，字段更新柔和提示 `800ms`。
-- **禁绝噪音与滚动套路**：禁止每滚一屏集体淡入上浮（section fade-up）、禁止给静态卡片加 hover 浮起、禁止无限呼吸灯、整页 shimmer 流光或夸张弹簧特效。
-- **底座锚定按压物理（$\vec{T} + \vec{S} = \vec{O}$）**：启用 Comic 主题时，阴影底座锚定在纸面不动——可点击按钮常态 `translate(0, 0)` + `2px 2px 0 0 #29243d`；`:hover` 半程压下 `translate(1px, 1px)` + `1px 1px 0 0 #29243d`（主 CTA 切 `#ffc642`，次级按钮切 `#dff5ff`）；`:active` 完全贴合纸面 `translate(2px, 2px)` + `box-shadow: none`；严禁向左上漂移或对静态面板套位移。
-- **保留用户上下文**：局部刷新或异步操作不得重置输入、选中项、展开态、滚动位置或焦点；复制与提交给出明确反馈。
+- **短促状态反馈**：按压 `80ms`、悬停/选中 `120ms`、过渡 `160ms`；不做滚动集体上浮、静态卡片悬浮位移或呼吸流光；局部刷新保留输入、选中与滚动上下文。
+- **底座锚定按压**：Comic 按钮阴影底座静止——常态 `translate(0, 0)` + `2px` 硬阴影，`:hover` 半压 `translate(1px, 1px)` + `1px` 阴影，`:active` 贴底 `translate(2px, 2px)` + `box-shadow: none`。
 
 ## 响应式与可访问性
 
-- **全视口无横向溢出**：桌面、平板与窄屏手机均无页面级横滚；超长 Token 局部断行（`overflow-wrap: anywhere`）或局部横滚；移动端输入框字号在窄屏自动守住 `16px` 防 iOS 自动缩放，触控热区不小于 `44×44px`。
-- **正交焦点环与原生语义**：优先采用原生 `button`、`input`、`a`、`article`、`dialog` 与 `tablist`；`:focus-visible` 统一使用与 `box-shadow` 正交解耦的 `outline: 2px solid #6c5ce7; outline-offset: 2px`，既不覆盖硬阴影也不被深紫粗墨线吞没。
-- **对比度与系统偏好**：正文对比度至少 `4.5:1`，大字与控件边界至少 `3:1`；`prefers-reduced-motion: reduce` 下移除位移动画；`forced-colors: active` 下移除硬阴影并回退系统边框（矢量 `border` 气泡尖尾自动映射 `CanvasText`）。
+- **多端防溢出与触控底线**：全视口无页面级横滚；窄屏输入框字号不小于 `16px` 防移动端自动缩放，触控目标不小于 `44×44px`，`:hover` 包裹在 `@media (hover: hover) and (pointer: fine)` 内。
+- **原生语义与系统偏好**：优先原生语义标签；`:focus-visible` 采用与阴影正交的 `2px solid #6c5ce7` 外环；支持 WCAG AA 对比度、`prefers-reduced-motion` 与 `forced-colors` 边框回退。
 
 ## 验收清单
 
-- **3 秒主焦点与外重内轻**：首屏一眼看清唯一核心内容与单个主操作；外框 `2px + 6px` 硬阴影，内层 `12px` 分区与表格采用 `1px #dfd8ec` 弱边界且零阴影，无重黑框套娃。
-- **零 AI 暗号与平实文案**：排查无毛玻璃、廉价渐变、标题单词斜体/变色、机械全大写眉标、假 `01/02/03` 编号、按钮尾随 `→` 或空洞营销黑话。
-- **单黄防撞与底座锚定**：正文行宽不超过 `65ch`，圆角按 `18/12/10px` 递减；实心 `#ffd166` 仅用于唯一主 CTA，激活 Tab 用 `#ffe998` 无抖动切换，按钮按压符合 $\vec{T} + \vec{S} = (2\text{px}, 2\text{px})$ 底座锚定律。
-- **多端与无障碍**：验证 `1440px`、`768px`、`390px` 无页面横滚，文字高清无 `drop-shadow` 发虚，纯键盘正交焦点环、`reduced-motion` 与 `forced-colors` 全部达标。
+- 外框 `2px + 6px` 硬阴影，内层 `12px` 分区与表格 `1px #dfd8ec` 零阴影；实心 `#ffd166` 仅 1 处主 CTA，按钮按压底座不漂移。
+- 正文 `<=65ch`，定量数字为无衬线 `lining-nums tabular-nums` 且单位 `400` 退后，参数表纵向对齐无胶囊墙，界面无自证规则横幅。
+- 桌面与移动端无横向溢出，键盘焦点环、`reduced-motion` 与 `forced-colors` 生效。

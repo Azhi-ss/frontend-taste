@@ -53,27 +53,19 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
         for expected in (
-            'version: "2.5"',
+            'version: "3.0"',
             'cupertino-tonal',
             'scholarly-atlas',
+            'spatial-studio',
             'comic-panel',
+            'spatial-panel',
             'divider: "#dfd8ec"',
-            'divider: "1px solid #dfd8ec"',
+            'lining-nums tabular-nums',
             '## 个人审美底座',
-            '### 反 AI 暗号清单',
-            '### 界面文案品味',
             '## Comic 风格主题',
-            '### 语义变量契约（`--design-*`）',
-            '85 / 10 / 5 稀缺配额预算',
-            '单黄防撞',
-            '外重内轻',
-            '底座锚定按压物理',
-            '### 已知边界（Known Gaps）',
         ):
             self.assertIn(expected, text)
-        self.assertLessEqual(len(text.encode('utf-8')), 12500)
-        self.assertNotIn('Herdr', text)
-        self.assertNotIn('生产力主控台默认骨架', text)
+        self.assertLessEqual(len(text.encode('utf-8')), 9000)
         comic_tokens = (ROOT / 'tokens' / 'comic.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(comic_tokens, 'tokens/comic.dtcg.json'), comic_tokens)
 
@@ -82,31 +74,27 @@ class CanonicalStyleTests(unittest.TestCase):
         atlas_text = atlas_path.read_text(encoding='utf-8')
         self.assertEqual(publish.validate_style(atlas_text, 'themes/scholarly-atlas.md'), hashlib.sha256(atlas_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
-        self.assertEqual(publish.validate_themes(ROOT), ['cupertino-tonal', 'scholarly-atlas'])
+        self.assertEqual(
+            publish.validate_themes(ROOT),
+            ['cupertino-tonal', 'scholarly-atlas', 'spatial-studio'])
         for expected in (
-            'version: "2.7"',
+            'version: "3.0"',
             'slug: "scholarly-atlas"',
             'canvas: "#f4f1ea"',
-            'secondary: "#5c6b66"',
             'copperInk: "#965c39"',
-            'attributeInk: "#5e6287"',
+            'edgeConverge: "#296b68"',
             'stage: "17px"',
-            'panel: "15px"',
-            'inner: "12px"',
             'xs: "4px"',
             'Noto Serif SC',
-            '空心圆环',
-            '书刊底线 Tab',
-            '三列对齐字段核验表',
+            'lining-nums tabular-nums',
             '## Scholarly Atlas 风格主题',
         ):
             self.assertIn(expected, atlas_text)
-        self.assertNotIn('ONTOLOGY ATLAS / V2.', atlas_text)
         token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(token_text, 'tokens/scholarly-atlas.dtcg.json'), token_text)
         token_data = json.loads(token_text)
         self.assertEqual(token_data['dimension']['radius']['stage']['$value'], '17px')
-        self.assertEqual(token_data['dimension']['radius']['xs']['$value'], '4px')
+        self.assertNotIn('Georgia', token_data['typography']['fontFamily']['numeral']['$value'])
 
     def test_cupertino_tonal_theme_and_dtcg_tokens_are_valid(self):
         clean_path = ROOT / 'themes' / 'cupertino-tonal.md'
@@ -116,19 +104,19 @@ class CanonicalStyleTests(unittest.TestCase):
             hashlib.sha256(clean_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(clean_text, 'themes/cupertino-tonal.md'), clean_text)
         for expected in (
-            'version: "2.6"',
+            'version: "3.0"',
             'slug: "cupertino-tonal"',
             'canvas: "#f4f6f9"',
+            'baselineRow: "#f5f7fb"',
             'charcoal: "#18181b"',
-            'secondary: "#525e6f"',
             'accent: "#0071e3"',
             'cardRing: "rgba(15, 23, 42, 0.075)"',
             'panel: "12px"',
-            'segmentThumb: "6px"',
+            'numeral:',
+            'lining-nums tabular-nums',
             '[data-surface]',
             'preserveAspectRatio="none"',
             '## Cupertino Tonal 风格主题',
-            'isOnSurface',
         ):
             self.assertIn(expected, clean_text)
         token_text = (ROOT / 'tokens' / 'cupertino-tonal.dtcg.json').read_text(encoding='utf-8')
@@ -137,6 +125,39 @@ class CanonicalStyleTests(unittest.TestCase):
         token_data = json.loads(token_text)
         self.assertEqual(token_data['color']['surface']['charcoal']['$value'], '#18181b')
         self.assertEqual(token_data['dimension']['radius']['panel']['$value'], '12px')
+        self.assertIn('numeral', token_data['typography']['fontFamily'])
+
+    def test_spatial_studio_theme_and_dtcg_tokens_are_valid(self):
+        studio_path = ROOT / 'themes' / 'spatial-studio.md'
+        studio_text = studio_path.read_text(encoding='utf-8')
+        self.assertEqual(
+            publish.validate_style(studio_text, 'themes/spatial-studio.md'),
+            hashlib.sha256(studio_text.encode()).hexdigest())
+        self.assertEqual(inject.validate_style(studio_text, 'themes/spatial-studio.md'), studio_text)
+        for expected in (
+            'version: "3.0"',
+            'slug: "spatial-studio"',
+            'shell: "#F7FAFE"',
+            'canvas: "#FFFFFF"',
+            'haloHover: "#F2F3F5"',
+            'icePill: "#F8F9FF"',
+            'indigo: "#3C49DD"',
+            'verifiedInk: "#008022"',
+            'omnibox: "20px"',
+            'halo: "18px"',
+            'workspace: "16px"',
+            'card: "12px"',
+            'lining-nums tabular-nums',
+            '## Spatial Studio 风格主题',
+        ):
+            self.assertIn(expected, studio_text)
+        token_text = (ROOT / 'tokens' / 'spatial-studio.dtcg.json').read_text(encoding='utf-8')
+        self.assertEqual(
+            inject.validate_style(token_text, 'tokens/spatial-studio.dtcg.json'), token_text)
+        token_data = json.loads(token_text)
+        self.assertEqual(token_data['color']['surface']['shell']['$value'], '#F7FAFE')
+        self.assertEqual(token_data['color']['brand']['indigo']['$value'], '#3C49DD')
+        self.assertEqual(token_data['dimension']['radius']['halo']['$value'], '18px')
 
     def test_missing_required_section_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'sections'):
@@ -187,6 +208,8 @@ class InjectTests(unittest.TestCase):
                     'Azhi-ss/frontend-taste', 'components/bubble/bubble.css', 'main')
             self.assertEqual(text, '.ft-bubble { color: CanvasText; }')
             self.assertEqual(metadata['path'], 'components/bubble/bubble.css')
+        readme_text = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertEqual(inject.validate_style(readme_text, 'README.md'), readme_text)
 
     def test_empty_component_payload_fails(self):
         with self.assertRaisesRegex(inject.TasteError, 'is empty'):
@@ -255,25 +278,29 @@ class InjectTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn('hash', stderr.getvalue())
 
-    def test_theme_flag_routes_to_scholarly_atlas_and_guards_conflicts(self):
+    def test_theme_flag_routes_across_all_four_themes_and_guards_conflicts(self):
         self.assertEqual(inject.resolve_target_path(None, 'comic'), 'DESIGN.md')
         self.assertEqual(inject.resolve_target_path(None, 'atlas'), 'themes/scholarly-atlas.md')
         self.assertEqual(inject.resolve_target_path(None, 'scholarly-atlas'), 'themes/scholarly-atlas.md')
         self.assertEqual(inject.resolve_target_path(None, 'clean'), 'themes/cupertino-tonal.md')
         self.assertEqual(inject.resolve_target_path(None, 'cupertino'), 'themes/cupertino-tonal.md')
         self.assertEqual(inject.resolve_target_path(None, 'cupertino-tonal'), 'themes/cupertino-tonal.md')
+        self.assertEqual(inject.resolve_target_path(None, 'studio'), 'themes/spatial-studio.md')
+        self.assertEqual(inject.resolve_target_path(None, 'spatial'), 'themes/spatial-studio.md')
+        self.assertEqual(inject.resolve_target_path(None, 'bohrium'), 'themes/spatial-studio.md')
+        self.assertEqual(inject.resolve_target_path(None, 'spatial-studio'), 'themes/spatial-studio.md')
         with self.assertRaisesRegex(inject.TasteError, 'unknown theme'):
             inject.resolve_target_path(None, 'cyberpunk')
         with self.assertRaisesRegex(inject.TasteError, 'conflicting --path'):
-            inject.resolve_target_path('DESIGN.md', 'atlas')
+            inject.resolve_target_path('DESIGN.md', 'studio')
         with tempfile.TemporaryDirectory() as directory:
             empty_cache = Path(directory) / 'cache'
             stdout = io.StringIO()
             with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), mock.patch('sys.stdout', stdout):
-                code = inject.main(['--theme', 'atlas', '--cache-dir', str(empty_cache), '--local-dir', str(ROOT)])
+                code = inject.main(['--theme', 'studio', '--cache-dir', str(empty_cache), '--local-dir', str(ROOT)])
             self.assertEqual(code, 0)
-            self.assertIn('path=themes/scholarly-atlas.md', stdout.getvalue())
-            self.assertIn('Scholarly Atlas', stdout.getvalue())
+            self.assertIn('path=themes/spatial-studio.md', stdout.getvalue())
+            self.assertIn('Spatial Studio', stdout.getvalue())
 
     def test_unsafe_repository_and_path_fail(self):
         for value in ('../evil', './evil', 'owner/..', 'owner/.', 'missing-slash'):
@@ -313,42 +340,78 @@ class ComponentTests(unittest.TestCase):
     def test_repository_components_are_valid(self):
         self.assertEqual(
             publish.validate_components(ROOT),
-            ['bubble', 'comic-panel', 'evidence-card', 'tonal-panel', 'tree-card'])
+            [
+                'bubble', 'comic-panel', 'evidence-card',
+                'spatial-panel', 'tonal-panel', 'tree-card',
+            ])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
-        self.assertNotIn('scaleX(-1)', bubble_css)
         self.assertNotIn('filter: drop-shadow', bubble_css)
-        self.assertIn('min-inline-size: 4.5rem', bubble_css)
-        self.assertNotIn('[data-tone="highlight"] { --_bubble-bg:', bubble_css)
 
         comic_panel_css = (ROOT / 'components' / 'comic-panel' / 'comic-panel.css').read_text(encoding='utf-8')
         self.assertIn('translate(1px, 1px)', comic_panel_css)
-        self.assertIn('outline: 2px solid', comic_panel_css)
+        self.assertIn('.ft-comic-unit', comic_panel_css)
 
         tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')
         tonal_html = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.html').read_text(encoding='utf-8')
         self.assertIn('[data-surface="recessed"]', tonal_css)
-        self.assertIn('--design-radius-segment-thumb, 6px', tonal_css)
-        self.assertIn('.ft-tonal-terminal', tonal_css)
-        self.assertIn('.ft-tonal-icon-tile', tonal_css)
-        self.assertIn('.ft-tonal-inline-bar', tonal_css)
+        self.assertIn('.ft-tonal-baseline-row', tonal_css)
         self.assertIn('(hover: hover) and (pointer: fine)', tonal_css)
         self.assertNotIn('style="', tonal_html)
-        self.assertNotIn('preserveAspectRatio="none"', tonal_html)
 
         tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')
         evidence_css = (ROOT / 'components' / 'evidence-card' / 'evidence-card.css').read_text(encoding='utf-8')
         evidence_html = (ROOT / 'components' / 'evidence-card' / 'evidence-card.html').read_text(encoding='utf-8')
         self.assertNotIn('overflow: hidden', tree_css)
-        self.assertIn('.ft-port', tree_css)
-        self.assertIn('.ft-underline-tab', tree_css)
-        self.assertIn('.ft-marker[data-kind="metric"]', tree_css)
-        self.assertIn('.ft-marker[data-kind="metric"]', evidence_css)
-        self.assertIn('.ft-spec-ledger', evidence_css)
-        self.assertIn('.ft-status-slip', evidence_css)
-        self.assertNotIn('.ft-chip__dot', evidence_css)
-        self.assertNotIn('ONTOLOGY ATLAS', evidence_html)
+        self.assertNotIn('Georgia', tree_css)
+        self.assertNotIn('Georgia', evidence_css)
+        self.assertIn('.ft-edge-converge', tree_css)
+        self.assertIn('.ft-source-tag', evidence_css)
         self.assertNotIn('style="', evidence_html)
-        self.assertIn('color-mix(in srgb', evidence_css)
+
+        spatial_css = (ROOT / 'components' / 'spatial-panel' / 'spatial-panel.css').read_text(encoding='utf-8')
+        spatial_html = (ROOT / 'components' / 'spatial-panel' / 'spatial-panel.html').read_text(encoding='utf-8')
+        self.assertNotIn('Georgia', spatial_css)
+        self.assertNotIn('Merriweather', spatial_css)
+        self.assertIn('.ft-omnibox', spatial_css)
+        self.assertIn('.ft-hero-center::before', spatial_css)
+        self.assertIn('.ft-spatial-app[data-collapsed="true"] .ft-rail-brand__name', spatial_css)
+        self.assertIn('.ft-spatial-app:has(.ft-rail-collapse__toggle:checked)', spatial_css)
+        self.assertIn('.ft-specimen-block:target .ft-spatial-table-wrap', spatial_css)
+        self.assertIn('border: 6px solid transparent', spatial_css)
+        self.assertIn('.ft-verified-ink', spatial_css)
+        self.assertIn('lining-nums tabular-nums', spatial_css)
+        self.assertIn('href="#matrix-specimen"', spatial_html)
+        self.assertIn('href="#verify-specimen"', spatial_html)
+        self.assertIn('class="ft-specimen-note"', spatial_html)
+
+        for token_file in sorted((ROOT / 'tokens').glob('*.dtcg.json')):
+            parsed = json.loads(token_file.read_text(encoding='utf-8'))
+            numeral_stack = parsed['typography']['fontFamily']['numeral']['$value']
+            self.assertNotIn('Georgia', numeral_stack)
+            self.assertNotIn('Merriweather', numeral_stack)
+
+        for readme_file in sorted((ROOT / 'components').glob('*/README.md')):
+            readme_text = readme_file.read_text(encoding='utf-8')
+            self.assertIn('静态样式样张', readme_text, f'missing static specimen label in {readme_file}')
+            self.assertNotIn('等宽衬线数字', readme_text)
+
+        for html_file in sorted((ROOT / 'components').glob('*/*.html')):
+            html_text = html_file.read_text(encoding='utf-8')
+            self.assertIn('role="note"', html_text, f'missing specimen note in {html_file.name}')
+            self.assertNotIn('<script', html_text.lower(), f'unexpected <script> in {html_file.name}')
+            self.assertNotIn('style="', html_text, f'unexpected inline style in {html_file.name}')
+
+    def test_ds_store_is_ignored_during_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module = self.make_module(root)
+            (root / 'themes').mkdir()
+            (root / 'themes' / 'README.md').write_text('# Themes\n', encoding='utf-8')
+            (root / 'tokens').mkdir()
+            for folder in (root / 'themes', root / 'tokens', root / 'components', module):
+                (folder / '.DS_Store').write_bytes(b'\x00\x00\x00\x01Bud1')
+            self.assertEqual(publish.validate_themes(root), [])
+            self.assertEqual(publish.validate_components(root), ['bubble'])
 
     def test_missing_component_readme_fails(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -374,13 +437,21 @@ class ComponentTests(unittest.TestCase):
                 publish.validate_components(Path(directory))
 
     def test_component_rejects_outside_and_unsafe_paths(self):
+        self.assertEqual(
+            publish.validate_assets(ROOT),
+            [
+                'hero-desk.jpg', 'status-card.svg', 'stickers-strip.jpg',
+                'theme-atlas.svg', 'theme-clean.svg', 'theme-comic.svg', 'theme-studio.svg',
+            ])
         self.assertEqual(publish.component_modules([
-            'DESIGN.md', 'themes/README.md', 'themes/scholarly-atlas.md',
-            'tokens/scholarly-atlas.dtcg.json', 'components/tree-card/tree-card.css',
-        ]), ['tree-card'])
+            'DESIGN.md', 'README.md', 'themes/README.md', 'themes/spatial-studio.md',
+            'tokens/spatial-studio.dtcg.json', 'assets/hero-desk.jpg', 'assets/theme-comic.svg',
+            'components/spatial-panel/spatial-panel.css',
+            'skills/frontend-taste-inject/SKILL.md', 'tests/test_frontend_taste.py',
+        ]), ['spatial-panel'])
         for value in ('src/demo.js', 'components/Bad/demo.css',
                       'components/bubble/nested/demo.css', 'components/bubble/demo.py',
-                      'themes/Bad.md', 'tokens/bad.py'):
+                      'themes/Bad.md', 'tokens/bad.py', 'assets/Bad.svg', 'assets/sub/a.svg'):
             with self.subTest(value=value), self.assertRaises(publish.PublishError):
                 publish.component_modules([value])
 
@@ -402,10 +473,8 @@ class PackagingTests(unittest.TestCase):
             self.assertIn('description:', text.split('---', 2)[1])
             self.assertTrue(any((skill_dir / 'scripts').glob('*.py')))
         inject_skill = (ROOT / 'skills' / 'frontend-taste-inject' / 'SKILL.md').read_text(encoding='utf-8')
-        themes_readme = (ROOT / 'themes' / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('CLI 缺省 ≠ 万能默认', inject_skill)
-        self.assertIn('受众场合 × 屏幕主角 × 情绪温度', inject_skill)
-        self.assertIn('破格选用', themes_readme)
+        self.assertLessEqual(len(inject_skill.encode('utf-8')), 3200)
+        self.assertIn('spatial-studio', inject_skill)
 
 
 if __name__ == '__main__':

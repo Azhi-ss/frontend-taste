@@ -1,25 +1,28 @@
 {
-  "$description": "Cupertino Tonal v2.6 (frontend-taste v2.6) W3C DTCG 2025.10 Design Tokens — Refined Clean White for FDE Industrial Briefings & Modern SaaS",
+  "$description": "Cupertino Tonal v3.0 (frontend-taste v3.0) W3C DTCG 2025.10 Design Tokens — Refined Clean White for FDE Briefings, Preview-to-Reveal & Calibration",
   "color": {
     "surface": {
       "shell": { "$type": "color", "$value": "#f4f6f9", "$description": "L0 cool architectural silver-white app canvas" },
       "stage": { "$type": "color", "$value": "#ffffff", "$description": "L1 crisp white card/panel surface paired with 1px optical cardRing" },
       "subtle": { "$type": "color", "$value": "#f8fafc", "$description": "Tinted table header band and subtle inner KPI/inspector well" },
+      "baselineRow": { "$type": "color", "$value": "#f5f7fb", "$description": "Pinned baseline reference row inside quantitative comparison tables" },
       "recessed": { "$type": "color", "$value": "#eef1f6", "$description": "Segmented control track and recessed neutral control background" },
       "recessedHover": { "$type": "color", "$value": "#e2e7ef", "$description": "Hovered tonal control or inactive switch track" },
       "charcoal": { "$type": "color", "$value": "#18181b", "$description": "5% obsidian charcoal visual anchor for header pill, active filter thumb, and edge telemetry terminal" },
       "hover": { "$type": "color", "$value": "#f1f5f9", "$description": "Neutral tonal hover surface on white cards" },
       "rowHover": { "$type": "color", "$value": "#f5f9ff", "$description": "Subtle blue-tinted active or hovered table row" },
-      "selected": { "$type": "color", "$value": "#eff6ff", "$description": "Active navigation tonal pill and selected table row background" }
+      "selected": { "$type": "color", "$value": "#eff6ff", "$description": "Active navigation tonal pill and selected table row background" },
+      "slateTile": { "$type": "color", "$value": "#f1f5f9", "$description": "Neutral slate background for code badges and neutral icon tiles" }
     },
     "ink": {
       "primary": { "$type": "color", "$value": "#1d1d1f", "$description": "Near-black primary ink (16.83:1 AAA on white, 15.55:1 AAA on #f4f6f9)" },
-      "secondary": { "$type": "color", "$value": "#525e6f", "$description": "Cool slate secondary ink (6.58:1 on white, 6.29:1 on #f8fafc, 6.08:1 on #f4f6f9 — AA+ everywhere)" },
-      "disabled": { "$type": "color", "$value": "#8492a6", "$description": "Placeholder, chart minor grid label, and disabled ink" },
+      "secondary": { "$type": "color", "$value": "#525e6f", "$description": "Cool slate secondary ink and 400-weight physical unit ink (6.58:1 on white — AA+ everywhere)" },
+      "slateCode": { "$type": "color", "$value": "#334155", "$description": "Monospace work-package code ink on slateTile" },
+      "disabled": { "$type": "color", "$value": "#8492a6", "$description": "Placeholder, chart minor grid label, and quiet unchanged em-dash (—) ink" },
       "onAccent": { "$type": "color", "$value": "#ffffff", "$description": "Label ink on solid #0071e3 primary CTA" },
       "onCharcoal": { "$type": "color", "$value": "#e4e4e7", "$description": "Primary monospace ink inside #18181b charcoal terminal (13.96:1 AAA)" },
       "onCharcoalMuted": { "$type": "color", "$value": "#a1a1aa", "$description": "Header/muted ink inside #18181b charcoal terminal (6.91:1 AA+)" },
-      "accentSoftInk": { "$type": "color", "$value": "#0051a8", "$description": "Accessible foreground ink on #eff6ff tonal active pill (7.04:1 AAA)" }
+      "accentSoftInk": { "$type": "color", "$value": "#0051a8", "$description": "Accessible foreground ink on #eff6ff tonal active pill and positive delta superscript (7.04:1 AAA)" }
     },
     "border": {
       "cardRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.075)", "$description": "1px optical hairline border preventing white cards from washing out on projectors" },
@@ -27,7 +30,7 @@
       "dividerOnCanvas": { "$type": "color", "$value": "rgba(15, 23, 42, 0.075)", "$description": "Adaptive 1px hairline inside recessed wells and sidebars" },
       "fieldRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.08)", "$description": "1px crisp optical border for inputs and secondary buttons" },
       "charcoalBorder": { "$type": "color", "$value": "#27272a", "$description": "1px divider and perimeter border inside #18181b charcoal terminal" },
-      "subtle": { "$type": "color", "$value": "#e2e8f0", "$description": "Fallback subtle structural rule" },
+      "subtle": { "$type": "color", "$value": "#e2e8f0", "$description": "Inline meter track and fallback subtle structural rule" },
       "overlayRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.08)", "$description": "1px shadow-as-border perimeter ring for floating Overlays" },
       "focusRing": { "$type": "color", "$value": "rgba(0, 113, 227, 0.24)", "$description": "3px outer focus-visible ring paired with 1px #0071e3 border" }
     },
@@ -37,13 +40,15 @@
     },
     "status": {
       "mutedCompletedDot": { "$type": "color", "$value": "#16a34a", "$description": "6px live pulse or completed indicator dot" },
+      "meterGreen": { "$type": "color", "$value": "#10b981", "$description": "Progress meter positive fill" },
+      "meterAmber": { "$type": "color", "$value": "#f59e0b", "$description": "Progress meter caution fill" },
       "terminalOk": { "$type": "color", "$value": "#34d399", "$description": "Emerald online/gain readout on #18181b charcoal terminal (9.22:1 AAA)" },
       "terminalInfo": { "$type": "color", "$value": "#60a5fa", "$description": "Image/tag highlight on #18181b charcoal terminal (6.97:1 AA+)" },
       "runningText": { "$type": "color", "$value": "#0051a8" },
       "runningBg": { "$type": "color", "$value": "#eff6ff" },
       "reviewText": { "$type": "color", "$value": "#9e5e00" },
       "reviewBg": { "$type": "color", "$value": "#fff5e5" },
-      "failedText": { "$type": "color", "$value": "#c41c13" },
+      "failedText": { "$type": "color", "$value": "#c41c13", "$description": "Error or out-of-scope negative-sample interception text" },
       "failedBg": { "$type": "color", "$value": "#ffefee" },
       "deltaGainText": { "$type": "color", "$value": "#047857" },
       "deltaGainBg": { "$type": "color", "$value": "#ecfdf5" }
@@ -53,6 +58,7 @@
     "fontFamily": {
       "sans": { "$type": "fontFamily", "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "system-ui", "sans-serif"] },
       "display": { "$type": "fontFamily", "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "Inter", "PingFang SC", "system-ui", "sans-serif"] },
+      "numeral": { "$type": "fontFamily", "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Inter", "PingFang SC", "system-ui", "sans-serif"], "$description": "Full-height lining-nums tabular-nums sans stack for KPIs, benchmarks, and aligned quantitative tables" },
       "mono": { "$type": "fontFamily", "$value": ["SF Mono", "SFMono-Regular", "ui-monospace", "JetBrains Mono", "Menlo", "Consolas", "monospace"] }
     }
   },

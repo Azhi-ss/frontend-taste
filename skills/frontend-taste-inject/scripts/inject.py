@@ -23,6 +23,10 @@ THEME_PATHS = {
     'cupertino-tonal': 'themes/cupertino-tonal.md',
     'cupertino': 'themes/cupertino-tonal.md',
     'clean': 'themes/cupertino-tonal.md',
+    'spatial-studio': 'themes/spatial-studio.md',
+    'studio': 'themes/spatial-studio.md',
+    'spatial': 'themes/spatial-studio.md',
+    'bohrium': 'themes/spatial-studio.md',
 }
 
 
@@ -39,7 +43,7 @@ def resolve_target_path(path_arg, theme_arg):
         key = theme_arg.strip().lower()
         if key not in THEME_PATHS:
             raise TasteError(
-                'unknown theme {!r}; supported: comic, cupertino-tonal (clean), scholarly-atlas (atlas)'.format(
+                'unknown theme {!r}; supported: comic, cupertino-tonal (clean), scholarly-atlas (atlas), spatial-studio (studio)'.format(
                     theme_arg))
         resolved = THEME_PATHS[key]
         if path_arg is not None and path_arg != resolved:
@@ -52,7 +56,7 @@ def resolve_target_path(path_arg, theme_arg):
 
 def validate_style(text, path='DESIGN.md'):
     is_auxiliary = (
-        path in ('components/README.md', 'themes/README.md')
+        path in ('README.md', 'components/README.md', 'themes/README.md')
         or bool(re.fullmatch(
             r'components/[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', path))
         or bool(re.fullmatch(r'tokens/[a-z0-9][a-z0-9-]*\.dtcg\.json', path))
@@ -236,7 +240,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', default=os.environ.get('FRONTEND_TASTE_REPO', DEFAULT_REPO))
     parser.add_argument('--theme', default=os.environ.get('FRONTEND_TASTE_THEME'),
-                        help='named visual theme: comic (default) or scholarly-atlas (atlas)')
+                        help='named visual theme: comic (default), cupertino-tonal (clean), scholarly-atlas (atlas), or spatial-studio (studio)')
     parser.add_argument('--path', default=None,
                         help='repository-relative file path (DESIGN.md, themes/*, components/*)')
     parser.add_argument('--ref', default=os.environ.get('FRONTEND_TASTE_REF', 'main'))

@@ -1,12 +1,12 @@
 # Tree Card · 四形正交本体结构树卡片、跨界端口与书刊底线导航模块
 
-用于知识图谱、工业本体与 Schema 结构画布的结构化节点卡片（v2.7）：保留温润的 `17px / 15px / 12px` 纸本圆角与暖铜选中层次，配套**四形正交**「几何形状 + 矿物色」语义双编码微标、跨界连线端口句柄（`.ft-port`）、属性折叠抽屉，并将满屏圆胶囊切换器升级为去 AI 模板味的**书刊底线 Tab（`.ft-underline-tabs`）**与无框内联图例。
+用于知识图谱、工业本体与 Schema 结构画布的结构化节点卡片：保留温润的 `17px / 15px / 12px` 纸本圆角与暖铜选中层次，配套**四形正交**「几何形状 + 矿物色」语义双编码微标、跨界连线端口句柄（`.ft-port`）、属性折叠抽屉，配套**书刊底线 Tab（`.ft-underline-tabs`）**与无框内联图例。
 
 ## 使用场景
 
 - 本体上位/子类继承树、实体属性结构节点（兼容 React Flow / D3 自定义节点）、无框四形图例与画布顶栏书刊底线切换器（`.ft-underline-tabs`）。
 - **四形正交语义双编码（`.ft-marker[data-kind]`）**：`entity`（`8×8px` 青绿实心圆）、`relation`（`7×7px` 古铜 `45°` 菱形）、`attribute`（`8×8px` 灰紫 `2px` 圆角方块）、`metric`（`9×9px` 苔绿 `2px` 描边**空心圆环**）——四类几何形状互不碰撞，灰度打印、色觉障碍与高对比模式下均 100% 正交可辨。
-- **跨界端口与折叠态**：根节点取消 `overflow: hidden`，使左右 `-5px` 跨界端口（`.ft-port`，显式古铜实线环 vs 继承暖石虚线环）精准骑在卡片边框上不被裁切；折叠计数微标采用 `4px` 档案方签（`.ft-tree-card__state`）。
+- **跨界端口、多支汇合谱系与等高数字**：根节点取消 `overflow: hidden` 保留跨界 `.ft-port` 端口；除显式实线与继承虚线外，新增 `.ft-edge-converge`（青瓷有向汇合边）与 `.ft-stage-gate`（阶段节点 `4px` 方签），所有编号与公差数字统一使用现代无衬线 `lining-nums tabular-nums`。
 
 ## 设计 Tokens
 
@@ -29,7 +29,7 @@
 ## 参考实现
 
 - [tree-card.css](tree-card.css)：四形正交 `.ft-marker`、跨界 `.ft-port`、可折叠 `.ft-tree-card`、`.ft-underline-tabs` 与实虚连线样式。
-- [tree-card.html](tree-card.html)：独立可打开的微点阵舞台预览（含书刊底线 Tab、无框图例、展开/选中/折叠树卡片及端口连线对照）。
+- [tree-card.html](tree-card.html)：**纯 HTML + CSS 静态样式样张**（无 JS 状态脚本：同屏并排展示书刊底线 Tab、无框图例以及展开态、选中态 `data-selected="true"` 与折叠态 `data-collapsed="true"` 树卡片对照）。
 
 最小结构：
 
@@ -47,4 +47,4 @@
 </article>
 ```
 
-来源：`Scholarly Atlas v2.7`（`themes/scholarly-atlas.md`）本体结构画布沉淀模块。
+来源：`Scholarly Atlas`（`themes/scholarly-atlas.md`）本体结构画布沉淀模块。

@@ -1,5 +1,5 @@
 {
-  "$description": "Scholarly Atlas v2.7 (frontend-taste v2.7) W3C DTCG 2025.10 Design Tokens — De-AI Refined Archival Ontology Style",
+  "$description": "Scholarly Atlas v3.0 (frontend-taste v3.0) W3C DTCG 2025.10 Design Tokens — Archival Ontology, Convergent Lineage & Lining Sans Numerals",
   "color": {
     "surface": {
       "paper": { "$type": "color", "$value": "#f4f1ea", "$description": "Warm oatmeal archival paper canvas" },
@@ -14,8 +14,8 @@
     },
     "ink": {
       "primary": { "$type": "color", "$value": "#263b3a", "$description": "Pine-charcoal primary ink and unified masthead KPI numeral ink (10.52:1 AAA on paper)" },
-      "secondary": { "$type": "color", "$value": "#5c6b66", "$description": "Calibrated dark sage secondary ink and quiet verified-row text (4.96:1 AA on paper)" },
-      "tertiary": { "$type": "color", "$value": "#74817c", "$description": "Non-text icons and decorative separators (>=3.6:1)" },
+      "secondary": { "$type": "color", "$value": "#5c6b66", "$description": "Calibrated dark sage secondary ink, 400-weight physical unit ink, and quiet verified-row text (4.96:1 AA on paper)" },
+      "tertiary": { "$type": "color", "$value": "#74817c", "$description": "Non-text icons, quiet em-dash (—), and decorative separators (>=3.6:1)" },
       "copperInk": { "$type": "color", "$value": "#965c39", "$description": "Calibrated small-text copper ink for standard codes, citations, and domain bounds (4.79:1-5.28:1 AA)" },
       "attributeInk": { "$type": "color", "$value": "#5e6287", "$description": "Calibrated slate-violet ink for attribute dimension labels when needed (5.70:1 AA)" }
     },
@@ -39,7 +39,8 @@
       "attribute": { "$type": "color", "$value": "#8588aa", "$description": "8x8px 2px-radius solid square marker for data attributes (3.36:1 UI contrast)" },
       "metric": { "$type": "color", "$value": "#8a9264", "$description": "9x9px 2px-stroke hollow ring marker for parameter metrics (3.22:1 UI contrast, orthogonal shape)" },
       "edgeExplicit": { "$type": "color", "$value": "#a57551", "$description": "Solid stroke and port ring for explicit allowed relations" },
-      "edgeInherited": { "$type": "color", "$value": "#a8a197", "$description": "Dashed stroke and port ring for parent-inherited relations" }
+      "edgeInherited": { "$type": "color", "$value": "#a8a197", "$description": "Dashed stroke and port ring for parent-inherited relations" },
+      "edgeConverge": { "$type": "color", "$value": "#296b68", "$description": "Directed celadon stroke for multi-branch process/recipe lineage convergence (e.g. dual upstream -> final batch)" }
     },
     "status": {
       "verifiedText": { "$type": "color", "$value": "#25634d" },
@@ -48,25 +49,25 @@
       "reviewBg": { "$type": "color", "$value": "#fcf6ea" },
       "conflictText": { "$type": "color", "$value": "#a64438" },
       "conflictBg": { "$type": "color", "$value": "#fdf3f1" },
-      "inferredText": { "$type": "color", "$value": "#3f5878" },
+      "inferredText": { "$type": "color", "$value": "#3f5878", "$description": "Derived axiom or stage-freeze archival slip ink" },
       "inferredBg": { "$type": "color", "$value": "#eef2f6" }
     }
   },
   "typography": {
     "fontFamily": {
-      "serif": { "$type": "fontFamily", "$value": ["Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "serif"] },
-      "numeral": { "$type": "fontFamily", "$value": ["Georgia", "Source Serif 4", "Times New Roman", "serif"] },
+      "serif": { "$type": "fontFamily", "$value": ["Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "serif"], "$description": "Strictly for editorial headings, concept titles, and paper titles — never for physical quantities or units" },
+      "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "system-ui", "sans-serif"], "$description": "Full-height lining-nums tabular-nums sans stack for metrics, codes, and tolerances" },
       "sans": { "$type": "fontFamily", "$value": ["PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "system-ui", "sans-serif"] },
       "mono": { "$type": "fontFamily", "$value": ["SFMono-Regular", "Cascadia Code", "Consolas", "monospace"] }
     }
   },
   "dimension": {
     "radius": {
-      "xs": { "$type": "dimension", "$value": "4px", "$description": "Crisp archival status slips and collapse count tags (replaces 999px pill soup)" },
+      "xs": { "$type": "dimension", "$value": "4px", "$description": "Crisp archival status slips, source-origin tags, and stage-gate tags" },
       "control": { "$type": "dimension", "$value": "9px", "$description": "Buttons and inputs" },
       "inner": { "$type": "dimension", "$value": "12px", "$description": "Schema tree cards and Booktabs table frame" },
-      "panel": { "$type": "dimension", "$value": "15px", "$description": "Warm paper panels and dossiers (preserved warm hierarchy)" },
-      "stage": { "$type": "dimension", "$value": "17px", "$description": "Central dot-matrix ontology graph stage (preserved warm hierarchy)" },
+      "panel": { "$type": "dimension", "$value": "15px", "$description": "Warm paper panels and dossiers" },
+      "stage": { "$type": "dimension", "$value": "17px", "$description": "Central dot-matrix ontology graph stage" },
       "pill": { "$type": "dimension", "$value": "999px" }
     },
     "grid": {

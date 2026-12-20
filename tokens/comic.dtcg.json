@@ -1,5 +1,5 @@
 {
-  "$description": "Comic v2.5 (frontend-taste v2.5) W3C DTCG 2025.10 Design Tokens",
+  "$description": "Comic v3.0 (frontend-taste v3.0) W3C DTCG 2025.10 Design Tokens — Playful Flat-Ink Comic with Lining Tabular Data Convergence",
   "color": {
     "surface": {
       "canvas": { "$type": "color", "$value": "#fff5df", "$description": "Warm cream paper base canvas (halftone dots applied strictly here)" },
@@ -14,8 +14,8 @@
     "ink": {
       "primary": { "$type": "color", "$value": "#29243d", "$description": "Deep violet comic ink for primary text, outlines, and hard shadows (13.48:1 AAA)" },
       "secondary": { "$type": "color", "$value": "#514a6b", "$description": "Muted violet secondary reading ink (6.92:1 AA+)" },
-      "tertiary": { "$type": "color", "$value": "#6c6482", "$description": "Metadata and caption ink (4.88:1 AA)" },
-      "disabled": { "$type": "color", "$value": "#998faa", "$description": "Disabled and placeholder ink only" },
+      "tertiary": { "$type": "color", "$value": "#6c6482", "$description": "Metadata, light 400-weight physical units, and caption ink (4.88:1 AA)" },
+      "disabled": { "$type": "color", "$value": "#998faa", "$description": "Disabled, placeholder, and quiet unchanged em-dash (—) ink" },
       "onAccent": { "$type": "color", "$value": "#ffffff", "$description": "White foreground strictly for solid #6c5ce7 accent fills (4.86:1 AA)" }
     },
     "border": {
@@ -41,6 +41,7 @@
   "typography": {
     "fontFamily": {
       "sans": { "$type": "fontFamily", "$value": ["ui-rounded", "Arial Rounded MT Bold", "PingFang SC", "Microsoft YaHei", "system-ui", "sans-serif"] },
+      "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "system-ui", "sans-serif"], "$description": "Full-height lining-nums tabular-nums sans stack for quantitative tables (zero oldstyle-nums)" },
       "mono": { "$type": "fontFamily", "$value": ["SFMono-Regular", "Cascadia Code", "Consolas", "monospace"] }
     }
   },

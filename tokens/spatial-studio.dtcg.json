@@ -1,0 +1,81 @@
+{
+  "$description": "Spatial Studio v3.0 (frontend-taste v3.0) W3C DTCG 2025.10 Design Tokens — Airy Ice-Mist Shell, 20px Zero-Shadow Omnibox, 6px Concentric Halo Cards & Pure Sans Lining Numerals for AI4S & Industrial R&D",
+  "color": {
+    "surface": {
+      "shell": { "$type": "color", "$value": "#F7FAFE", "$description": "Airy oxygenated ice-mist outer frame and 226px collapsible sidebar canvas" },
+      "workspace": { "$type": "color", "$value": "#FFFFFF", "$description": "16px floating main workspace island and 12px inner candidate card surface" },
+      "navActive": { "$type": "color", "$value": "#EBEEF3", "$description": "Borderless 36px active navigation item fill inside #F7FAFE sidebar" },
+      "haloHover": { "$type": "color", "$value": "#F2F3F5", "$description": "6px outer concentric halo ring fill on card hover (zero shadow, zero transform)" },
+      "haloSelected": { "$type": "color", "$value": "#EAEEFF", "$description": "6px outer concentric halo ring fill on selected candidate card" },
+      "slot": { "$type": "color", "$value": "#F8F9FA", "$description": "Borderless 8px embedded parameter/abstract soft slot inside white cards" },
+      "icePill": { "$type": "color", "$value": "#F8F9FF", "$description": "Borderless 38-40px lavender-ice quick constraint pill and approved soft button fill" },
+      "icePillHover": { "$type": "color", "$value": "#EEF1FF", "$description": "Hovered quick constraint pill fill" },
+      "iceTrack": { "$type": "color", "$value": "#F7F8FF", "$description": "36px 999px segmented mode slider outer track" },
+      "actionPill": { "$type": "color", "$value": "#F4F6F9", "$description": "26px radius-15px bottom card action pill fill" },
+      "actionPillHover": { "$type": "color", "$value": "#E8EBF0", "$description": "Hovered bottom card action pill fill" },
+      "baselineRow": { "$type": "color", "$value": "#FAFBFD", "$description": "Pinned baseline reference row in aligned numerical matrix view" }
+    },
+    "ink": {
+      "input": { "$type": "color", "$value": "#020C1A", "$description": "Deep ink inside 20px Omnibox composer input" },
+      "primary": { "$type": "color", "$value": "#1D2129", "$description": "Crisp neutral-cool primary ink for headings, nav items, and primary metrics (16.0:1 AAA)" },
+      "secondary": { "$type": "color", "$value": "#4E5969", "$description": "Secondary text, 1.2px linear SVG icons, 400-weight physical units, and bottom tool strip (7.1:1 AAA)" },
+      "pill": { "$type": "color", "$value": "#646A73", "$description": "Foreground ink on #F4F6F9 action pills (5.0:1 AA)" },
+      "tertiary": { "$type": "color", "$value": "#86909C", "$description": "Non-essential secondary sub-captions and chart minor tick labels" },
+      "disabled": { "$type": "color", "$value": "#C9CDD4", "$description": "Quiet em-dash (—) for unchanged parameters or unverified field slots" },
+      "onDark": { "$type": "color", "$value": "#FFFFFF", "$description": "Label ink on #1D2129 charcoal pill CTA and radial send orb" }
+    },
+    "border": {
+      "default": { "$type": "color", "$value": "#E5E6EB", "$description": "1px perimeter border on 16px workspace, 20px Omnibox, 36x36 '+' circle, and 12px white cards" },
+      "sidebarDivider": { "$type": "color", "$value": "#E5E7EB", "$description": "1px top divider above bottom sidebar dock" },
+      "track": { "$type": "color", "$value": "#EEF0F7", "$description": "1px border on #F7F8FF mode slider track" },
+      "thumb": { "$type": "color", "$value": "#EEF0F5", "$description": "1px subtle border on active white slider thumb" },
+      "hairline": { "$type": "color", "$value": "#F2F3F5", "$description": "1px ultra-light separator above card bottom AI capability strip and matrix rows" },
+      "focusIndigo": { "$type": "color", "$value": "#BFC7F8", "$description": "Omnibox focus-within border tint" },
+      "confirmRing": { "$type": "color", "$value": "#E2E7FF", "$description": "1px border on human-confirmation Rerank gradient banner" }
+    },
+    "brand": {
+      "charcoalCta": { "$type": "color", "$value": "#1D2129", "$description": "36px radius-20px primary controlled-export pill CTA" },
+      "indigo": { "$type": "color", "$value": "#3C49DD", "$description": "Scientific indigo for active slider slot, parameter delta superscripts, P50 dot, and 2px focus outline (6.55:1 AA+)" },
+      "sky": { "$type": "color", "$value": "#258AFF", "$description": "P20-P80 interval band and radial glow mid-layer" },
+      "cyanGlow": { "$type": "color", "$value": "#2EBEFF", "$description": "Top-left radial highlight strictly for brand mark and 36x36 send orb" },
+      "violetGlow": { "$type": "color", "$value": "#B936FF", "$description": "Bottom-right radial highlight strictly for brand mark and 36x36 send orb" },
+      "electricBase": { "$type": "color", "$value": "#0D00FF", "$description": "Base fill strictly for brand mark and 36x36 send orb" },
+      "microBadgeBg": { "$type": "color", "$value": "rgba(228, 233, 255, 0.7)", "$description": "4px micro-badge translucent lavender fill" }
+    },
+    "status": {
+      "verifiedText": { "$type": "color", "$value": "#008022", "$description": "Transparent-background semantic academic green for approved/verified status (zero green pill box)" },
+      "warningText": { "$type": "color", "$value": "#B54E00", "$description": "Constraint boundary warning and stale-approval re-review text" },
+      "warningBg": { "$type": "color", "$value": "#FFF5EB" },
+      "errorText": { "$type": "color", "$value": "#C41C13" },
+      "errorBg": { "$type": "color", "$value": "#FFEFEE" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "$type": "fontFamily", "$value": ["Inter", "PingFang SC", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Segoe UI", "Roboto", "Helvetica Neue", "system-ui", "sans-serif"] },
+      "hero": { "$type": "fontFamily", "$value": ["MiSans", "PingFang SC", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"] },
+      "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "Roboto", "PingFang SC", "sans-serif"], "$description": "Pure sans-serif lining-nums tabular-nums stack — zero serif or oldstyle-nums anywhere" },
+      "mono": { "$type": "fontFamily", "$value": ["JetBrains Mono", "SF Mono", "SFMono-Regular", "ui-monospace", "Menlo", "Consolas", "monospace"] }
+    }
+  },
+  "dimension": {
+    "radius": {
+      "micro": { "$type": "dimension", "$value": "4px", "$description": "18px-tall translucent indigo micro-badges" },
+      "collapse": { "$type": "dimension", "$value": "6px", "$description": "28x28px sidebar collapse icon button" },
+      "slot": { "$type": "dimension", "$value": "8px", "$description": "36px sidebar nav items and embedded #F8F9FA parameter soft slots" },
+      "card": { "$type": "dimension", "$value": "12px", "$description": "Inner white candidate card (18px outer halo - 6px ring) and confirm strip" },
+      "actionPill": { "$type": "dimension", "$value": "15px", "$description": "26px-tall bottom card action pills" },
+      "workspace": { "$type": "dimension", "$value": "16px", "$description": "Floating pure-white main workspace island" },
+      "halo": { "$type": "dimension", "$value": "18px", "$description": "Outer 6px concentric zero-shadow hover/selected halo ring" },
+      "omnibox": { "$type": "dimension", "$value": "20px", "$description": "Zero-shadow Omnibox composer, 38-40px #F8F9FF quick pills, and 36px #1D2129 dark CTA" },
+      "pill": { "$type": "dimension", "$value": "999px", "$description": "36px segmented mode slider and 36x36 circular dock buttons" }
+    },
+    "sidebar": {
+      "expandedWidth": { "$type": "dimension", "$value": "226px" },
+      "collapsedWidth": { "$type": "dimension", "$value": "64px" }
+    },
+    "halo": {
+      "ringWidth": { "$type": "dimension", "$value": "6px" }
+    }
+  }
+}

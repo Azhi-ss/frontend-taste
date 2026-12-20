@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comic Panel &amp; Tactile Kit v2.5 · Preview</title>
+  <title>Comic Panel · Static HTML+CSS Specimen</title>
   <link rel="stylesheet" href="./comic-panel.css">
   <style>
     * { box-sizing: border-box; }
@@ -11,11 +11,12 @@
       margin: 0;
       min-block-size: 100vb;
       padding: clamp(18px, 4vw, 44px);
-      background-color: #fff5df;
+      background-color: var(--design-canvas, #fff5df);
       background-image: radial-gradient(circle at 1px 1px, rgb(108 92 231 / 9%) 1px, transparent 1.2px);
       background-size: 18px 18px;
     }
     .shell { max-inline-size: 880px; margin-inline: auto; }
+    .specimen-note { margin: 0 0 12px; font-size: 12.5px; color: var(--design-text-secondary, #514a6b); }
     .head-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .toolbar {
       display: flex;
@@ -40,12 +41,13 @@
 </head>
 <body>
   <div class="shell">
+    <p class="specimen-note" role="note">静态 HTML + CSS 样式样张（不含 JS 状态脚本）：按钮可直接体验底座锚定按压物理，分段 Tab 与表单动作由宿主应用绑定状态。</p>
     <main class="ft-comic-panel">
       <header class="ft-comic-panel__head">
         <div>
           <div class="head-title-row">
             <h1 class="ft-comic-title">分镜导出工作台</h1>
-            <span class="ft-comic-sticker">v2.5 纸感校准</span>
+            <span class="ft-comic-sticker">纸感校准</span>
           </div>
           <p class="ft-comic-subtitle">外框 2px 墨线配 6px 硬阴影定调，内层分区与表格退回 1px 浅紫灰弱边界零阴影。</p>
         </div>
@@ -68,7 +70,7 @@
               <tr>
                 <th scope="col">画板编号</th>
                 <th scope="col">章节标题</th>
-                <th scope="col">输出尺寸</th>
+                <th scope="col" data-align="num">输出宽度</th>
                 <th scope="col">校色状态</th>
               </tr>
             </thead>
@@ -76,20 +78,20 @@
               <tr>
                 <td class="mono">PAGE-01</td>
                 <td>序章 · 奶油纸与墨线</td>
-                <td>2480 × 3508 px</td>
-                <td>✓ 已定稿</td>
+                <td data-align="num">2480<span class="ft-comic-unit">px</span></td>
+                <td>已定稿</td>
               </tr>
               <tr>
                 <td class="mono">PAGE-02</td>
                 <td>第一幕 · 单黄防撞测试</td>
-                <td>2480 × 3508 px</td>
+                <td data-align="num"><span class="ft-comic-empty">—</span></td>
                 <td>待补出血线</td>
               </tr>
               <tr>
                 <td class="mono">PAGE-03</td>
                 <td>第二幕 · 底座锚定物理</td>
-                <td>2480 × 3508 px</td>
-                <td>✓ 已定稿</td>
+                <td data-align="num">2480<span class="ft-comic-unit">px</span></td>
+                <td>已定稿</td>
               </tr>
             </tbody>
           </table>

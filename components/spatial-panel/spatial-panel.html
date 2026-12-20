@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spatial Panel · Static HTML+CSS Specimen</title>
+  <link rel="stylesheet" href="spatial-panel.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    .pill-group { display: inline-flex; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="ft-spatial-app">
+    <aside class="ft-spatial-rail" aria-label="空间导航">
+      <div>
+        <div class="ft-rail-head">
+          <div class="ft-rail-brand">
+            <span class="ft-radial-mark" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="8" cy="8" r="3.2" />
+                <path d="M8 1.8v2.1M8 12.1v2.1M1.8 8h2.1M12.1 8h2.1" />
+              </svg>
+            </span>
+            <span class="ft-rail-brand__name">材料寻优空间</span>
+          </div>
+          <label class="ft-rail-collapse" title="预览 226px / 64px 侧栏折叠态">
+            <input type="checkbox" class="ft-rail-collapse__toggle ft-sr-only" aria-label="切换 64px 折叠图标轨预览">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="2" />
+              <line x1="6" y1="2.5" x2="6" y2="13.5" />
+            </svg>
+          </label>
+        </div>
+
+        <nav class="ft-rail-nav" aria-label="主工作流样张锚点">
+          <a class="ft-rail-item" href="#recommend-specimen" aria-current="page">
+            <span class="ft-rail-item__main">
+              <span class="ft-rail-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M8 4.5v7M4.5 8h7" />
+                </svg>
+              </span>
+              <span class="ft-rail-item__label">候选方案推荐</span>
+            </span>
+            <span class="ft-micro-badge">v1.1</span>
+          </a>
+          <a class="ft-rail-item" href="#verify-specimen">
+            <span class="ft-rail-item__main">
+              <span class="ft-rail-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <rect x="2.2" y="2.5" width="11.6" height="11" rx="1.8" />
+                  <path d="M5.2 8.2l2 2 3.8-4" />
+                </svg>
+              </span>
+              <span class="ft-rail-item__label">实测回填核对</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="ft-rail-foot">
+        <a class="ft-rail-item" href="#matrix-specimen">
+          <span class="ft-rail-item__main">
+            <span class="ft-rail-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+                <rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1" />
+                <rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1" />
+                <rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1" />
+                <rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1" />
+              </svg>
+            </span>
+            <span class="ft-rail-item__label">对齐参数表</span>
+          </span>
+        </a>
+        <button type="button" class="ft-charcoal-cta" title="静态样张按钮（宿主接入导出逻辑）">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M3 10.5v2.5h10v-2.5M8 2.5v7.5M5 7l3 3 3-3" />
+          </svg>
+          <span class="ft-charcoal-cta__label">导出核准方案 (1)</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="ft-spatial-stage-wrap">
+      <main class="ft-spatial-island">
+        <div class="ft-specimen-note" role="note">
+          <span>静态 HTML + CSS 样式样张（不含 JS 状态脚本）：左上侧栏折叠开关与侧栏/卡片页内锚点可直接点击预览；指令解析、重排与审批导出由宿主应用绑定状态。</span>
+          <span class="ft-micro-badge">Static CSS Specimen</span>
+        </div>
+
+        <section class="ft-hero-center" aria-label="约束输入舱">
+          <h1 class="ft-hero-heading">输入实验约束，筛选下一轮候选配方参数</h1>
+          <div class="ft-omnibox">
+            <textarea class="ft-omnibox__input" rows="2" aria-label="实验约束">烧结峰值温度上限收紧至 784°C，优先同产线高密度历史邻域</textarea>
+            <div class="ft-omnibox__dock">
+              <div class="ft-omnibox__dock-side">
+                <button type="button" class="ft-plus-circle" aria-label="附加基线数据（静态样张）">+</button>
+                <div class="ft-mode-slider" role="group" aria-label="寻优模式（静态样张）">
+                  <button type="button" class="ft-mode-slider__slot" aria-pressed="true">全局推荐</button>
+                  <button type="button" class="ft-mode-slider__slot" aria-pressed="false">稳健内插</button>
+                </div>
+              </div>
+              <div class="ft-omnibox__dock-side">
+                <select class="ft-scope-select" aria-label="实验数据域"><option>中试二线</option></select>
+                <button type="button" class="ft-send-orb" aria-label="解析约束（静态样张）">↑</button>
+              </div>
+            </div>
+          </div>
+          <div class="ft-quick-pills" role="group" aria-label="快捷约束（静态样张）">
+            <button type="button" class="ft-quick-pill">峰值温度 ≤ 784°C</button>
+            <button type="button" class="ft-quick-pill">细磨粒径 ≥ 0.33μm</button>
+            <button type="button" class="ft-quick-pill">优先历史密集邻域</button>
+          </div>
+        </section>
+
+        <section class="ft-confirm-strip" aria-label="规则确认样张">
+          <span>待确认规则样张：峰值温度上限收紧至 784°C</span>
+          <button type="button" class="ft-action-pill" data-approved="true">确认并重排</button>
+        </section>
+
+        <section id="recommend-specimen" class="ft-specimen-block" aria-label="双列光晕候选卡样张">
+          <div class="ft-section-bar">
+            <h2 class="ft-section-heading">本轮推荐方案（双列 6px 光晕卡样张）</h2>
+            <span class="ft-micro-badge">基线 L2-048 · 2.526 g/cm³</span>
+          </div>
+
+          <div class="ft-halo-grid">
+            <div class="ft-halo-wrap" data-selected="true">
+              <article class="ft-halo-card">
+                <div class="ft-halo-meta">
+                  <span>近邻 L2-2610-19 (实测 2.563)</span>
+                  <span class="ft-verified-ink">● 已核准</span>
+                </div>
+                <h3 class="ft-halo-title">
+                  <span>方案 01</span><span class="ft-halo-sep">·</span>
+                  <span class="ft-halo-metric">2.574<span class="ft-halo-unit">g/cm³</span></span>
+                </h3>
+                <div class="ft-halo-slot">
+                  <div><span class="ft-slot-kv__k">前道细磨</span><span class="ft-slot-kv__v">0.39<span class="ft-halo-unit">μm</span><span class="ft-delta-tag">-0.04</span></span></div>
+                  <div><span class="ft-slot-kv__k">峰值温度</span><span class="ft-slot-kv__v">782<span class="ft-halo-unit">°C</span><span class="ft-delta-tag">+8</span></span></div>
+                  <div><span class="ft-slot-kv__k">恒温时长</span><span class="ft-slot-kv__v">9.0<span class="ft-halo-unit">h</span><span class="ft-delta-tag">+0.5</span></span></div>
+                </div>
+                <div class="ft-halo-pills">
+                  <div class="pill-group">
+                    <button type="button" class="ft-action-pill" data-approved="true">✓ 已放行</button>
+                    <button type="button" class="ft-action-pill">退回</button>
+                  </div>
+                </div>
+                <div class="ft-halo-tools">
+                  <a class="ft-tool-link" href="#matrix-specimen">参数明细 ↓</a>
+                  <a class="ft-tool-link" href="#verify-specimen">实测回填核对 ↓</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="ft-halo-wrap">
+              <article class="ft-halo-card">
+                <div class="ft-halo-meta">
+                  <span>近邻 L2-2610-24 (实测 2.568)</span>
+                  <span class="ft-warning-ink">临近温度上限</span>
+                </div>
+                <h3 class="ft-halo-title">
+                  <span>方案 02</span><span class="ft-halo-sep">·</span>
+                  <span class="ft-halo-metric">2.583<span class="ft-halo-unit">g/cm³</span></span>
+                </h3>
+                <div class="ft-halo-slot">
+                  <div><span class="ft-slot-kv__k">前道细磨</span><span class="ft-slot-kv__v">0.38<span class="ft-halo-unit">μm</span><span class="ft-delta-tag">-0.05</span></span></div>
+                  <div><span class="ft-slot-kv__k">峰值温度</span><span class="ft-slot-kv__v">789<span class="ft-halo-unit">°C</span><span class="ft-delta-tag">+15</span></span></div>
+                  <div><span class="ft-slot-kv__k">恒温时长</span><span class="ft-slot-kv__v">9.5<span class="ft-halo-unit">h</span><span class="ft-delta-tag">+1.0</span></span></div>
+                </div>
+                <div class="ft-halo-pills">
+                  <div class="pill-group">
+                    <button type="button" class="ft-action-pill">放行</button>
+                    <button type="button" class="ft-action-pill">退回</button>
+                  </div>
+                </div>
+                <div class="ft-halo-tools">
+                  <a class="ft-tool-link" href="#matrix-specimen">参数明细 ↓</a>
+                  <a class="ft-tool-link" href="#verify-specimen">实测回填核对 ↓</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="matrix-specimen" class="ft-specimen-block" aria-label="参数明细对齐矩阵样张">
+          <div class="ft-section-bar">
+            <h2 class="ft-section-heading">参数明细（置顶基线对齐表样张）</h2>
+          </div>
+          <div class="ft-spatial-table-wrap">
+            <table class="ft-spatial-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">方案</th>
+                  <th scope="col" data-align="num">细磨粒径</th>
+                  <th scope="col" data-align="num">峰值温度</th>
+                  <th scope="col" data-align="num">恒温时长</th>
+                  <th scope="col" data-align="num">预测压密</th>
+                </tr>
+                <tr class="ft-spatial-baseline">
+                  <td>基线 L2-048</td>
+                  <td data-align="num">0.43<span class="ft-halo-unit">μm</span></td>
+                  <td data-align="num">774<span class="ft-halo-unit">°C</span></td>
+                  <td data-align="num">8.5<span class="ft-halo-unit">h</span></td>
+                  <td data-align="num">2.526<span class="ft-halo-unit">g/cm³</span></td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>方案 01</td>
+                  <td data-align="num">0.39<span class="ft-halo-unit">μm</span></td>
+                  <td data-align="num">782<span class="ft-halo-unit">°C</span></td>
+                  <td data-align="num">9.0<span class="ft-halo-unit">h</span></td>
+                  <td data-align="num">2.574<span class="ft-halo-unit">g/cm³</span></td>
+                </tr>
+                <tr>
+                  <td>方案 02</td>
+                  <td data-align="num">0.38<span class="ft-halo-unit">μm</span></td>
+                  <td data-align="num">789<span class="ft-halo-unit">°C</span></td>
+                  <td data-align="num"><span class="ft-quiet-dash">—</span></td>
+                  <td data-align="num">2.583<span class="ft-halo-unit">g/cm³</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="verify-specimen" class="ft-specimen-block" aria-label="实测回填核对样张">
+          <div class="ft-section-bar">
+            <h2 class="ft-section-heading">实测回填核对（推荐 / 批准 / 实测对比样张）</h2>
+            <span class="ft-verified-ink">● 实测齐备</span>
+          </div>
+          <div class="ft-spatial-table-wrap">
+            <table class="ft-spatial-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">受控参数</th>
+                  <th scope="col" data-align="num">系统推荐</th>
+                  <th scope="col" data-align="num">批准下发</th>
+                  <th scope="col" data-align="num">现场实测</th>
+                  <th scope="col" data-align="num">执行偏差</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>烧结峰值温度</td>
+                  <td data-align="num">783<span class="ft-halo-unit">°C</span></td>
+                  <td data-align="num">781<span class="ft-halo-unit">°C</span></td>
+                  <td data-align="num">774<span class="ft-halo-unit">°C</span></td>
+                  <td data-align="num"><span class="ft-warning-ink">-7 °C</span></td>
+                </tr>
+                <tr>
+                  <td>前道细磨粒径</td>
+                  <td data-align="num">0.39<span class="ft-halo-unit">μm</span></td>
+                  <td data-align="num">0.39<span class="ft-halo-unit">μm</span></td>
+                  <td data-align="num"><span class="ft-quiet-dash">—</span></td>
+                  <td data-align="num"><span class="ft-quiet-dash">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

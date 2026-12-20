@@ -1,6 +1,6 @@
-/* Evidence Card v2.7: Domain Breadcrumb Masthead, Uniform Pine-Ink KPIs, 4px Archival Status Slips, Pure-Paper Citation & 3-Column Spec Ledger. */
+/* Evidence Card: Domain Breadcrumb Masthead, Uniform Pine-Ink KPIs, 4px Archival Status Slips, Pure-Paper Citation & 3-Column Spec Ledger. */
 
-/* De-AI Editorial Masthead: Real Domain Breadcrumb + Uniform Pine-Ink KPIs with Vertical Rules */
+/* Editorial Masthead: Domain Breadcrumb + Uniform Pine-Ink KPIs with Vertical Rules */
 .ft-atlas-masthead {
   box-sizing: border-box;
   display: flex;
@@ -28,7 +28,7 @@
 }
 .ft-atlas-breadcrumb__std {
   color: var(--design-copper-ink, #965c39);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-size: 11.5px;
 }
 
@@ -65,7 +65,7 @@
 }
 .ft-atlas-kpi__value {
   color: var(--design-text-primary, #263b3a);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-size: 23px;
   line-height: 28px;
   font-weight: 600;
@@ -102,7 +102,7 @@
   border: 2px solid var(--design-marker-metric, #8a9264);
 }
 
-/* De-AI Archival Status Slips: Normal verified rows stay quiet plain ink; exceptions use crisp 4px slips (zero symbol rain) */
+/* Archival Status Slips: Quiet default rows, 4px slips for review/conflict/inferred states */
 .ft-status-slip {
   display: inline-block;
   color: var(--design-text-secondary, #5c6b66);
@@ -145,7 +145,7 @@
   font-family: var(--design-font-sans, "PingFang SC", system-ui, sans-serif);
 }
 
-/* Clause Locator Header Bar (Replaces fake floating chat prompt bubble) */
+/* Clause & Origin Locator Header Bar */
 .ft-dossier-meta {
   display: flex;
   flex-wrap: wrap;
@@ -160,12 +160,38 @@
 }
 .ft-dossier-meta__code {
   color: var(--design-copper-ink, #965c39);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-weight: 600;
 }
 .ft-dossier-meta__conf {
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
+}
+.ft-source-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--design-radius-xs, 4px);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  font-size: 10.5px;
+  font-weight: 500;
+  margin-inline-end: 6px;
+}
+.ft-source-tag[data-origin="standard"] {
+  color: var(--design-copper-ink, #965c39);
+  background: var(--design-copper-tint, #f5ece0);
+}
+.ft-source-tag[data-origin="experiment"] {
+  color: var(--design-info, #3f5878);
+  background: var(--design-info-bg, #eef2f6);
+}
+.ft-unit {
+  color: var(--design-text-secondary, #5c6b66);
+  font-weight: 400;
+  font-size: 11.5px;
+  margin-inline-start: 2px;
+}
+.ft-empty {
+  color: var(--design-text-tertiary, #74817c);
 }
 
 .ft-evidence-card__head {
@@ -196,11 +222,11 @@
 .ft-citation {
   font-style: normal;
   color: var(--design-copper-ink, #965c39);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Pure Paper Transparent Blockquote (No green callout box, no decorative double corner brackets) */
+/* Pure Paper Transparent Blockquote */
 .ft-evidence-quote {
   margin: 10px 0 14px;
   max-inline-size: 65ch;
@@ -221,7 +247,7 @@
   font-size: 11px;
 }
 
-/* 3-Column Aligned Specification Verification Ledger (Replaces scattered floating pill tag cloud) */
+/* 3-Column Aligned Specification Verification Ledger */
 .ft-spec-ledger {
   inline-size: 100%;
   border-collapse: collapse;
@@ -257,14 +283,14 @@
 }
 .ft-spec-ledger__val {
   color: var(--design-text-primary, #263b3a);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
 .ft-spec-ledger__bound {
   color: var(--design-copper-ink, #965c39);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-size: 11.5px;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
@@ -293,7 +319,7 @@
 .ft-btn[data-variant="primary"] {
   border-color: var(--design-accent, #296b68);
   background: var(--design-accent, #296b68);
-  color: #ffffff;
+  color: var(--design-text-on-accent, #ffffff);
 }
 .ft-btn[data-variant="danger-ghost"] {
   border-color: transparent;
@@ -383,7 +409,7 @@
 }
 .ft-atlas-table [data-align="num"] {
   text-align: right;
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
@@ -394,7 +420,7 @@
 }
 .ft-atlas-table__id {
   color: var(--design-text-secondary, #5c6b66);
-  font-family: var(--design-font-numeral, Georgia, serif);
+  font-family: var(--design-font-numeral, "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
   font-size: 12px;
   white-space: nowrap;

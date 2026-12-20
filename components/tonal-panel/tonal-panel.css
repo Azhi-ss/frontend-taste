@@ -1,4 +1,4 @@
-/* Tonal Panel v2.6: Optical Hairline + Contact Micro-Shadow, [data-surface] Cascade, 12/9/8/6px Engineering Radii, Micro-Anchors & 5% Charcoal Terminal. */
+/* Tonal Panel: Optical Hairline + Contact Micro-Shadow, [data-surface] Cascade, 12/9/8/6px Engineering Radii, Micro-Anchors & 5% Charcoal Terminal. */
 .ft-tonal-shell,
 [data-surface="canvas"] {
   --_field-bg: var(--design-surface, #ffffff);
@@ -117,7 +117,7 @@
   border: 1px solid transparent;
   border-radius: var(--design-radius-xs, 5px);
   background: var(--design-charcoal, #18181b);
-  color: #ffffff;
+  color: var(--design-text-on-accent, #ffffff);
   font-family: var(--design-font-mono, "SF Mono", ui-monospace, monospace);
   font-size: 11px;
   font-weight: 600;
@@ -174,8 +174,8 @@
   color: var(--design-success, #047857);
 }
 .ft-tonal-icon-tile[data-tone="slate"] {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--design-slate-tile-bg, #f1f5f9);
+  color: var(--design-slate-code-ink, #334155);
 }
 .ft-tonal-icon-tile[data-tone="amber"] {
   background: var(--design-warning-bg, #fff5e5);
@@ -205,11 +205,11 @@
 }
 .ft-tonal-meter__fill[data-tone="green"] {
   inline-size: 92%;
-  background: #10b981;
+  background: var(--design-meter-green, #10b981);
 }
 .ft-tonal-meter__fill[data-tone="amber"] {
   inline-size: 68%;
-  background: #f59e0b;
+  background: var(--design-meter-amber, #f59e0b);
 }
 
 .ft-tonal-code {
@@ -217,8 +217,8 @@
   padding: 2px 6px;
   border: 1px solid rgba(15, 23, 42, 0.07);
   border-radius: var(--design-radius-xs, 5px);
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--design-slate-tile-bg, #f1f5f9);
+  color: var(--design-slate-code-ink, #334155);
   font-family: var(--design-font-mono, "SF Mono", ui-monospace, monospace);
   font-size: 11.5px;
   font-weight: 500;
@@ -233,7 +233,7 @@
   inline-size: 48px;
   block-size: 5px;
   border-radius: var(--design-radius-pill, 999px);
-  background: #e2e8f0;
+  background: var(--design-border-subtle, #e2e8f0);
   overflow: hidden;
   display: inline-block;
 }
@@ -242,11 +242,11 @@
   block-size: 100%;
   inline-size: 94%;
   border-radius: var(--design-radius-pill, 999px);
-  background: #10b981;
+  background: var(--design-meter-green, #10b981);
 }
 .ft-tonal-inline-bar__fill[data-tone="amber"] {
   inline-size: 68%;
-  background: #f59e0b;
+  background: var(--design-meter-amber, #f59e0b);
 }
 
 /* Overlay (Floating Command Menu / Popover ONLY: 1px transparent border + shadow-as-border ring) */
@@ -481,7 +481,7 @@
 .ft-tonal-segmented[data-tone="charcoal"] button[aria-selected="true"],
 .ft-tonal-segmented[data-tone="charcoal"] button[aria-pressed="true"] {
   background: var(--design-charcoal, #18181b);
-  color: #ffffff;
+  color: var(--design-text-on-accent, #ffffff);
 }
 
 /* Tactile iOS Switch (999px pill allowed exclusively on physical toggle track) */
@@ -506,7 +506,7 @@
   inline-size: 16px;
   block-size: 16px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--design-surface, #ffffff);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
   transform: translateX(0);
   transition: transform var(--design-motion-overlay, 200ms)
@@ -636,6 +636,35 @@
   border-block-end: 1px solid var(--_divider-color, var(--design-divider, #ebeef3));
   font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
+}
+.ft-tonal-table [data-align="num"] {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.ft-tonal-baseline-row td {
+  block-size: 38px;
+  background: var(--design-baseline-row, #f5f7fb);
+  color: var(--design-text-secondary, #525e6f);
+  font-size: 12px;
+}
+.ft-tonal-delta {
+  margin-inline-start: 4px;
+  color: var(--design-accent-soft-ink, #0051a8);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ft-tonal-delta[data-tone="warn"] {
+  color: var(--design-warning, #9e5e00);
+}
+.ft-tonal-unit {
+  margin-inline-start: 2px;
+  color: var(--design-text-secondary, #525e6f);
+  font-weight: 400;
+  font-size: 11.5px;
+}
+.ft-tonal-empty {
+  color: var(--design-text-disabled, #8492a6);
 }
 .ft-tonal-table tbody tr[data-active="true"] {
   background: var(--design-selected, #eff6ff);

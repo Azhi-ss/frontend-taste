@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 276" width="520" height="276" role="img" aria-label="Cupertino Tonal 精修银白风格缩略预览">
+  <rect width="520" height="276" rx="16" fill="#f4f6f9"/>
+
+  <!-- White Stage Panel (12px radius + 1px optical ring) -->
+  <rect x="18" y="18" width="484" height="240" rx="12" fill="#ffffff" stroke="#dfe4ec" stroke-width="1"/>
+
+  <!-- Header Row -->
+  <rect x="34" y="34" width="68" height="19" rx="5" fill="#18181b"/>
+  <text x="68" y="47" text-anchor="middle" font-family="ui-monospace, 'SF Mono', monospace" font-size="9.5" font-weight="600" fill="#e4e4e7">PHASE-01</text>
+  <text x="110" y="48" font-family="-apple-system, 'PingFang SC', 'Inter', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">产线交付评审与定盘看板</text>
+
+  <rect x="394" y="32" width="92" height="26" rx="8" fill="#0071e3"/>
+  <text x="440" y="49" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="500" fill="#ffffff">导出评审表</text>
+
+  <!-- KPI Card Left (9px radius) -->
+  <rect x="34" y="68" width="230" height="84" rx="9" fill="#ffffff" stroke="#e5e9f0"/>
+  <text x="48" y="88" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#525e6f">单批次串联交付周期</text>
+  <rect x="224" y="76" width="26" height="22" rx="6" fill="#eff6ff"/>
+  <circle cx="237" cy="87" r="5.5" fill="none" stroke="#0071e3" stroke-width="1.5"/>
+
+  <text x="48" y="119" font-family="'Inter', -apple-system, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f">5.6</text>
+  <text x="86" y="118" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#525e6f">天</text>
+  <rect x="106" y="104" width="46" height="18" rx="5" fill="#ecfdf5"/>
+  <text x="129" y="116.5" text-anchor="middle" font-family="'Inter', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#047857">-55.2%</text>
+
+  <!-- Crisp 1:1 Sparkline -->
+  <polyline fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="184,100 198,107 212,111 226,116 244,120"/>
+  <circle cx="244" cy="120" r="2.5" fill="#0071e3"/>
+
+  <rect x="48" y="136" width="202" height="4" rx="2" fill="#eef1f6"/>
+  <rect x="48" y="136" width="164" height="4" rx="2" fill="#0071e3"/>
+
+  <!-- 5% Charcoal Telemetry Terminal Anchor Right -->
+  <rect x="276" y="68" width="210" height="84" rx="9" fill="#18181b" stroke="#27272a"/>
+  <text x="290" y="88" font-family="ui-monospace, 'SF Mono', monospace" font-size="10" fill="#a1a1aa">EDGE NODE-A3</text>
+  <text x="472" y="88" text-anchor="end" font-family="ui-monospace, 'SF Mono', monospace" font-size="10" font-weight="600" fill="#34d399">● ONLINE</text>
+  <line x1="276" y1="96" x2="486" y2="96" stroke="#27272a"/>
+  <text x="290" y="116" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#e4e4e7">$ image: <tspan fill="#60a5fa">sem-seg:v1.8</tspan></text>
+  <text x="290" y="136" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#e4e4e7">$ auto_pass = <tspan fill="#34d399">96.2%</tspan></text>
+
+  <!-- Pinned Baseline Table -->
+  <rect x="34" y="164" width="452" height="78" rx="9" fill="#ffffff" stroke="#e5e9f0"/>
+  <rect x="35" y="165" width="450" height="24" rx="8" fill="#f5f7fb"/>
+  <text x="48" y="181" font-family="ui-monospace, 'SF Mono', monospace" font-size="10.5" fill="#525e6f">BASE · 人工基线参照锚点</text>
+  <text x="364" y="181" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" fill="#525e6f">80.0%</text>
+  <text x="472" y="181" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" fill="#525e6f">4.0 d</text>
+  <line x1="34" y1="189" x2="486" y2="189" stroke="#ebeef3"/>
+
+  <text x="48" y="209" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">WP-15 粒径分布自动提取</text>
+  <rect x="284" y="202" width="46" height="4" rx="2" fill="#eef1f6"/>
+  <rect x="284" y="202" width="43" height="4" rx="2" fill="#10b981"/>
+  <text x="364" y="209" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">96.2%</text>
+  <text x="444" y="209" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1d1d1f">1.1 d</text>
+  <text x="472" y="209" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="10.5" fill="#0051a8">-2.9</text>
+
+  <line x1="34" y1="218" x2="486" y2="218" stroke="#ebeef3"/>
+  <text x="48" y="234" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#525e6f">WP-31 待补采校验工作包</text>
+  <text x="364" y="234" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11.5" fill="#8492a6">—</text>
+  <text x="472" y="234" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11.5" fill="#8492a6">—</text>
+</svg>

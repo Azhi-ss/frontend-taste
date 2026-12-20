@@ -13,6 +13,7 @@ import sys
 MARKER = '<!-- frontend-taste:v1 -->'
 DEFAULT_REPO = 'Azhi-ss/frontend-taste'
 MAX_BYTES = 128 * 1024
+MAX_ASSET_BYTES = 512 * 1024
 SHARED_SECTIONS = (
     '## 个人审美底座', '## 交互与动效品味',
     '## 响应式与可访问性', '## 验收清单',
@@ -25,6 +26,7 @@ THEME_HEADINGS = {
     'DESIGN.md': '## Comic 风格主题',
     'themes/scholarly-atlas.md': '## Scholarly Atlas 风格主题',
     'themes/cupertino-tonal.md': '## Cupertino Tonal 风格主题',
+    'themes/spatial-studio.md': '## Spatial Studio 风格主题',
 }
 REQUIRED_FRONTMATTER = (
     'version:', 'name:', 'slug:', 'tags:', 'colors:',
@@ -37,6 +39,7 @@ COMPONENT_PATH = re.compile(
     r'components/([a-z0-9][a-z0-9-]*)/([A-Za-z0-9][A-Za-z0-9_.-]*)')
 THEME_PATH = re.compile(r'themes/([a-z0-9][a-z0-9-]*)\.md')
 TOKEN_PATH = re.compile(r'tokens/([a-z0-9][a-z0-9-]*)\.dtcg\.json')
+ASSET_PATH = re.compile(r'assets/([a-z0-9][a-z0-9_-]*)\.(?:svg|png|jpg|jpeg|webp)')
 SECRET_PATTERNS = (
     re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}'),
     re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----'),
@@ -103,12 +106,23 @@ def status_paths(status):
     return paths
 
 
+ALLOWED_REPO_FILES = {
+    'DESIGN.md', 'README.md', 'components/README.md', 'themes/README.md',
+    'skills/frontend-taste-inject/SKILL.md',
+    'skills/frontend-taste-inject/scripts/inject.py',
+    'skills/frontend-taste-publish/SKILL.md',
+    'skills/frontend-taste-publish/scripts/publish.py',
+    'tests/test_frontend_taste.py',
+}
+
+
 def component_modules(paths):
     modules = set()
     for value in paths:
-        if value in ('DESIGN.md', 'components/README.md', 'themes/README.md'):
+        if value in ALLOWED_REPO_FILES:
             continue
-        if THEME_PATH.fullmatch(value) or TOKEN_PATH.fullmatch(value):
+        if (THEME_PATH.fullmatch(value) or TOKEN_PATH.fullmatch(value)
+                or ASSET_PATH.fullmatch(value)):
             continue
         match = COMPONENT_PATH.fullmatch(value)
         if not match or Path(value).suffix not in COMPONENT_EXTENSIONS:
@@ -131,7 +145,7 @@ def validate_themes(directory):
         index_text = index_file.read_text(encoding='utf-8')
         validate_component_text(index_text, 'themes/README.md')
         for item in sorted(themes_dir.iterdir()):
-            if item.name == 'README.md':
+            if item.name in ('README.md', '.DS_Store'):
                 continue
             if not item.is_file():
                 raise PublishError('themes must remain flat: ' + item.name)
@@ -148,6 +162,8 @@ def validate_themes(directory):
         if not tokens_dir.is_dir():
             raise PublishError('tokens must be a directory')
         for item in sorted(tokens_dir.iterdir()):
+            if item.name == '.DS_Store':
+                continue
             if not item.is_file():
                 raise PublishError('tokens must remain flat: ' + item.name)
             relative = item.relative_to(directory).as_posix()
@@ -164,6 +180,33 @@ def validate_themes(directory):
     return theme_names
 
 
+def validate_assets(directory):
+    assets_dir = directory / 'assets'
+    if not assets_dir.exists():
+        return []
+    if not assets_dir.is_dir():
+        raise PublishError('assets must be a directory')
+    names = []
+    for item in sorted(assets_dir.iterdir()):
+        if item.name == '.DS_Store':
+            continue
+        if not item.is_file():
+            raise PublishError('assets must remain flat: ' + item.name)
+        relative = item.relative_to(directory).as_posix()
+        if not ASSET_PATH.fullmatch(relative):
+            raise PublishError('invalid asset file name: ' + relative)
+        size = item.stat().st_size
+        if size == 0 or size > MAX_ASSET_BYTES:
+            raise PublishError(relative + ' must be non-empty and <= 512 KiB')
+        if item.suffix == '.svg':
+            svg_text = item.read_text(encoding='utf-8')
+            validate_component_text(svg_text, relative)
+            if '<script' in svg_text.lower():
+                raise PublishError(relative + ' must not contain <script>')
+        names.append(item.name)
+    return names
+
+
 def validate_components(directory):
     root = directory / 'components'
     if not root.exists():
@@ -176,7 +219,7 @@ def validate_components(directory):
     index_text = index_file.read_text(encoding='utf-8')
     validate_component_text(index_text, 'components/README.md')
     unexpected = [item.name for item in root.iterdir()
-                  if item.is_file() and item.name != 'README.md']
+                  if item.is_file() and item.name not in ('README.md', '.DS_Store')]
     if unexpected:
         raise PublishError('unexpected files at components root: ' + ', '.join(unexpected))
     modules = sorted(item for item in root.iterdir() if item.is_dir())
@@ -192,7 +235,7 @@ def validate_components(directory):
         missing = [heading for heading in COMPONENT_SECTIONS if heading not in readme_text]
         if missing:
             raise PublishError(module.name + ' README is missing: ' + ', '.join(missing))
-        files = list(module.iterdir())
+        files = [item for item in module.iterdir() if item.name != '.DS_Store']
         if any(not item.is_file() for item in files):
             raise PublishError(module.name + ' must remain a flat module directory')
         for item in files:
@@ -261,6 +304,7 @@ def publish(directory, repo, message, reviewed):
         return 'No design or component changes; nothing to publish.'
     component_modules(changed)
     themes = validate_themes(directory)
+    validate_assets(directory)
     modules = validate_components(directory)
     git(directory, 'diff', '--check', '--', *changed)
     git(directory, 'add', '--', *changed)
@@ -299,6 +343,7 @@ def main(argv=None):
             checked_repo(directory, args.repo)
             digest = validate_style((directory / 'DESIGN.md').read_text(encoding='utf-8'))
             themes = validate_themes(directory)
+            validate_assets(directory)
             modules = validate_components(directory)
             print('DESIGN.md valid; content_sha256=' + digest)
             print('themes=' + ','.join(['comic'] + themes))

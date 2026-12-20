@@ -1,13 +1,13 @@
 # Tonal Panel · 精修光学白底、`[data-surface]` 级联、微视觉锚点与 `5%` 炭黑压舱模块
 
-面向 **FDE 工业驻场交付与评审汇报**、现代 AI 原生产品与高质感 SaaS 控制台的白底组件套件（v2.6）：在清爽浅底基调上补齐 `1px` 光学微描边与贴地微影、`12/9/8/6px` 干练工程同心圆角、KPI 微视觉锚点（淡彩 SVG 图标座 + 固定宽高比 Sparkline + 进度细轨）、表内微型进度条以及 `5%` 面积的 `#18181b` 深炭黑边缘遥测终端锚点。
+面向 **FDE 工业驻场交付与评审汇报**、现代 AI 原生产品与高质感 SaaS 控制台的白底组件套件：在清爽浅底基调上补齐 `1px` 光学微描边与贴地微影、`12/9/8/6px` 干练工程同心圆角、KPI 微视觉锚点（淡彩 SVG 图标座 + 固定宽高比 Sparkline + 进度细轨）、表内微型进度条以及 `5%` 面积的 `#18181b` 深炭黑边缘遥测终端锚点。
 
 ## 使用场景
 
 - 应用外壳（`L0 #f4f6f9`）+ 精修白底主工作区/数据面板（`L1 #ffffff, 12px + 1px 光学微描边 + 贴地微影`）+ 检视器浅槽（`L2 #f8fafc, 9px`）+ 局部深炭黑遥测终端窗（`.ft-tonal-terminal, #18181b`）的汇报与驻场后台布局。
 - 任意 DOM 嵌套深度的自适应表单与控件：容器声明 `data-surface="canvas" | "sidebar" | "surface" | "recessed" | "overlay"` 后，内部的 `.ft-tonal-input`、`.ft-tonal-btn`、`.ft-tonal-segmented` 与 `.ft-tonal-divider` 自动级联色阶。
 - 高信息密度 KPI 指标卡（`.ft-tonal-kpi-card`）：结合 `.ft-tonal-icon-tile`（淡彩 SVG 图标座）、`.ft-tonal-spark`（`68×24px` 等比迷你折线）与 `.ft-tonal-meter`（`4px` 目标进度轨），避免白卡干瘪单调。
-- 交付工作包与实验批次台账（`.ft-tonal-table`）：`#f8fafc` 浅表头带、`.ft-tonal-code` 等宽工单签与 `.ft-tonal-inline-bar` 单元格内联进度条。
+- 交付工作包与实验批次台账（`.ft-tonal-table`）：`#f8fafc` 浅表头带、置顶基线参照行（`.ft-tonal-baseline-row`）、右对齐等高数值列（`[data-align="num"]`）、`.ft-tonal-delta` 微增量角标、`.ft-tonal-unit`（`400` 轻字物理单位）与 `.ft-tonal-empty`（静音 `—`）。
 - 主趋势/对比图表配套约束：独立大图严禁对 `<svg>` 使用 `preserveAspectRatio="none"`，应使用 `ResizeObserver` + `devicePixelRatio` 的 `1:1` 高清 `<canvas>` 绘制平滑样条与里程碑微标。
 
 ## 设计 Tokens
@@ -35,7 +35,7 @@
 ## 参考实现
 
 - [tonal-panel.css](tonal-panel.css)：光学微描边白卡、`[data-surface]` 级联、同心 `8px/6px` 分段器、KPI 微视觉锚点、`5%` 炭黑终端窗与表内进度条样式。
-- [tonal-panel.html](tonal-panel.html)：零内联样式的 FDE 驻场交付评审看板与命令浮层预览。
+- [tonal-panel.html](tonal-panel.html)：**纯 HTML + CSS 静态样式样张**（无 JS 状态脚本：零内联样式展示 FDE 评审看板与命令浮层；左侧导航、分段 Tab、拨杆开关与操作按钮由静态 DOM 属性示意，宿主应用负责状态绑定）。
 
 最小结构：
 
@@ -52,4 +52,4 @@
 </section>
 ```
 
-来源：`Cupertino Tonal v2.6`（`themes/cupertino-tonal.md`）FDE 精修白底与微视觉锚点沉淀模块。
+来源：`Cupertino Tonal`（`themes/cupertino-tonal.md`）FDE 精修白底与微视觉锚点沉淀模块。
