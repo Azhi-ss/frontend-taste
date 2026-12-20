@@ -1,14 +1,20 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (playful tactile flat-ink), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — before creating, changing, or reviewing UI, frontend, web pages, components, or dashboards.
+description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (playful tactile flat-ink), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — or emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, frontend, web pages, components, or dashboards.
 ---
 # Frontend Taste Inject
 
-在编写、修改或审查前端界面前，从四套视觉主题中选定最匹配的一套并通过 `inject.py` 注入上下文（宿主项目已有成熟视觉规范且未要求换肤时，仅遵循第一层通用审美底座）。
+在编写、修改或审查前端界面前，优先检查目标项目根目录是否已有 `DESIGN.md`；若无，则从四套视觉主题中直选最匹配的一套，按需落盘为**单文件 `DESIGN.md`**（遵循官方 `google-labs-code/design.md` 规范）或注入当前上下文。
 
 ## 步骤
 
-1. **按「受众场合 × 屏幕主角」直选一套主题**（跨界场景直接拍板并用半句话说明考量，不抛选择题打断工作流）：
+1. **先看目标项目状态，保持单独且干净**：
+   - **项目根目录已有 `DESIGN.md`（且用户未要求换肤）**：直接读取并服从该项目现有的 `DESIGN.md`，不覆盖、不额外塞文件。
+   - **老项目已有成熟视觉系统（且未要求换肤）**：仅遵循通用排版与无衬线等高数字底线，不强行覆盖宿主既有色板。
+   - **新建/初始化独立前端工程（含 `package.json` / `src/` 等多文件结构，或用户要求写入 `DESIGN.md`）**：选定主题后直接往项目根目录落一份**独立自包含的 `DESIGN.md`**（只落这一个文件，跨会话与多 Agent 永久共享）。
+   - **随手写单文件 HTML / 临时看板**：不落文件，直接读入当前对话上下文。
+
+2. **按「受众场合 × 屏幕主角」直选一套主题**（跨界场景直接拍板并用半句话说明考量，不抛选择题打断工作流）：
 
    | 主题参数 | 适用主场 | 配套按需组件 |
    | --- | --- | --- |
@@ -17,19 +23,22 @@ description: Load the user's personal frontend aesthetic taste and choose among 
    | `--theme atlas`（`scholarly-atlas`） | 知识图谱、本体树与多支谱系血缘、标准/文献/台账逐条引注慢读 | `tree-card`、`evidence-card` |
    | `--theme studio`（`spatial-studio`） | AI4S 与工程研发日常空间、约束指令舱、多方案筛选重排与实测核对 | `spatial-panel` |
 
-2. **执行注入并校验标记**（将 `<skill-dir>` 解析为本 `SKILL.md` 所在目录，或回退至 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/skills/frontend-taste-inject`）：
+3. **执行注入或落盘**（`<skill-dir>` 解析为本 `SKILL.md` 所在目录，或回退至 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/skills/frontend-taste-inject`）：
 
    ```bash
+   # 方式 A：新前端工程 -> 在目标项目根目录生成单文件 DESIGN.md（若已存在且需换肤才加 --force）
+   python3 "<skill-dir>/scripts/inject.py" --theme <comic|clean|atlas|studio> \
+     --write-design-md "<project-root>/DESIGN.md" --project-name "<项目名称>"
+
+   # 方式 B：单页脚本或仅内存参考 -> 不在业务目录写文件
    python3 "<skill-dir>/scripts/inject.py" --theme <comic|clean|atlas|studio>
    ```
 
-   确认输出包含 `[frontend-taste]`、`content_sha256=` 与 `<!-- frontend-taste:v1 -->`；若 `source_status` 为 `offline_cache` 或 `local_workspace`，顺带告知用户当前使用本地副本。
-
-3. **按需读取匹配组件或 DTCG 令牌**（只读当前主题所需模块，不全量加载）：
+   按需读取参考组件或 W3C DTCG 令牌（只读匹配模块，不全量加载）：
 
    ```bash
    python3 "<skill-dir>/scripts/inject.py" --path components/<module>/<module>.css
    python3 "<skill-dir>/scripts/inject.py" --path tokens/<comic|cupertino-tonal|scholarly-atlas|spatial-studio>.dtcg.json
    ```
 
-4. **落代码前自检**：严格按本次注入规范中的 YAML Tokens、表面层级、等高无衬线数字（`lining-nums tabular-nums` + `400` 轻字单位）与验收清单核对实现，不混入未选主题特征或业务规则说明横幅。
+4. **落代码前自检**：严格遵循 `DESIGN.md` 中的 YAML 令牌（`colors` / `typography` / `rounded` / `spacing` / `motion` / `components`）、无衬线等高数字（`lining-nums tabular-nums` + `400` 轻字单位）与 `Do's and Don'ts`，不混入未选主题特征或自证规则横幅。

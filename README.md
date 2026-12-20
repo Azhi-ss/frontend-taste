@@ -6,7 +6,7 @@
 
 **喂给 Agent 的个人视觉手账 —— 专治默认蓝紫霓虹、毛玻璃套娃与“一眼 AI 味”**
 
-`4 套常驻皮肤` · `6 组纯 CSS 样张` · `等高无衬线数字` · `Claude / Codex / Cursor / Gemini 通用`
+`4 套常驻皮肤` · `兼容 Google DESIGN.md 规范` · `6 组纯 CSS 样张` · `Claude / Codex / Cursor / Gemini 通用`
 
 <br/>
 
@@ -53,15 +53,15 @@
 npx skills add Azhi-ss/frontend-taste -g -y
 ```
 
-装完不用敲任何脚本参数，平时写前端直接跟 Agent 说人话就行：
+装完不用记脚本参数，平时写前端直接跟 Agent 说人话就行：
 
-- **偷懒不点名**：它看你在写小工具、汇报页、图谱还是实验台，自己从上面四套里挑最贴的一套。
+- **开新项目（单独且干净）**：Agent 会从上面四套里挑最贴的一套，直接在你项目根目录落**唯一一份**符合 `google-labs-code/design.md` 规范的 `DESIGN.md`，跨会话、换工具都能接着读；临时写单页小脚本则只在内存里参考，不留多余文件。
 - **想钦定口味**：随口带一句 `“用漫画风”`、`“用干净汇报风”`、`“用宣纸图谱风”` 或 `“用冰雾空间风”`。
-- **攒出了新审美**：改出顺眼的新界面后说一句 `“把这个风格存进我的审美库”`，自动走校验归档。
+- **攒出了新审美**：项目里调出顺眼的新细节后说一句 `“把这个风格存回我的审美库”`，自动校验归档。
 
 <div align="center">
 <br/>
 <img src="assets/stickers-strip.jpg" alt="Taste Zine Die-Cut Stickers" width="92%" />
 <br/><br/>
-<sub>翻底稿 → <a href="DESIGN.md">审美底座</a> · <a href="themes/README.md">四主题速查</a> · <a href="components/README.md">6 组纯 CSS 静态样张</a> · <a href="tokens/">W3C DTCG 令牌</a></sub>
+<sub>翻底稿 → <a href="DESIGN.md">审美底座 (DESIGN.md)</a> · <a href="themes/README.md">四主题速查</a> · <a href="components/README.md">6 组纯 CSS 静态样张</a> · <a href="tokens/">W3C DTCG 令牌</a></sub>
 </div>

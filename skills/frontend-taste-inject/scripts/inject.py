@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the user's canonical frontend taste or named theme into the agent's context."""
+"""Fetch frontend taste into context or emit a standalone google-labs-code/design.md DESIGN.md."""
 
 import argparse
 import base64
@@ -60,6 +60,7 @@ def validate_style(text, path='DESIGN.md'):
         or bool(re.fullmatch(
             r'components/[a-z0-9][a-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', path))
         or bool(re.fullmatch(r'tokens/[a-z0-9][a-z0-9-]*\.dtcg\.json', path))
+        or bool(re.fullmatch(r'assets/[a-z0-9][a-z0-9_-]*\.svg', path))
     )
     if not text:
         raise TasteError(path + ' is empty')
@@ -78,6 +79,48 @@ def validate_style(text, path='DESIGN.md'):
     if not is_auxiliary and MARKER not in text:
         raise TasteError(path + ' is missing the frontend-taste:v1 marker')
     return text
+
+
+def build_standalone_design_md(text, source_path, project_name=None):
+    """Transform a theme spec into a standalone google-labs-code/design.md file for a target project."""
+    if not text.startswith('---\n') or '\n---\n' not in text:
+        raise TasteError(source_path + ' is not a DESIGN.md theme specification')
+    frontmatter, body = text[4:].split('\n---\n', 1)
+    if project_name:
+        clean_name = project_name.strip().replace('"', "'")
+        if not clean_name:
+            raise TasteError('--project-name cannot be empty')
+        frontmatter = re.sub(
+            r'^name:\s*.*$',
+            f'name: "{clean_name}"',
+            frontmatter,
+            count=1,
+            flags=re.MULTILINE,
+        )
+        body = re.sub(
+            r'^#\s+.+$',
+            f'# {clean_name} · Design System',
+            body,
+            count=1,
+            flags=re.MULTILINE,
+        )
+    # Strip repo-local @components/... code refs and relative links so standalone DESIGN.md has 0 broken refs
+    body = re.sub(r'`@components/([^`]+)`', r'`components/\1`', body)
+    body = re.sub(r'\[([^\]]+)\]\((?:\.\./)?(?:components|themes|tokens)/[^)]+\)', r'`\1`', body)
+    return f'---\n{frontmatter}\n---\n{body}'
+
+
+def write_project_design_md(target, content, force=False):
+    dest = Path(target).expanduser()
+    if dest.exists() and dest.is_dir():
+        dest = dest / 'DESIGN.md'
+    elif dest.suffix.lower() != '.md':
+        dest = dest / 'DESIGN.md'
+    if dest.exists() and not force:
+        raise TasteError(
+            f'{dest} already exists; read the project DESIGN.md directly or pass --force to replace it')
+    atomic_write(dest, content)
+    return dest
 
 
 def valid_repo(value):
@@ -221,15 +264,17 @@ def load_local(local_dir, repo, path, ref):
     raise TasteError('no matching offline cache or local workspace is available')
 
 
-def render(text, metadata, status, warning=None):
+def render(text, metadata, status, warning=None, written_to=None):
     fields = dict(metadata)
     fields['source_status'] = status
+    if written_to is not None:
+        fields['written_design_md'] = str(written_to)
     if warning:
         fields['warning'] = warning
     lines = ['[frontend-taste]']
     lines += ['{}={}'.format(key, fields[key]) for key in (
         'repository', 'path', 'ref', 'source_status', 'git_blob_sha',
-        'content_sha256') if key in fields]
+        'content_sha256', 'written_design_md') if key in fields]
     if warning:
         lines.append('warning=' + warning.replace('\n', ' '))
     lines.append('[/frontend-taste]')
@@ -243,6 +288,12 @@ def main(argv=None):
                         help='named visual theme: comic (default), cupertino-tonal (clean), scholarly-atlas (atlas), or spatial-studio (studio)')
     parser.add_argument('--path', default=None,
                         help='repository-relative file path (DESIGN.md, themes/*, components/*)')
+    parser.add_argument('--write-design-md', default=None,
+                        help='write a standalone google-labs-code/design.md compliant DESIGN.md to this project directory or file path')
+    parser.add_argument('--project-name', default=None,
+                        help='optional project display name stamped into the emitted DESIGN.md')
+    parser.add_argument('--force', action='store_true',
+                        help='overwrite an existing target DESIGN.md when using --write-design-md')
     parser.add_argument('--ref', default=os.environ.get('FRONTEND_TASTE_REF', 'main'))
     parser.add_argument('--require-live', action='store_true',
                         help='fail instead of using a previously verified cache or local checkout')
@@ -257,20 +308,28 @@ def main(argv=None):
     try:
         resolved_path = resolve_target_path(args.path, args.theme)
         repo, path = valid_repo(args.repo), valid_path(resolved_path)
+        warning = None
         try:
             text, metadata = fetch_live(repo, path, args.ref)
             save_cache(args.cache_dir, text, metadata)
-            output = render(text, metadata, 'live')
+            status = 'live'
         except TasteError as live_error:
             if args.require_live:
                 raise
+            warning = str(live_error)
             try:
                 text, metadata = load_cache(args.cache_dir, repo, path, args.ref)
-                output = render(text, metadata, 'offline_cache', str(live_error))
+                status = 'offline_cache'
             except CacheMissError:
                 text, metadata = load_local(args.local_dir, repo, path, args.ref)
-                output = render(text, metadata, 'local_workspace', str(live_error))
-        sys.stdout.write(output)
+                status = 'local_workspace'
+        written_to = None
+        if args.write_design_md:
+            standalone = build_standalone_design_md(text, path, project_name=args.project_name)
+            written_to = write_project_design_md(args.write_design_md, standalone, force=args.force)
+            text = standalone
+            metadata = dict(metadata, content_sha256=hashlib.sha256(standalone.encode('utf-8')).hexdigest())
+        sys.stdout.write(render(text, metadata, status, warning=warning, written_to=written_to))
         return 0
     except TasteError as error:
         print('frontend-taste-inject: ' + str(error), file=sys.stderr)

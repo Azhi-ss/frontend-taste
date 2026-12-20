@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize, validate, and deliberately publish DESIGN and component modules."""
+"""Synchronize, validate (google-labs-code/design.md v0.5 spec), and publish DESIGN and modules."""
 
 import argparse
 import hashlib
@@ -14,24 +14,51 @@ MARKER = '<!-- frontend-taste:v1 -->'
 DEFAULT_REPO = 'Azhi-ss/frontend-taste'
 MAX_BYTES = 128 * 1024
 MAX_ASSET_BYTES = 512 * 1024
-SHARED_SECTIONS = (
-    '## 个人审美底座', '## 交互与动效品味',
-    '## 响应式与可访问性', '## 验收清单',
+
+# Official google-labs-code/design.md v0.5 canonical section order & aliases
+CANONICAL_SECTION_GROUPS = (
+    ('Overview', 'Brand & Style'),
+    ('Colors',),
+    ('Typography',),
+    ('Layout', 'Layout & Spacing'),
+    ('Elevation & Depth', 'Elevation'),
+    ('Shapes',),
+    ('Motion & Micro-interaction', 'Motion & Micro-interactions', 'Motion'),
+    ('Voice & Content Strategy',),
+    ('Components',),
+    ("Do's and Don'ts",),
 )
-REQUIRED_SECTIONS = (
-    '## 个人审美底座', '## Comic 风格主题', '## 交互与动效品味',
-    '## 响应式与可访问性', '## 验收清单',
-)
-THEME_HEADINGS = {
-    'DESIGN.md': '## Comic 风格主题',
-    'themes/scholarly-atlas.md': '## Scholarly Atlas 风格主题',
-    'themes/cupertino-tonal.md': '## Cupertino Tonal 风格主题',
-    'themes/spatial-studio.md': '## Spatial Studio 风格主题',
+SECTION_ORDER_MAP = {
+    alias: index
+    for index, group in enumerate(CANONICAL_SECTION_GROUPS)
+    for alias in group
 }
-REQUIRED_FRONTMATTER = (
-    'version:', 'name:', 'slug:', 'tags:', 'colors:',
-    'typography:', 'radius:', 'motion:',
+REQUIRED_CORE_SECTIONS = (
+    'Overview', 'Colors', 'Typography', 'Layout',
+    'Elevation & Depth', 'Shapes', 'Motion & Micro-interaction',
+    'Components', "Do's and Don'ts",
 )
+VALID_TOP_YAML_KEYS = {
+    'version', 'name', 'description', 'omitted',
+    'colors', 'typography', 'rounded', 'spacing', 'motion', 'components',
+}
+REQUIRED_FRONTMATTER_KEYS = (
+    'name', 'colors', 'typography', 'rounded', 'spacing', 'motion', 'components',
+)
+VALID_TYPOGRAPHY_KEYS = {
+    'fontFamily', 'fontSize', 'fontWeight', 'lineHeight',
+    'letterSpacing', 'fontFeature', 'fontVariation',
+}
+VALID_MOTION_KEYS = {'duration', 'delay', 'timingFunction'}
+VALID_COMPONENT_PROPS = {
+    'backgroundColor', 'textColor', 'typography', 'rounded',
+    'padding', 'size', 'height', 'width',
+}
+DIMENSION_RE = re.compile(r'^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|em|rem)$')
+DURATION_RE = re.compile(r'^(?:\d+(?:\.\d+)?|\.\d+)ms$')
+TOKEN_REF_RE = re.compile(r'^\{([A-Za-z0-9_.-]+)\}$')
+EXTERNAL_AT_REF_RE = re.compile(r'`@([^`\s#]+\.[A-Za-z0-9]+)(?:#([^`\s]+))?`')
+
 COMPONENT_SECTIONS = ('## 使用场景', '## 设计 Tokens', '## 可访问性', '## 参考实现')
 COMPONENT_EXTENSIONS = {'.md', '.css', '.html', '.js', '.jsx', '.ts', '.tsx', '.svg'}
 COMPONENT_IMPLEMENTATIONS = {'.css', '.html', '.js', '.jsx', '.ts', '.tsx', '.svg'}
@@ -51,30 +78,308 @@ class PublishError(RuntimeError):
     pass
 
 
-def validate_style(text, label='DESIGN.md', theme_heading=None):
+def _strip_yaml_scalar(raw):
+    val = raw.strip()
+    if len(val) >= 2 and ((val[0] == '"' and val[-1] == '"') or (val[0] == "'" and val[-1] == "'")):
+        return val[1:-1]
+    if ' #' in val:
+        val = val.split(' #', 1)[0].strip()
+    return val
+
+
+def parse_design_frontmatter(frontmatter, label='DESIGN.md'):
+    """Parse nested YAML mapping front matter used by DESIGN.md without external deps."""
+    root = {}
+    stack = [(-1, root)]
+    for lineno, raw_line in enumerate(frontmatter.splitlines(), 1):
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith('#'):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(' '))
+        if '\t' in raw_line[:indent]:
+            raise PublishError(f'{label}:{lineno}: tabs are not allowed in YAML indentation')
+        while len(stack) > 1 and indent <= stack[-1][0]:
+            stack.pop()
+        parent = stack[-1][1]
+        if stripped.startswith('- '):
+            item_val = _strip_yaml_scalar(stripped[2:])
+            if not isinstance(parent, list):
+                raise PublishError(f'{label}:{lineno}: unexpected YAML list item')
+            parent.append(item_val)
+            continue
+        if ':' not in stripped:
+            raise PublishError(f'{label}:{lineno}: invalid YAML line: {stripped}')
+        key, rest = stripped.split(':', 1)
+        key = _strip_yaml_scalar(key)
+        rest = rest.strip()
+        if not isinstance(parent, dict):
+            raise PublishError(f'{label}:{lineno}: cannot set key {key!r} on list')
+        if key in parent:
+            raise PublishError(f'{label}:{lineno}: duplicate YAML key {key!r}')
+        if not rest or rest.startswith('#'):
+            # Look ahead to see if next non-empty line is a list item
+            parent[key] = {}
+            stack.append((indent, parent[key]))
+        elif rest.startswith('[') and rest.endswith(']'):
+            items = [_strip_yaml_scalar(x) for x in rest[1:-1].split(',') if x.strip()]
+            parent[key] = items
+        else:
+            parent[key] = _strip_yaml_scalar(rest)
+    return root
+
+
+def _parse_srgb(color_str, label):
+    value = color_str.strip()
+    hex_match = re.fullmatch(r'#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})', value)
+    if hex_match:
+        h = hex_match.group(1)
+        if len(h) == 3:
+            r, g, b = (int(c * 2, 16) for c in h)
+            return r, g, b, 1.0
+        r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+        a = int(h[6:8], 16) / 255.0 if len(h) == 8 else 1.0
+        return r, g, b, a
+    rgba_match = re.fullmatch(
+        r'rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*([0-9.]+))?\s*\)',
+        value)
+    if rgba_match:
+        r, g, b = (int(rgba_match.group(i)) for i in (1, 2, 3))
+        a = float(rgba_match.group(4)) if rgba_match.group(4) is not None else 1.0
+        if all(0 <= c <= 255 for c in (r, g, b)) and 0.0 <= a <= 1.0:
+            return r, g, b, a
+    if value == 'transparent':
+        return 0, 0, 0, 0.0
+    raise PublishError(f'{label}: unsupported or invalid CSS color token {color_str!r}')
+
+
+def _relative_luminance(rgb):
+    channels = []
+    for c in rgb[:3]:
+        v = c / 255.0
+        channels.append(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def contrast_ratio(bg_rgb, fg_rgb):
+    # Composite translucent foreground/background over white if alpha < 1
+    def over_white(rgba):
+        r, g, b, a = rgba
+        return (
+            round(r * a + 255 * (1 - a)),
+            round(g * a + 255 * (1 - a)),
+            round(b * a + 255 * (1 - a)),
+        )
+    l1 = _relative_luminance(over_white(bg_rgb))
+    l2 = _relative_luminance(over_white(fg_rgb))
+    lighter, darker = max(l1, l2), min(l1, l2)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def _flatten_group(mapping, prefix, out, css_var_seen, label):
+    for key, val in mapping.items():
+        path = f'{prefix}.{key}' if prefix else key
+        if isinstance(val, dict):
+            _flatten_group(val, path, out, css_var_seen, label)
+        else:
+            css_name = path.replace('.', '-')
+            if css_name in css_var_seen and css_var_seen[css_name] != path:
+                raise PublishError(
+                    f'{label}: flat/grouped token collision between {css_var_seen[css_name]!r} and {path!r}')
+            css_var_seen[css_name] = path
+            out[path] = val
+
+
+def _resolve_token_path(tree, dotted_path):
+    cur = tree
+    for part in dotted_path.split('.'):
+        if not isinstance(cur, dict) or part not in cur:
+            return None
+        cur = cur[part]
+    return cur
+
+
+def validate_design_md_spec(data, body, label='DESIGN.md', base_dir=None):
+    """Validate against official google-labs-code/design.md v0.5 specification."""
+    unknown_top = set(data.keys()) - VALID_TOP_YAML_KEYS
+    if unknown_top:
+        raise PublishError(
+            f'{label}: unknown top-level DESIGN.md YAML keys: {", ".join(sorted(unknown_top))}')
+    missing_req = [k for k in REQUIRED_FRONTMATTER_KEYS if k not in data or not data[k]]
+    if missing_req:
+        raise PublishError(
+            f'{label} front matter is missing: {", ".join(missing_req)}')
+    if not isinstance(data['name'], str) or not data['name'].strip():
+        raise PublishError(f'{label}: name must be a non-empty string')
+
+    # 1. Colors: primary required, valid CSS colors, no flat/grouped collisions
+    if not isinstance(data['colors'], dict):
+        raise PublishError(f'{label}: colors must be a mapping')
+    flat_colors = {}
+    _flatten_group(data['colors'], '', flat_colors, {}, f'{label} colors')
+    if not any(k == 'primary' or k.endswith('.primary') for k in flat_colors):
+        raise PublishError(f'{label}: colors must define a primary color token')
+    parsed_colors = {
+        f'colors.{k}': _parse_srgb(str(v), f'{label} colors.{k}')
+        for k, v in flat_colors.items()
+    }
+
+    # 2. Typography: objects with valid properties & px/em/rem dimensions
+    if not isinstance(data['typography'], dict):
+        raise PublishError(f'{label}: typography must be a mapping')
+    typography_tokens = {}
+    for key, val in data['typography'].items():
+        if not isinstance(val, dict):
+            raise PublishError(f'{label}: typography.{key} must be an object')
+        bad_t = set(val.keys()) - VALID_TYPOGRAPHY_KEYS
+        if bad_t:
+            raise PublishError(
+                f'{label}: typography.{key} has invalid keys: {", ".join(sorted(bad_t))}')
+        for req_t in ('fontFamily', 'fontSize', 'fontWeight', 'lineHeight'):
+            if req_t not in val:
+                raise PublishError(f'{label}: typography.{key} requires {req_t}')
+        if not DIMENSION_RE.fullmatch(str(val['fontSize'])):
+            raise PublishError(f'{label}: typography.{key}.fontSize must use px/em/rem')
+        try:
+            int(str(val['fontWeight']))
+        except ValueError as err:
+            raise PublishError(f'{label}: typography.{key}.fontWeight must be numeric') from err
+        lh = str(val['lineHeight'])
+        if not (DIMENSION_RE.fullmatch(lh) or re.fullmatch(r'\d+(?:\.\d+)?', lh)):
+            raise PublishError(f'{label}: typography.{key}.lineHeight invalid: {lh!r}')
+        if 'letterSpacing' in val and not DIMENSION_RE.fullmatch(str(val['letterSpacing'])):
+            raise PublishError(
+                f'{label}: typography.{key}.letterSpacing must use px/em/rem (e.g. 0px)')
+        typography_tokens[f'typography.{key}'] = val
+
+    # 3. Rounded & Spacing
+    flat_rounded = {}
+    _flatten_group(data['rounded'], '', flat_rounded, {}, f'{label} rounded')
+    for k, v in flat_rounded.items():
+        if not DIMENSION_RE.fullmatch(str(v)):
+            raise PublishError(f'{label}: rounded.{k} must use px/em/rem, got {v!r}')
+
+    flat_spacing = {}
+    _flatten_group(data['spacing'], '', flat_spacing, {}, f'{label} spacing')
+    for k, v in flat_spacing.items():
+        if not (DIMENSION_RE.fullmatch(str(v)) or re.fullmatch(r'\d+(?:\.\d+)?', str(v))):
+            raise PublishError(f'{label}: spacing.{k} must be a Dimension or number, got {v!r}')
+
+    # 4. Motion: purpose-named objects with ms duration/delay
+    if not isinstance(data['motion'], dict):
+        raise PublishError(f'{label}: motion must be a mapping')
+    for key, val in data['motion'].items():
+        if not isinstance(val, dict):
+            raise PublishError(f'{label}: motion.{key} must be a Motion object')
+        bad_m = set(val.keys()) - VALID_MOTION_KEYS
+        if bad_m or 'duration' not in val or 'timingFunction' not in val:
+            raise PublishError(f'{label}: motion.{key} requires duration and timingFunction')
+        if not DURATION_RE.fullmatch(str(val['duration'])):
+            raise PublishError(f'{label}: motion.{key}.duration must end in ms')
+        if 'delay' in val and not DURATION_RE.fullmatch(str(val['delay'])):
+            raise PublishError(f'{label}: motion.{key}.delay must end in ms')
+
+    # 5. Components: 8 valid properties, broken-ref, contrast-ratio >= 4.5, zero orphaned-tokens
+    if not isinstance(data['components'], dict):
+        raise PublishError(f'{label}: components must be a mapping')
+    referenced_colors = set()
+    for comp_name, props in data['components'].items():
+        if not isinstance(props, dict) or not props:
+            raise PublishError(f'{label}: components.{comp_name} must be a non-empty mapping')
+        bad_p = set(props.keys()) - VALID_COMPONENT_PROPS
+        if bad_p:
+            raise PublishError(
+                f'{label}: components.{comp_name} has unsupported properties: {", ".join(sorted(bad_p))}')
+        resolved_bg = None
+        resolved_fg = None
+        for prop_key, prop_val in props.items():
+            sval = str(prop_val)
+            ref_match = TOKEN_REF_RE.fullmatch(sval)
+            if ref_match:
+                ref_path = ref_match.group(1)
+                target = _resolve_token_path(data, ref_path)
+                if target is None:
+                    raise PublishError(
+                        f'{label}: broken token reference {{{ref_path}}} in components.{comp_name}.{prop_key}')
+                if prop_key != 'typography' and isinstance(target, dict):
+                    raise PublishError(
+                        f'{label}: components.{comp_name}.{prop_key} references group {{{ref_path}}}')
+                if ref_path.startswith('colors.'):
+                    referenced_colors.add(ref_path)
+                    if prop_key == 'backgroundColor':
+                        resolved_bg = parsed_colors[ref_path]
+                    elif prop_key == 'textColor':
+                        resolved_fg = parsed_colors[ref_path]
+            else:
+                if prop_key in ('backgroundColor', 'textColor'):
+                    rgba = _parse_srgb(sval, f'{label} components.{comp_name}.{prop_key}')
+                    if prop_key == 'backgroundColor':
+                        resolved_bg = rgba
+                    else:
+                        resolved_fg = rgba
+                elif prop_key in ('rounded', 'padding', 'size', 'height', 'width'):
+                    if not DIMENSION_RE.fullmatch(sval):
+                        raise PublishError(
+                            f'{label}: components.{comp_name}.{prop_key} must be a single Dimension (px/em/rem), got {sval!r}')
+        if resolved_bg is not None and resolved_fg is not None and resolved_bg[3] > 0.0:
+            ratio = contrast_ratio(resolved_bg, resolved_fg)
+            if ratio < 4.5:
+                raise PublishError(
+                    f'{label}: components.{comp_name} fails WCAG AA contrast ({ratio:.2f}:1 < 4.5:1)')
+
+    orphaned = sorted(set(parsed_colors.keys()) - referenced_colors)
+    if orphaned:
+        raise PublishError(
+            f'{label}: orphaned color tokens never referenced in components: {", ".join(orphaned)}')
+
+    # 6. Markdown ## Sections: no duplicates, canonical order, required core sections present
+    headings = re.findall(r'^##\s+(.+?)\s*$', body, re.MULTILINE)
+    if len(headings) != len(set(headings)):
+        raise PublishError(f'{label}: duplicate ## section heading detected')
+    seen_canonical_indices = []
+    seen_canonical_names = set()
+    for h in headings:
+        if h in SECTION_ORDER_MAP:
+            idx = SECTION_ORDER_MAP[h]
+            if seen_canonical_indices and idx <= seen_canonical_indices[-1]:
+                raise PublishError(
+                    f'{label}: section "## {h}" is out of canonical google-labs-code/design.md order')
+            seen_canonical_indices.append(idx)
+            seen_canonical_names.add(CANONICAL_SECTION_GROUPS[idx][0])
+    missing_sections = [s for s in REQUIRED_CORE_SECTIONS if s not in seen_canonical_names]
+    if missing_sections:
+        raise PublishError(
+            f'{label} is missing sections: {", ".join(missing_sections)}')
+
+    # 7. External @<path> references in prose
+    for ref_file, _fragment in EXTERNAL_AT_REF_RE.findall(body):
+        if ref_file.startswith('/') or '..' in Path(ref_file).parts:
+            raise PublishError(f'{label}: external @-reference {ref_file!r} escapes directory')
+        if base_dir is not None:
+            resolved_target = (base_dir / ref_file).resolve()
+            try:
+                resolved_target.relative_to(base_dir.resolve())
+            except ValueError as err:
+                raise PublishError(f'{label}: @-reference {ref_file!r} escapes root') from err
+            if not resolved_target.is_file():
+                raise PublishError(f'{label}: broken external @-reference @{ref_file}')
+
+
+def validate_style(text, label='DESIGN.md', base_dir=None):
     if not text or MARKER not in text:
         raise PublishError(label + ' is missing the frontend-taste:v1 marker')
     if not text.startswith('---\n') or '\n---\n' not in text:
         raise PublishError(label + ' requires YAML front matter')
-    frontmatter = text[4:].split('\n---\n', 1)[0]
-    missing_keys = [key for key in REQUIRED_FRONTMATTER if key not in frontmatter]
-    if missing_keys:
-        raise PublishError(label + ' front matter is missing: ' + ', '.join(missing_keys))
+    frontmatter, body = text[4:].split('\n---\n', 1)
     if len(text.encode('utf-8')) > MAX_BYTES:
         raise PublishError(label + ' exceeds 128 KiB; keep the canonical file focused')
-    if len(text.splitlines()) > 240:
-        raise PublishError(label + ' exceeds 240 lines; disclose implementation detail elsewhere')
-    expected_theme = theme_heading or THEME_HEADINGS.get(label)
-    required = SHARED_SECTIONS + ((expected_theme,) if expected_theme else ())
-    missing = [heading for heading in required if heading not in text]
-    if not expected_theme and not re.search(r'^## .+风格主题$', text, re.MULTILINE):
-        missing.append('## <Theme> 风格主题')
-    if missing:
-        raise PublishError(label + ' is missing sections: ' + ', '.join(missing))
+    if len(text.splitlines()) > 260:
+        raise PublishError(label + ' exceeds 260 lines; disclose implementation detail elsewhere')
     if re.search(r'(?:/Users/|/home/)[^/\s]+', text):
         raise PublishError(label + ' contains a machine-specific home directory')
     if any(pattern.search(text) for pattern in SECRET_PATTERNS):
         raise PublishError(label + ' appears to contain a credential')
+    parsed_yaml = parse_design_frontmatter(frontmatter, label)
+    validate_design_md_spec(parsed_yaml, body, label, base_dir=base_dir)
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
@@ -127,7 +432,7 @@ def component_modules(paths):
         match = COMPONENT_PATH.fullmatch(value)
         if not match or Path(value).suffix not in COMPONENT_EXTENSIONS:
             raise PublishError(
-                'only DESIGN.md, themes/*, tokens/*.dtcg.json, and flat component modules may be published: '
+                'only DESIGN.md, themes/*, tokens/*.dtcg.json, assets/*, and flat component modules may be published: '
                 + value)
         modules.add(match.group(1))
     return sorted(modules)
@@ -155,7 +460,7 @@ def validate_themes(directory):
                 raise PublishError('invalid theme file name: ' + relative)
             if '({})'.format(item.name) not in index_text:
                 raise PublishError('theme is missing from themes/README.md: ' + item.name)
-            validate_style(item.read_text(encoding='utf-8'), relative)
+            validate_style(item.read_text(encoding='utf-8'), relative, base_dir=themes_dir)
             theme_names.append(match.group(1))
     tokens_dir = directory / 'tokens'
     if tokens_dir.exists():
@@ -203,7 +508,8 @@ def validate_assets(directory):
             validate_component_text(svg_text, relative)
             if '<script' in svg_text.lower():
                 raise PublishError(relative + ' must not contain <script>')
-        names.append(item.name)
+        names.append(item.name)\
+            if True else None
     return names
 
 
@@ -294,7 +600,7 @@ def publish(directory, repo, message, reviewed):
         raise PublishError('review the complete diff, then rerun with --reviewed')
     checked_repo(directory, repo)
     style_file = directory / 'DESIGN.md'
-    digest = validate_style(style_file.read_text(encoding='utf-8'))
+    digest = validate_style(style_file.read_text(encoding='utf-8'), base_dir=directory)
     git(directory, 'fetch', 'origin', 'main')
     if git(directory, 'rev-parse', 'HEAD') != git(directory, 'rev-parse', 'origin/main'):
         raise PublishError('local HEAD differs from origin/main; reconcile before publishing')
@@ -341,7 +647,8 @@ def main(argv=None):
             print(sync(directory, args.repo))
         elif args.action == 'check':
             checked_repo(directory, args.repo)
-            digest = validate_style((directory / 'DESIGN.md').read_text(encoding='utf-8'))
+            digest = validate_style(
+                (directory / 'DESIGN.md').read_text(encoding='utf-8'), base_dir=directory)
             themes = validate_themes(directory)
             validate_assets(directory)
             modules = validate_components(directory)

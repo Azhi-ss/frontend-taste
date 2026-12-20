@@ -1,162 +1,248 @@
 ---
-version: "3.0"
-name: "Personal Frontend Taste & Cupertino Tonal Style"
-slug: "cupertino-tonal"
-updated: "2026-12-19"
-tags:
-  - personal-taste
-  - cupertino-tonal
-  - clean-white
-  - fde-briefing
-  - apple-m3
-  - anti-slop
-  - accessible
+version: "alpha"
+name: "Cupertino Tonal Briefing"
+description: "Refined silver-white engineering design system with 1px optical borders, 5% obsidian charcoal anchors, and pinned-baseline quantitative leaderboards."
 colors:
-  background:
-    canvas: "#f4f6f9"
-    surface: "#ffffff"
-    raised: "#ffffff"
-    subtle: "#f8fafc"
-    baselineRow: "#f5f7fb"
-    recessed: "#eef1f6"
-    recessedHover: "#e2e7ef"
-    charcoal: "#18181b"
-    selected: "#eff6ff"
-    highlight: "#0071e3"
-    hover: "#f1f5f9"
-    rowHover: "#f5f9ff"
-  text:
-    primary: "#1d1d1f"
-    secondary: "#525e6f"
-    tertiary: "#525e6f"
-    disabled: "#8492a6"
-    onAccent: "#ffffff"
-    onCharcoal: "#e4e4e7"
-    onCharcoalMuted: "#a1a1aa"
-    accentSoftInk: "#0051a8"
-  border:
-    ink: "#1d1d1f"
-    cardRing: "rgba(15, 23, 42, 0.075)"
-    divider: "#ebeef3"
-    dividerOnCanvas: "rgba(15, 23, 42, 0.075)"
-    fieldRing: "rgba(15, 23, 42, 0.08)"
-    charcoalBorder: "#27272a"
-    subtle: "#e2e8f0"
-    overlayRing: "rgba(15, 23, 42, 0.08)"
-    focusRing: "rgba(0, 113, 227, 0.24)"
-  brand:
-    ink: "#1d1d1f"
-    charcoal: "#18181b"
-    accent: "#0071e3"
-    accentHover: "#0077ed"
-    accentSoft: "#eff6ff"
-    accentSoftInk: "#0051a8"
-  semantic:
-    mutedDot: "#16a34a"
-    success: "#047857"
-    successBackground: "#ecfdf5"
-    meterGreen: "#10b981"
-    meterAmber: "#f59e0b"
-    slateTileInk: "#334155"
-    slateTileBg: "#f1f5f9"
-    terminalOk: "#34d399"
-    terminalInfo: "#60a5fa"
-    warning: "#9e5e00"
-    warningBackground: "#fff5e5"
-    error: "#c41c13"
-    errorBackground: "#ffefee"
-    info: "#0051a8"
-    infoBackground: "#eff6ff"
+  primary: "#1d1d1f"
+  secondary: "#525e6f"
+  disabled: "#64748b"
+  canvas: "#f4f6f9"
+  surface: "#ffffff"
+  subtle: "#f8fafc"
+  baseline-row: "#f5f7fb"
+  recessed: "#eef1f6"
+  recessed-hover: "#e2e7ef"
+  hover: "#f1f5f9"
+  selected: "#eff6ff"
+  accent: "#0071e3"
+  accent-hover: "#005bb5"
+  accent-soft-ink: "#0051a8"
+  on-accent: "#ffffff"
+  charcoal: "#18181b"
+  on-charcoal: "#e4e4e7"
+  on-charcoal-muted: "#a1a1aa"
+  terminal-ok: "#34d399"
+  terminal-info: "#60a5fa"
+  divider: "#ebeef3"
+  card-ring: "rgba(15, 23, 42, 0.08)"
+  success: "#047857"
+  success-bg: "#ecfdf5"
+  warning: "#92400e"
+  warning-bg: "#fff5e5"
+  error: "#b91c1c"
+  error-bg: "#ffefee"
 typography:
-  sans:
-    family: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif"
-    displayFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', system-ui, sans-serif"
-    weights: [400, 500, 600]
-  numeral:
-    family: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', system-ui, sans-serif"
-    weights: [400, 500, 600]
-    variantNumeric: "lining-nums tabular-nums"
-  mono:
-    family: "'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace"
-    weights: [400, 500, 600]
-  title: "24px/32px/600"
-  heading: "17px/24px/600"
-  subheading: "14.5px/22px/600"
-  kpi: "28px/34px/600"
-  body: "14px/22px/400"
-  compact: "13px/20px/400"
-  metadata: "12px/18px/500"
-  code: "11.5px/19px/500"
-radius:
+  headline-lg:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: "32px"
+    letterSpacing: "-0.02em"
+  kpi-xl:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: "34px"
+    letterSpacing: "-0.02em"
+    fontFeature: "'lnum' 1, 'tnum' 1"
+  headline-md:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: "24px"
+    letterSpacing: "0px"
+  body-md:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: "22px"
+    letterSpacing: "0px"
+  numeral-md:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: "20px"
+    letterSpacing: "0px"
+    fontFeature: "'lnum' 1, 'tnum' 1"
+  label-sm:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: "18px"
+    letterSpacing: "0px"
+  code-sm:
+    fontFamily: "'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: "19px"
+rounded:
   xs: "5px"
-  segmentThumb: "6px"
-  control: "8px"
-  inner: "9px"
-  panel: "12px"
-  pill: "999px"
-motion:
-  fast: "140ms"
-  normal: "180ms"
-  overlay: "200ms"
-  expand: "200ms"
-  collapse: "140ms"
-  highlight: "600ms"
-  easingOut: "cubic-bezier(0.23, 1, 0.32, 1)"
-  easingSpring: "cubic-bezier(0.32, 0.72, 0, 1)"
+  thumb: "6px"
+  sm: "8px"
+  md: "9px"
+  lg: "12px"
+  full: "9999px"
 spacing:
-  unit: "4px"
-  scale: [4, 8, 12, 16, 20, 24, 32, 40, 48]
-borders:
-  divider: "1px solid #ebeef3"
-  control: "1px solid rgba(15, 23, 42, 0.08)"
-  panel: "1px solid rgba(15, 23, 42, 0.075)"
-  focus: "1px solid #0071e3"
-  lineWidth:
-    divider: "1px"
-    control: "1px"
-    panel: "1px"
-shadows:
-  inner: "none"
-  fieldRing: "inset 0 0 0 1px rgba(15, 23, 42, 0.05)"
-  control: "0 1px 2px rgba(15, 23, 42, 0.03)"
-  segmentThumb: "0 0 0 0.5px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.10)"
-  kbd: "0 0 0 1px rgba(15, 23, 42, 0.09), 0 1px 0 0 rgba(15, 23, 42, 0.12)"
-  panel: "0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02)"
-  overlay: "0 0 0 1px rgba(15, 23, 42, 0.08), 0 14px 34px -6px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.05)"
-texture:
-  type: "none"
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+  gutter: "16px"
+motion:
+  state-change:
+    duration: "140ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.23, 1, 0.32, 1)"
+  surface-enter:
+    duration: "200ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.32, 0.72, 0, 1)"
+  surface-exit:
+    duration: "140ms"
+    delay: "0ms"
+    timingFunction: "ease-in"
+components:
+  app-canvas:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.primary}"
+    typography: "{typography.body-md}"
+    padding: "16px"
+  panel-card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.secondary}"
+    rounded: "{rounded.lg}"
+    padding: "20px"
+  recessed-well:
+    backgroundColor: "{colors.subtle}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.md}"
+    padding: "16px"
+  baseline-table-row:
+    backgroundColor: "{colors.baseline-row}"
+    textColor: "{colors.secondary}"
+    typography: "{typography.numeral-md}"
+    padding: "10px"
+  table-empty-cell:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.disabled}"
+    typography: "{typography.numeral-md}"
+    padding: "10px"
+  segmented-track:
+    backgroundColor: "{colors.recessed}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.sm}"
+    padding: "4px"
+  segmented-track-hover:
+    backgroundColor: "{colors.recessed-hover}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.sm}"
+  row-hover:
+    backgroundColor: "{colors.hover}"
+    textColor: "{colors.primary}"
+  nav-selected:
+    backgroundColor: "{colors.selected}"
+    textColor: "{colors.accent-soft-ink}"
+    rounded: "{rounded.sm}"
+    padding: "8px"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: "12px"
+    height: "36px"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-hover}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.sm}"
+  charcoal-terminal:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.on-charcoal}"
+    typography: "{typography.code-sm}"
+    rounded: "{rounded.md}"
+    padding: "12px"
+  charcoal-header:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.on-charcoal-muted}"
+    typography: "{typography.code-sm}"
+  charcoal-status-ok:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.terminal-ok}"
+    typography: "{typography.code-sm}"
+  charcoal-status-info:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.terminal-info}"
+    typography: "{typography.code-sm}"
+  status-gain:
+    backgroundColor: "{colors.success-bg}"
+    textColor: "{colors.success}"
+    rounded: "{rounded.xs}"
+    padding: "4px"
+  status-review:
+    backgroundColor: "{colors.warning-bg}"
+    textColor: "{colors.warning}"
+    rounded: "{rounded.xs}"
+    padding: "4px"
+  status-failed:
+    backgroundColor: "{colors.error-bg}"
+    textColor: "{colors.error}"
+    rounded: "{rounded.xs}"
+    padding: "4px"
+  divider-rule:
+    backgroundColor: "{colors.divider}"
+    height: "1px"
+  optical-card-ring:
+    backgroundColor: "{colors.card-ring}"
+    height: "1px"
 ---
 <!-- frontend-taste:v1 -->
-# Cupertino Tonal 精修白底汇报主题（`cupertino-tonal`）
+# Cupertino Tonal Briefing · 精修银白汇报与定量大榜主题
 
-### 定位与分界
+## Overview
 
-- **主场（`--theme clean`）**：FDE 交付阶段汇报、高管评审投屏、分步定盘对比（预测预览 → 实测揭晓）、消融实验定量大榜与现代 SaaS 监控面板（配套组件：`tonal-panel`）。
-- **让位边界**：进入高频自然语言/规则提约束与多轮候选筛选作业时切 `spatial-studio`；进入知识图谱与长文献溯源时切 `scholarly-atlas`。
+面向 FDE 交付阶段汇报、高管评审投屏、分步定盘对比看板与消融实验定量大榜的冷静工程视觉系统（`--theme clean`），视觉参照物为**苹果精密仪器校准面板与高对比度现代技术简报**。当工作流转向高频自然语言提约束与多轮候选筛选时让位给 `spatial-studio`，转向知识图谱与长文献溯源时让位给 `scholarly-atlas`。
 
-## 个人审美底座
+## Colors
 
-1. **90 / 5 / 5 白底压舱配比。** 约 90% 冷银灰画布（`#f4f6f9`）与纯白面板（`#ffffff`）；不超过 5% 深炭黑压舱块（`#18181b`，用于阶段徽标、激活滑块或遥测终端小窗）；实心行动蓝（`#0071e3`）全视口仅限 1 处主 CTA。
-2. **光学微描边与同心圆角。** 白卡统一配 `1px solid rgba(15, 23, 42, 0.075)` 光学微描边与贴地微影防投屏泛白，内嵌浅槽零阴影；圆角按面板 `12px` → 内槽/KPI `9px` → 控件/外轨 `8px` → 分段滑块 `6px` → 代码签 `5px` 递减。
-3. **紧凑行宽与对齐榜单。** 说明文本单行 `<=65ch`；对比表格吃满容器，采用置顶基线参照行 + 右对齐数值列 + 微增量角标，未变动或空值标 `—`。
+执行 **90 / 5 / 5 白底压舱配比**：
+- **Architectural Silver (`#f4f6f9`) & Crisp Stage (`#ffffff`)**：占约 90% 画面，次级钢灰字 `#525e6f` 在所有浅底上保持 `>=6.08:1` AA+ 对比度。
+- **Obsidian Charcoal (`#18181b`)**：严格控制在 `<=5%` 面积，用作阶段胶囊、激活分段滑块或边缘遥测终端小窗，为大片白底提供重力锚点。
+- **Action Blue (`#0071e3`)**：全视口仅限 1 处实心主 CTA 与开启态拨杆，避免多按钮抢焦。
 
-## Cupertino Tonal 风格主题
+## Typography
 
-- **`[data-surface]` 上下文级联（`isOnSurface`）**：容器声明 `[data-surface="canvas" | "sidebar" | "surface" | "recessed" | "overlay"]` 自动级联输入框与分割线底色（白卡上取 `#f8fafc`，浅槽内翻为 `#ffffff`）；脱离文档流的浮层采用 `1px` 透明边配 `--design-shadow-overlay`。
-- **KPI 与台账微视觉锚点**：KPI 卡片组合大号核心读数、右上 `28×28px` 淡彩 SVG 图标座、固定宽高比迷你折线（Sparkline）与底部 `4px` 进度细轨；对比表在表头下固定 `#f5f7fb` 基线行（`.ft-tonal-baseline-row`），支持分步定盘对照与异常/超范围状态标注。
-- **`1:1` 高清图表反拉伸**：严禁对含圆点或坐标文字的 `<svg>` 使用 `preserveAspectRatio="none"`；趋势对比、分位区间带与 `y = x` 校准散点图统一使用 `ResizeObserver` + `devicePixelRatio` 的 `1:1` `<canvas>` 绘制。
-- **`600` 字重封顶**：全局仅用 `400 / 500 / 600` 字重；`-0.02em` 字距仅限 `>=18px` 标题与 KPI 大数，正文与表格保持 `letter-spacing: 0`、开启 `lining-nums tabular-nums`，物理单位降为 `400` 字重。
+全局字重以 `600` 封顶（仅用 `400 / 500 / 600`）。`-0.02em` 紧凑字距仅用于 `>=18px` 标题与 KPI 大数；正文（`<=65ch`）与定量表格保持 `letter-spacing: 0px`、全面开启无衬线等高数字（`lining-nums tabular-nums` / `fontFeature: "'lnum' 1, 'tnum' 1"`），物理单位降为 `400` 轻字重退后。
 
-## 交互与动效品味
+## Layout
 
-- 按钮微按压 `scale(0.985)` 采用 `140ms` 阻尼曲线，Switch 与浮层采用 `200ms` 曲线；所有 `:hover` 包裹在 `@media (hover: hover) and (pointer: fine)` 内。
+宽屏采用侧栏或顶栏 + 主白卡工作区 + `312px` 浅槽检视面板布局，窄屏自动流式单列折行（`<=768px` 输入框升至 `16px` 防缩放）。对比台账固定置顶 `#f5f7fb` 基线参照行（`.ft-tonal-baseline-row`），数值列右对齐配微增量角标，未变动或空值标静音 `—`。
 
-## 响应式与可访问性
+## Elevation & Depth
 
-- 宽屏双栏/多列 KPI 在窄屏流式折行，`<=768px` 输入框字号升至 `16px` 防移动端聚焦放大；键盘焦点环为 `2px solid #0071e3`；支持 WCAG AA、`prefers-reduced-motion` 与 `forced-colors` 物理边框回退。
+纯白卡片统一配 `1px solid rgba(15, 23, 42, 0.075)` 光学微描边与贴地微影（`0 1px 3px rgba(15, 23, 42, 0.04)`），防止会议室投屏泛白糊成一片；内嵌浅槽（`#f8fafc`）零阴影，并通过 `[data-surface]` 上下文级联自动翻转内部输入框底色（白卡上 `#f8fafc`，浅槽内 `#ffffff`）。
 
-## 验收清单
+## Shapes
 
-- 白卡带 `1px` 光学微描边与贴地微影，`#18181b` 炭黑锚点 `<=5%`，实心 `#0071e3` 主按钮不超过 1 处，圆角符合 `12/9/8/6/5px`。
-- 定量表具备置顶基线行、右对齐等高数字与 `400` 轻字单位；主图表无横向拉伸变形。
-- 触屏 `:hover` 门控、移动端 `16px` 输入、`reduced-motion` 与 `forced-colors` 正常生效。
+采用干练的工程同心递减圆角：主面板 `12px` → KPI 卡/炭黑终端/内槽 `9px` → 按钮/输入框/分段外轨 `8px` → 分段内滑块 `6px` → 代码与状态微签 `5px`。
+
+## Motion & Micro-interaction
+
+按钮按压采用 `scale(0.985)` `140ms` 阻尼反馈，拨杆与命令浮层采用 `200ms` 减速曲线；所有 `:hover` 包裹在 `@media (hover: hover) and (pointer: fine)` 内，支持 `:focus-visible` `2px solid #0071e3` 焦点环、`prefers-reduced-motion` 与 `forced-colors` 物理边框回退。
+
+## Voice & Content Strategy
+
+- **语气**：冷静、笃定、重证据的驻场工程汇报口吻，用实测数字与基线差值说话。
+- **操作文案**：按钮使用“动词 + 交付对象”（如“导出评审快照”），禁用感叹号与空洞口号。
+- **图表保真**：独立趋势与 `y = x` 校准散点图统一使用 `ResizeObserver` + `devicePixelRatio` 的 `1:1` `<canvas>` 绘制，严禁对带圆点或文字的 `<svg>` 使用 `preserveAspectRatio="none"`。
+
+## Components
+
+- **精修白卡与汇报台账套件**（参考实现：`components/tonal-panel/`）— 覆盖 `1px` 光学微描边白卡、`[data-surface]` 变量级联、KPI 淡彩 SVG 图标座 + 等比 Sparkline + `4px` 进度轨、`5%` `#18181b` 炭黑遥测终端窗与置顶基线对比表。
+
+## Do's and Don'ts
+
+- Do 白卡配齐 `1px` 光学微描边与贴地微影，`#18181b` 炭黑锚点控制在 `<=5%`，实心 `#0071e3` 主按钮不超过 1 处。
+- Do 定量表固定置顶基线行、右对齐无衬线等高数字与 `400` 轻字单位。
+- Don't 对含圆点或坐标刻度的 `<svg>` 设置 `preserveAspectRatio="none"` 导致图表横向拉扁。
+- Don't 使用 `700/800` 粗黑字重、大面积暗黑底或彩虹胶囊雨。

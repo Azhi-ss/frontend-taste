@@ -1,145 +1,254 @@
 ---
-version: "3.0"
-name: "Personal Frontend Taste & Spatial Studio Style"
-slug: "spatial-studio"
-updated: "2026-12-19"
-tags:
-  - personal-taste
-  - spatial-studio
-  - ai4s
-  - industrial-rd
-  - anti-slop
-  - accessible
+version: "alpha"
+name: "Spatial Studio R&D"
+description: "Airy oxygenated ice-mist workspace with a 1.2px-icon collapsible rail, 20px zero-shadow Omnibox composer, and 6px concentric zero-shadow halo cards."
 colors:
-  background:
-    shell: "#F7FAFE"
-    canvas: "#FFFFFF"
-    navActive: "#EBEEF3"
-    haloHover: "#F2F3F5"
-    haloSelected: "#EAEEFF"
-    slot: "#F8F9FA"
-    icePill: "#F8F9FF"
-    iceTrack: "#F7F8FF"
-    actionPill: "#F4F6F9"
-    baselineRow: "#FAFBFD"
-  text:
-    input: "#020C1A"
-    primary: "#1D2129"
-    secondary: "#4E5969"
-    pillInk: "#646A73"
-    tertiary: "#86909C"
-    disabled: "#C9CDD4"
-    onDark: "#FFFFFF"
-  border:
-    default: "#E5E6EB"
-    sidebarDivider: "#E5E7EB"
-    track: "#EEF0F7"
-    thumb: "#EEF0F5"
-    hairline: "#F2F3F5"
-    focusIndigo: "#BFC7F8"
-    confirmRing: "#E2E7FF"
-  brand:
-    charcoalCta: "#1D2129"
-    indigo: "#3C49DD"
-    sky: "#258AFF"
-    cyanGlow: "#2EBEFF"
-    violetGlow: "#B936FF"
-    electricBase: "#0D00FF"
-    microBadgeBg: "rgba(228, 233, 255, 0.7)"
-    microBadgeInk: "#3C49DD"
-  semantic:
-    verifiedInk: "#008022"
-    warningInk: "#B54E00"
-    warningSoft: "#FFF5EB"
-    errorInk: "#C41C13"
-    errorSoft: "#FFEFEE"
+  primary: "#1D2129"
+  input-ink: "#020C1A"
+  secondary: "#4E5969"
+  pill-ink: "#596069"
+  disabled: "#6B7280"
+  shell: "#F7FAFE"
+  workspace: "#FFFFFF"
+  nav-active: "#EBEEF3"
+  slot: "#F8F9FA"
+  baseline-row: "#FAFBFD"
+  ice-pill: "#F8F9FF"
+  ice-track: "#F7F8FF"
+  action-pill: "#F4F6F9"
+  halo-hover: "#F2F3F5"
+  halo-selected: "#EAEEFF"
+  border: "#E5E6EB"
+  confirm-ring: "#E2E7FF"
+  indigo: "#3C49DD"
+  electric-base: "#0D00FF"
+  on-dark: "#FFFFFF"
+  verified-ink: "#008022"
+  warning-ink: "#B54E00"
+  warning-soft: "#FFF5EB"
+  error-ink: "#C41C13"
+  error-soft: "#FFEFEE"
 typography:
-  sans:
-    family: "'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif"
-    weights: [400, 500, 600]
-  hero:
-    family: "'MiSans', 'PingFang SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-    weights: [400, 500]
-  numeral:
-    family: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Roboto, 'PingFang SC', sans-serif"
-    weights: [400, 500, 600]
-    variantNumeric: "lining-nums tabular-nums"
-  mono:
-    family: "'JetBrains Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace"
-    weights: [400, 500]
-  heroTitle: "24px/30px/400"
-  sectionTitle: "18px/28px/500"
-  cardMetric: "17px/22px/600"
-  body: "14px/22px/400"
-  compact: "13px/20px/400"
-  toolbar: "12px/18px/400"
-  microBadge: "11px/14px/400"
-radius:
+  hero-title:
+    fontFamily: "'MiSans', 'PingFang SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 400
+    lineHeight: "30px"
+    letterSpacing: "0px"
+  section-title:
+    fontFamily: "'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 500
+    lineHeight: "28px"
+    letterSpacing: "0px"
+  card-metric:
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, 'PingFang SC', sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: "22px"
+    letterSpacing: "-0.015em"
+    fontFeature: "'lnum' 1, 'tnum' 1"
+  body-md:
+    fontFamily: "'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: "22px"
+    letterSpacing: "0px"
+    fontFeature: "'lnum' 1, 'tnum' 1"
+  numeral-sm:
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'PingFang SC', sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: "20px"
+    letterSpacing: "0px"
+    fontFeature: "'lnum' 1, 'tnum' 1"
+  toolbar-xs:
+    fontFamily: "'Inter', 'PingFang SC', -apple-system, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: "18px"
+    letterSpacing: "0px"
+  code-sm:
+    fontFamily: "'JetBrains Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: "18px"
+rounded:
   micro: "4px"
   collapse: "6px"
   slot: "8px"
   card: "12px"
-  actionPill: "15px"
+  action-pill: "15px"
   workspace: "16px"
   halo: "18px"
   omnibox: "20px"
-  pill: "999px"
-motion:
-  fast: "150ms"
-  normal: "180ms"
-  halo: "200ms"
-  easing: "cubic-bezier(0.2, 0, 0, 1)"
+  full: "9999px"
 spacing:
-  unit: "4px"
-  scale: [4, 8, 12, 16, 20, 24, 28, 36, 40]
-borders:
-  workspace: "1px solid #E5E6EB"
-  card: "1px solid #E5E6EB"
-  haloRest: "6px solid rgba(0, 0, 0, 0)"
-  haloHover: "6px solid #F2F3F5"
-  haloSelected: "6px solid #EAEEFF"
-shadows:
-  omnibox: "none"
-  card: "none"
-  confirmStrip: "0 2px 6px rgba(87, 83, 83, 0.05)"
-  popover: "0 4px 16px rgba(2, 12, 26, 0.06)"
-texture:
-  dotFieldColor: "rgba(60, 73, 221, 0.28)"
-  dotFieldGrid: "18px"
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "36px"
+  gutter: "10px"
+motion:
+  state-change:
+    duration: "150ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
+  halo-ring:
+    duration: "200ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
+  surface-enter:
+    duration: "180ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
+components:
+  sidebar-shell:
+    backgroundColor: "{colors.shell}"
+    textColor: "{colors.primary}"
+    typography: "{typography.body-md}"
+    padding: "14px"
+  sidebar-item-active:
+    backgroundColor: "{colors.nav-active}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.slot}"
+    height: "36px"
+  workspace-island:
+    backgroundColor: "{colors.workspace}"
+    textColor: "{colors.secondary}"
+    rounded: "{rounded.workspace}"
+    padding: "24px"
+  omnibox-composer:
+    backgroundColor: "{colors.workspace}"
+    textColor: "{colors.input-ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.omnibox}"
+    padding: "14px"
+  mode-slider-track:
+    backgroundColor: "{colors.ice-track}"
+    textColor: "{colors.indigo}"
+    rounded: "{rounded.full}"
+    height: "36px"
+  quick-constraint-pill:
+    backgroundColor: "{colors.ice-pill}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.omnibox}"
+    height: "38px"
+  candidate-card:
+    backgroundColor: "{colors.workspace}"
+    textColor: "{colors.primary}"
+    typography: "{typography.card-metric}"
+    rounded: "{rounded.card}"
+    padding: "16px"
+  parameter-soft-slot:
+    backgroundColor: "{colors.slot}"
+    textColor: "{colors.secondary}"
+    typography: "{typography.numeral-sm}"
+    rounded: "{rounded.slot}"
+    padding: "10px"
+  baseline-matrix-row:
+    backgroundColor: "{colors.baseline-row}"
+    textColor: "{colors.secondary}"
+    typography: "{typography.numeral-sm}"
+    padding: "8px"
+  matrix-quiet-cell:
+    backgroundColor: "{colors.workspace}"
+    textColor: "{colors.disabled}"
+    typography: "{typography.numeral-sm}"
+    padding: "8px"
+  card-action-pill:
+    backgroundColor: "{colors.action-pill}"
+    textColor: "{colors.pill-ink}"
+    typography: "{typography.toolbar-xs}"
+    rounded: "{rounded.action-pill}"
+    height: "26px"
+  charcoal-export-cta:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.omnibox}"
+    height: "36px"
+  send-electric-orb:
+    backgroundColor: "{colors.electric-base}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.full}"
+    size: "36px"
+  verified-readout:
+    backgroundColor: "{colors.workspace}"
+    textColor: "{colors.verified-ink}"
+    typography: "{typography.toolbar-xs}"
+  warning-readout:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning-ink}"
+    rounded: "{rounded.micro}"
+    padding: "4px"
+  error-readout:
+    backgroundColor: "{colors.error-soft}"
+    textColor: "{colors.error-ink}"
+    rounded: "{rounded.micro}"
+    padding: "4px"
+  halo-ring-hover:
+    backgroundColor: "{colors.halo-hover}"
+    rounded: "{rounded.halo}"
+    height: "6px"
+  halo-ring-selected:
+    backgroundColor: "{colors.halo-selected}"
+    rounded: "{rounded.halo}"
+    height: "6px"
+  workspace-border:
+    backgroundColor: "{colors.border}"
+    height: "1px"
+  confirm-strip-ring:
+    backgroundColor: "{colors.confirm-ring}"
+    height: "1px"
 ---
 <!-- frontend-taste:v1 -->
-# Spatial Studio 清透科研空间主题（`spatial-studio`）
+# Spatial Studio R&D · 清透科研空间与寻优工作台主题
 
-### 定位与分界
+## Overview
 
-- **主场（`--theme studio` / `spatial` / `bohrium`）**：AI4S 与工业研发日常协同空间，核心闭环包含「指令舱提约束 → 显式规则确认重排 → 成组方案对比放行 → 实测回填核对」（配套组件：`spatial-panel`）。
-- **让位边界**：纯静态高管评审投屏与消融大榜让位给 `cupertino-tonal`；知识图谱与长文献溯源慢读让位给 `scholarly-atlas`。
+面向 AI4S 与工业研发日常协同空间的清透亮色视觉系统（`--theme studio` / `spatial` / `bohrium`），视觉参照物为**洁净通透的现代科研实验计算空间**，核心服务「指令舱提约束 → 显式规则确认重排 → 成组方案对比放行 → 实测回填核对」闭环。纯静态高管投屏大榜让位给 `cupertino-tonal`，长文献与本体谱系慢读让位给 `scholarly-atlas`。
 
-## 个人审美底座
+## Colors
 
-1. **含氧冰雾空间，通透零暗沉。** 外框与侧栏采用浅雾冰白 `#F7FAFE`，托起右侧 `16px` 圆角、`1px solid #E5E6EB` 的 `#FFFFFF` 纯白零阴影主画布，不使用暗沉深灰黑顶栏或厚重投影。
-2. **`400 / 500` 轻字重与全无衬线等高数字。** 菜单、快捷胶囊、正文与工具栏统一保持 `400` 轻字重，区块标题用 `18px/500`；全局不使用任何衬线体与旧式高低数字，一切方案号、指标（`600`）与物理单位（`400` 退后）强制 `lining-nums tabular-nums`。
-3. **单点电光与克制状态。** 交互高亮与增量微标统一用科研靛蓝 `#3C49DD`；三层径向电光（`#0D00FF / #258AFF / #B936FF / #2EBEFF`）仅限空间徽标与指令舱圆形发送钮两处；已核准态用透明无底色 `#008022` 绿字，主导出动作用 `36px` 高 `#1D2129` 深墨胶囊。
+拒绝暗沉深灰黑外壳，以含氧冰雾色阶拉开空间：
+- **Oxygenated Ice-Mist (`#F7FAFE`) & Pure Island (`#FFFFFF`)**：左侧栏与外框采用浅雾冰白 `#F7FAFE`（激活项 `#EBEEF3` 无边框），托起右侧纯白主画布与卡片（`1px solid #E5E6EB`）。
+- **Scientific Indigo (`#3C49DD`) & Single Radial Orb**：交互高亮、选中滑块与参数增量统一用科研靛蓝 `#3C49DD`；径向电光渐变仅限空间徽标与指令舱 `36×36px` 圆形发送钮两处。
+- **克制状态墨色**：主导出动作用 `36px` 高 `#1D2129` 深墨胶囊；已核准态用透明无底色 `#008022` 学术绿字（`5.11:1` AA），边界提示用 `#B54E00`（`5.18:1` AA）。
 
-## Spatial Studio 风格主题
+## Typography
 
-- **`226px` 可折叠 `1.2px` 图标侧栏**：顶栏配径向光感徽标与 `28×28px`（`6px` 圆角）折叠开关（可收窄为 `64px` 图标轨）；`36px` 高菜单项（`8px` 圆角，激活底 `#EBEEF3`）搭配 `16×16` `stroke-width="1.2"` 线性 SVG 图标与 `4px` 淡靛蓝微标；底栏放置上弹工具入口与 `#1D2129` 主导出胶囊。
-- **点阵柔光标题与 `20px` 零阴影指令舱（`.ft-omnibox`）**：首屏引导标题采用 `24px/400` 横向炭墨渐变（`#414141 → #242424`）叠微弱径向点阵光场；下方 `20px` 圆角无阴影输入框内嵌 `36px` 底栏控件坞（`+` 圆钮、`#F7F8FF` `999px` 模式滑块、无框域选择与 `36×36` 径向电光圆钮）及 `38px` `#F8F9FF` 无框快捷胶囊。自然语言或退回意见先解析为显式规则确认条（`.ft-confirm-strip`），确认后再重排结果。
-- **三层同心 `6px` 无阴影光晕卡（`.ft-halo-card`）与对齐表双视图**：
-  - 外圈 `18px` 圆角预留 `6px` 透明边环，悬停显出 `#F2F3F5` 光晕（选中 `#EAEEFF`），**零位移、零外阴影**；
-  - 内层 `12px` 纯白主卡嵌 `8px` `#F8F9FA` 无框参数软槽，底部采用双排设计（上排 `26px` 高、`15px` 圆角 `#F4F6F9` 药丸操作钮 + 下排 `1px` 细线分隔的无底色 `12px` 线性工具条）；
-  - 区块头右侧支持切为置顶 `#FAFBFD` 基线行的右对齐数值矩阵，未变动或待回填值标 `—`。
+执行 **`400 / 500` 轻字重纪律**与**全无衬线等高数字**：
+- 首屏引导标题用 `24px/400` 炭墨微渐变，菜单、快捷胶囊、正文与工具栏全部保持 `400` 轻字重，区块标题用 `18px/500`。
+- 全局禁用任何衬线体与旧式高低数字：方案编号、核心指标（`17px/600`）与表格读数强制现代无衬线 `lining-nums tabular-nums`（`fontFeature: "'lnum' 1, 'tnum' 1"`），物理单位（如 `g/cm³`、`°C`、`μm`）降为 `400` 字重退后。
 
-## 交互与动效品味
+## Layout
 
-- 光晕环、胶囊与模式滑块仅做 `150ms–200ms` 颜色过渡，卡片不上浮；`:hover` 包裹在 `@media (hover: hover) and (pointer: fine)` 内；切换卡片/矩阵视图与折叠侧栏保留当前选中态与输入草稿。
+桌面端采用 `226px` 可折叠 `1.2px` 线性图标侧栏（可收窄为 `64px` 居中图标轨）+ 右侧 `16px` 圆角纯白浮岛画布；`<=1020px` 双列候选卡折为单列，`<=820px` 侧栏收为顶栏且输入框守住 `16px`。候选方案支持切换为置顶 `#FAFBFD` 基线行的右对齐对齐矩阵，未变动或待回填项标静音 `—`。
 
-## 响应式与可访问性
+## Elevation & Depth
 
-- `<=1020px` 双列光晕卡折为单列，`<=820px` 侧栏收为顶栏且窄屏输入框守住 `16px`；键盘聚焦展示 `2px solid #3C49DD` 外环；支持 WCAG AA、`prefers-reduced-motion` 与 `forced-colors` 边框显形。
+全域**零厚重投影**：浮岛、指令舱与卡片均保持 `box-shadow: none`；卡片悬停与选中不靠阴影和上浮，而由外圈 `6px` 实色同心光晕环（悬停 `#F2F3F5`、选中 `#EAEEFF`）与内嵌 `#F8F9FA` 无框参数软槽建立清透景深。
 
-## 验收清单
+## Shapes
 
-- 外壳 `#F7FAFE` + `16px` `#FFFFFF` 浮岛通透无暗沉块；全局无衬线体与高低错落数字，中文保持 `400/500` 轻字重，单位 `400` 退后。
-- `20px` 零阴影指令舱具备 `36px` 控件坞、单点径向光感圆钮、`#F8F9FF` 无框快捷胶囊与显式规则确认条。
-- 候选卡遵循 `18px/12px/8px` 同心 `6px` 无阴影光晕结构与双排底栏，支持切换置顶基线对齐数值表。
+严格同心圆角：`20px` 指令舱/快捷胶囊/深墨主胶囊 → `18px` 外圈 `6px` 光晕环 → `16px` 纯白浮岛 → `15px` 底栏操作药丸（`26px` 高）→ `12px` 纯白内卡/确认条（`18px - 6px = 12px`）→ `8px` 侧栏菜单与 `#F8F9FA` 参数软槽 → `6px` 折叠钮 → `4px` 微徽标。
+
+## Motion & Micro-interaction
+
+光晕环、快捷胶囊与模式滑块仅做 `150ms–200ms` 颜色过渡，卡片严禁 `translateY` 悬浮跳动；`:hover` 包裹于 `@media (hover: hover) and (pointer: fine)`，支持 `2px solid #3C49DD` 键盘焦点环、`prefers-reduced-motion` 与 `forced-colors` 边框显形。
+
+## Voice & Content Strategy
+
+- **语气**：清朗、精准的科研协作口吻；自然语言或退回意见必须先解析为显式规则确认条（`.ft-confirm-strip`），人工确认后再重排方案。
+- **数据表达**：数值与物理单位间留微距并以字重区分，不在界面顶部堆砌内部算法公式或自证免责声明横幅。
+
+## Components
+
+- **冰雾侧栏、零阴影指令舱与同心光晕卡套件**（参考实现：`components/spatial-panel/`）— 覆盖 `#F7FAFE` `226px/64px` 折叠侧栏、点阵柔光标题、`20px` 零阴影指令舱（含 `36px` `#F7F8FF` 模式滑块与径向发送圆钮）、`#F8F9FF` 无框快捷胶囊、规则确认条、`18px/12px/8px` 三层同心 `6px` 光晕卡与置顶基线/实测核对矩阵。
+
+## Do's and Don'ts
+
+- Do 保持 `#F7FAFE` 侧栏 + `16px` `#FFFFFF` 零阴影浮岛、`400/500` 轻字重及 `18px/12px/8px` 同心 `6px` 无阴影光晕卡。
+- Do 一切方案号、读数与单位使用无衬线 `lining-nums tabular-nums`，单位降为 `400` 轻字重。
+- Don't 使用暗沉黑灰顶栏、卡片悬浮上移投影、衬线旧式高低数字或满屏绿底胶囊标签。

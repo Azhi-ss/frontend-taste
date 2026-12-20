@@ -23,71 +23,118 @@ inject = load_module('frontend_taste_inject', 'skills/frontend-taste-inject/scri
 publish = load_module('frontend_taste_publish', 'skills/frontend-taste-publish/scripts/publish.py')
 
 VALID_STYLE = '''---
-version: "2.0"
+version: "alpha"
 name: "Test Personal Comic Taste"
-slug: "test-comic-taste"
-tags: [personal-taste, comic]
-colors: {canvas: "#fff5df"}
-typography: {body: "14px/22px/400"}
-radius: {panel: "18px"}
-motion: {fast: "120ms"}
+description: "Test google-labs-code/design.md compliant specification."
+colors:
+  primary: "#29243d"
+  canvas: "#fff5df"
+  highlight: "#ffd166"
+typography:
+  body-md:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: "22px"
+    letterSpacing: "0px"
+    fontFeature: "'lnum' 1, 'tnum' 1"
+rounded:
+  sm: "10px"
+  lg: "18px"
+spacing:
+  xs: "4px"
+  md: "16px"
+motion:
+  state-change:
+    duration: "120ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
+components:
+  page-canvas:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "16px"
+  button-primary:
+    backgroundColor: "{colors.highlight}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.sm}"
+    padding: "12px"
 ---
 <!-- frontend-taste:v1 -->
-# 我的前端审美与 Comic 风格
-## 个人审美底座
+# Test Personal Comic Taste
+## Overview
 秩序优先，拒绝 AI 塑料感。
-## Comic 风格主题
-奶油纸、深紫墨线与硬阴影。
-## 交互与动效品味
+## Colors
+奶油纸与深紫墨线。
+## Typography
+现代无衬线等高数字。
+## Layout
+4px 基线秩序。
+## Elevation & Depth
+外重内轻矢量硬阴影。
+## Shapes
+圆角按层级递减。
+## Motion & Micro-interaction
 短促反馈，保留上下文。
-## 响应式与可访问性
-多端自适应与对比度。
-## 验收清单
-桌面与移动端验收。
+## Voice & Content Strategy
+动词加具体对象。
+## Components
+核心按钮与卡片。
+## Do's and Don'ts
+守住对比度与单黄防撞。
 '''
 
 
 class CanonicalStyleTests(unittest.TestCase):
-    def test_repository_style_is_valid_and_two_layered(self):
+    def test_repository_style_is_valid_and_design_md_compliant(self):
         text = (ROOT / 'DESIGN.md').read_text(encoding='utf-8')
-        self.assertEqual(publish.validate_style(text), hashlib.sha256(text.encode()).hexdigest())
+        self.assertEqual(
+            publish.validate_style(text, base_dir=ROOT),
+            hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(text), text)
         for expected in (
-            'version: "3.0"',
+            'version: "alpha"',
+            'name: "Comic Tactile Paper"',
             'cupertino-tonal',
             'scholarly-atlas',
             'spatial-studio',
-            'comic-panel',
-            'spatial-panel',
             'divider: "#dfd8ec"',
+            "'lnum' 1, 'tnum' 1",
             'lining-nums tabular-nums',
-            '## 个人审美底座',
-            '## Comic 风格主题',
+            '## Overview',
+            '## Colors',
+            '## Typography',
+            '## Components',
+            "## Do's and Don'ts",
+            '`@components/comic-panel/comic-panel.html`',
         ):
             self.assertIn(expected, text)
-        self.assertLessEqual(len(text.encode('utf-8')), 9000)
+        self.assertLessEqual(len(text.encode('utf-8')), 11500)
         comic_tokens = (ROOT / 'tokens' / 'comic.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(comic_tokens, 'tokens/comic.dtcg.json'), comic_tokens)
 
     def test_scholarly_atlas_theme_and_dtcg_tokens_are_valid(self):
         atlas_path = ROOT / 'themes' / 'scholarly-atlas.md'
         atlas_text = atlas_path.read_text(encoding='utf-8')
-        self.assertEqual(publish.validate_style(atlas_text, 'themes/scholarly-atlas.md'), hashlib.sha256(atlas_text.encode()).hexdigest())
+        self.assertEqual(
+            publish.validate_style(atlas_text, 'themes/scholarly-atlas.md', base_dir=ROOT / 'themes'),
+            hashlib.sha256(atlas_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
         self.assertEqual(
             publish.validate_themes(ROOT),
             ['cupertino-tonal', 'scholarly-atlas', 'spatial-studio'])
         for expected in (
-            'version: "3.0"',
-            'slug: "scholarly-atlas"',
-            'canvas: "#f4f1ea"',
-            'copperInk: "#965c39"',
-            'edgeConverge: "#296b68"',
-            'stage: "17px"',
-            'xs: "4px"',
+            'version: "alpha"',
+            'name: "Scholarly Atlas Archival"',
+            'paper: "#f4f1ea"',
+            'copper-ink: "#965c39"',
             'Noto Serif SC',
+            "'lnum' 1, 'tnum' 1",
             'lining-nums tabular-nums',
-            '## Scholarly Atlas 风格主题',
+            '## Overview',
+            "## Do's and Don'ts",
         ):
             self.assertIn(expected, atlas_text)
         token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
@@ -100,23 +147,22 @@ class CanonicalStyleTests(unittest.TestCase):
         clean_path = ROOT / 'themes' / 'cupertino-tonal.md'
         clean_text = clean_path.read_text(encoding='utf-8')
         self.assertEqual(
-            publish.validate_style(clean_text, 'themes/cupertino-tonal.md'),
+            publish.validate_style(clean_text, 'themes/cupertino-tonal.md', base_dir=ROOT / 'themes'),
             hashlib.sha256(clean_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(clean_text, 'themes/cupertino-tonal.md'), clean_text)
         for expected in (
-            'version: "3.0"',
-            'slug: "cupertino-tonal"',
+            'version: "alpha"',
+            'name: "Cupertino Tonal Briefing"',
             'canvas: "#f4f6f9"',
-            'baselineRow: "#f5f7fb"',
+            'baseline-row: "#f5f7fb"',
             'charcoal: "#18181b"',
             'accent: "#0071e3"',
-            'cardRing: "rgba(15, 23, 42, 0.075)"',
-            'panel: "12px"',
-            'numeral:',
+            'numeral-md:',
+            "'lnum' 1, 'tnum' 1",
             'lining-nums tabular-nums',
             '[data-surface]',
             'preserveAspectRatio="none"',
-            '## Cupertino Tonal 风格主题',
+            '## Overview',
         ):
             self.assertIn(expected, clean_text)
         token_text = (ROOT / 'tokens' / 'cupertino-tonal.dtcg.json').read_text(encoding='utf-8')
@@ -131,24 +177,25 @@ class CanonicalStyleTests(unittest.TestCase):
         studio_path = ROOT / 'themes' / 'spatial-studio.md'
         studio_text = studio_path.read_text(encoding='utf-8')
         self.assertEqual(
-            publish.validate_style(studio_text, 'themes/spatial-studio.md'),
+            publish.validate_style(studio_text, 'themes/spatial-studio.md', base_dir=ROOT / 'themes'),
             hashlib.sha256(studio_text.encode()).hexdigest())
         self.assertEqual(inject.validate_style(studio_text, 'themes/spatial-studio.md'), studio_text)
         for expected in (
-            'version: "3.0"',
-            'slug: "spatial-studio"',
+            'version: "alpha"',
+            'name: "Spatial Studio R&D"',
             'shell: "#F7FAFE"',
-            'canvas: "#FFFFFF"',
-            'haloHover: "#F2F3F5"',
-            'icePill: "#F8F9FF"',
+            'workspace: "#FFFFFF"',
+            'halo-hover: "#F2F3F5"',
+            'ice-pill: "#F8F9FF"',
             'indigo: "#3C49DD"',
-            'verifiedInk: "#008022"',
+            'verified-ink: "#008022"',
             'omnibox: "20px"',
             'halo: "18px"',
             'workspace: "16px"',
             'card: "12px"',
+            "'lnum' 1, 'tnum' 1",
             'lining-nums tabular-nums',
-            '## Spatial Studio 风格主题',
+            '## Overview',
         ):
             self.assertIn(expected, studio_text)
         token_text = (ROOT / 'tokens' / 'spatial-studio.dtcg.json').read_text(encoding='utf-8')
@@ -159,9 +206,41 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(token_data['color']['brand']['indigo']['$value'], '#3C49DD')
         self.assertEqual(token_data['dimension']['radius']['halo']['$value'], '18px')
 
-    def test_missing_required_section_fails(self):
+    def test_design_md_linter_catches_spec_violations(self):
+        # 1. Missing required section
         with self.assertRaisesRegex(publish.PublishError, 'sections'):
-            publish.validate_style(VALID_STYLE.replace('## Comic 风格主题', ''))
+            publish.validate_style(VALID_STYLE.replace('## Shapes', '## CustomExtra'))
+        # 2. Out-of-order canonical sections
+        swapped = VALID_STYLE.replace(
+            '## Colors\n奶油纸与深紫墨线。\n## Typography\n现代无衬线等高数字。',
+            '## Typography\n现代无衬线等高数字。\n## Colors\n奶油纸与深紫墨线。',
+        )
+        with self.assertRaisesRegex(publish.PublishError, 'out of canonical'):
+            publish.validate_style(swapped)
+        # 3. Duplicate section heading
+        with self.assertRaisesRegex(publish.PublishError, 'duplicate ## section'):
+            publish.validate_style(VALID_STYLE + '\n## Colors\n重复。\n')
+        # 4. Broken token reference in components
+        with self.assertRaisesRegex(publish.PublishError, 'broken token reference'):
+            publish.validate_style(VALID_STYLE.replace('{colors.highlight}', '{colors.missing}'))
+        # 5. WCAG AA contrast failure (< 4.5:1: white text on #ffd166 yellow)
+        low_contrast = VALID_STYLE.replace(
+            '  button-primary:\n    backgroundColor: "{colors.highlight}"\n    textColor: "{colors.primary}"',
+            '  button-primary:\n    backgroundColor: "{colors.highlight}"\n    textColor: "#ffffff"',
+        )
+        with self.assertRaisesRegex(publish.PublishError, 'WCAG AA contrast'):
+            publish.validate_style(low_contrast)
+        # 6. Orphaned color token never referenced in components
+        orphaned = VALID_STYLE.replace(
+            '  highlight: "#ffd166"',
+            '  highlight: "#ffd166"\n  unused-pink: "#ff8fa3"',
+        )
+        with self.assertRaisesRegex(publish.PublishError, 'orphaned color tokens'):
+            publish.validate_style(orphaned)
+        # 7. Unsupported component property
+        bad_prop = VALID_STYLE.replace('    padding: "12px"', '    borderColor: "#29243d"')
+        with self.assertRaisesRegex(publish.PublishError, 'unsupported properties'):
+            publish.validate_style(bad_prop)
 
     def test_missing_frontmatter_fails(self):
         with self.assertRaisesRegex(publish.PublishError, 'front matter'):
@@ -210,6 +289,53 @@ class InjectTests(unittest.TestCase):
             self.assertEqual(metadata['path'], 'components/bubble/bubble.css')
         readme_text = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(readme_text, 'README.md'), readme_text)
+
+    def test_write_design_md_emits_standalone_valid_project_file_and_guards_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            empty_cache = Path(directory) / 'cache'
+            project_dir = Path(directory) / 'my-new-app'
+            project_dir.mkdir()
+            for theme_key, expected_token in (
+                ('comic', '#ffd166'),
+                ('clean', '#0071e3'),
+                ('atlas', '#296b68'),
+                ('studio', '#3C49DD'),
+            ):
+                target_file = project_dir / 'DESIGN.md'
+                stdout = io.StringIO()
+                with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), \
+                     mock.patch('sys.stdout', stdout):
+                    args = [
+                        '--theme', theme_key,
+                        '--write-design-md', str(project_dir),
+                        '--project-name', f'App-{theme_key}',
+                        '--cache-dir', str(empty_cache),
+                        '--local-dir', str(ROOT),
+                    ]
+                    if target_file.exists():
+                        args.append('--force')
+                    code = inject.main(args)
+                self.assertEqual(code, 0)
+                emitted = target_file.read_text(encoding='utf-8')
+                self.assertIn(f'name: "App-{theme_key}"', emitted)
+                self.assertIn(f'# App-{theme_key} · Design System', emitted)
+                self.assertIn(expected_token, emitted)
+                self.assertNotIn('`@components/', emitted)
+                # Standalone DESIGN.md in an empty project dir must pass full spec validation!
+                publish.validate_style(emitted, 'DESIGN.md', base_dir=project_dir)
+
+            # Without --force, existing project DESIGN.md is protected from accidental overwrite
+            stderr = io.StringIO()
+            with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), \
+                 mock.patch('sys.stderr', stderr):
+                code = inject.main([
+                    '--theme', 'comic',
+                    '--write-design-md', str(project_dir),
+                    '--cache-dir', str(empty_cache),
+                    '--local-dir', str(ROOT),
+                ])
+            self.assertEqual(code, 1)
+            self.assertIn('already exists', stderr.getvalue())
 
     def test_empty_component_payload_fails(self):
         with self.assertRaisesRegex(inject.TasteError, 'is empty'):
@@ -473,8 +599,9 @@ class PackagingTests(unittest.TestCase):
             self.assertIn('description:', text.split('---', 2)[1])
             self.assertTrue(any((skill_dir / 'scripts').glob('*.py')))
         inject_skill = (ROOT / 'skills' / 'frontend-taste-inject' / 'SKILL.md').read_text(encoding='utf-8')
-        self.assertLessEqual(len(inject_skill.encode('utf-8')), 3200)
+        self.assertLessEqual(len(inject_skill.encode('utf-8')), 4200)
         self.assertIn('spatial-studio', inject_skill)
+        self.assertIn('--write-design-md', inject_skill)
 
 
 if __name__ == '__main__':
