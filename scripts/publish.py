@@ -658,7 +658,7 @@ def main(argv=None):
             print(publish(directory, args.repo, args.message, args.reviewed))
         return 0
     except (PublishError, OSError, UnicodeError) as error:
-        print('frontend-taste-publish: ' + str(error), file=sys.stderr)
+        print('publish.py: ' + str(error), file=sys.stderr)
         return 1
 
 
