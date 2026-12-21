@@ -217,15 +217,15 @@ components:
 
 ## Layout
 
-顶栏采用真实中文学科面包屑刊头配右侧松烟墨竖线分隔指标带；视图切换使用书刊底线 Tab（`.ft-underline-tabs`）配无框内联图例；主工作区按图谱舞台与文献核验档案分栏（`<=720px` 折为单列且输入框守住 `16px`）。抽取字段排入上下细线闭合的三列对齐核验表（`.ft-spec-ledger`），空值标 `—`。
+顶栏采用真实中文学科面包屑刊头配右侧松烟墨竖线分隔指标带；视图切换使用书刊底线 Tab（`.ft-underline-tabs`）配无框内联图例；主工作区按图谱舞台与文献核验档案分栏（`<=720px` 折为单列且输入框守住 `16px`）。抽取字段排入上下细线闭合的三列对齐核验表（`.ft-spec-ledger`），空值标 `—`。当 `.ft-atlas-drawer` 紧接 `.ft-evidence-card` 或 `.ft-table-wrap` 时自动无缝拼合底部圆角；跨源落差条（`.ft-atlas-ab`）与标准演进轴（`.ft-atlas-timeline`）以单列纵向节奏嵌入卷宗内页或台账下方。
 
 ## Elevation & Depth
 
-依靠宣纸色阶与 `1px solid #dddcd2` 暖石细线分层，面板与按钮默认零阴影；仅图谱节点卡保留极轻纸张浮影（选中态配 `2px solid #b18a51` 暖铜框）。原文摘录采用纯透明纸底配暖铜左竖线，不套彩色底盒。
+依靠宣纸色阶与 `1px solid #dddcd2` 暖石细线分层，面板、按钮、折叠卷宗（`.ft-atlas-drawer`）、考据方签（`.ft-atlas-pill`）、对照落差条（`.ft-atlas-ab`）与演进轴卡片（`.ft-atlas-timeline__step`）默认均零阴影；仅图谱节点卡保留极轻纸张浮影（选中态配 `2px solid #b18a51` 暖铜框）。原文摘录采用纯透明纸底配暖铜左竖线，折叠页头以左侧 `2px` `#b57750` 装订微线呼应纸本装帧。
 
 ## Shapes
 
-纸本圆角按层级递减：微点阵图谱舞台 `17px` → 档案面板 `15px` → 本体树卡片与表格外框 `12px` → 按钮与输入框 `9px` → 档案状态与来源方签 `4px`。本体微标采用**四形正交双编码**：实体实心圆、关系 `45°` 菱形、属性圆角方、指标 `2px` 空心圆环。
+纸本圆角按层级递减：微点阵图谱舞台 `17px` → 档案面板 `15px` → 本体树卡片、表格外框与独立卷宗抽屉 `12px` → 按钮、输入框、对照条卡片与演进轴节点卡 `9px` → 档案状态、考据书签方签与来源方签 `4px`（严禁 `999px` 药丸胶囊）。本体微标采用**四形正交双编码**：实体实心圆、关系 `45°` 菱形、属性圆角方、指标 `2px` 空心圆环。
 
 ## Motion & Micro-interaction
 
@@ -239,7 +239,7 @@ components:
 ## Components
 
 - **四形正交本体树卡片**（参考实现：`components/tree-card/`）— 四形正交 `.ft-marker`、不裁切跨界 `.ft-port` 端口、多支汇合谱系边 `.ft-edge-converge` 与书刊底线 Tab。
-- **文献溯源档案与三列核验表**（参考实现：`components/evidence-card/`）— 学科路径刊头、来源方签、透明底左铜线 `<blockquote cite>` 引注与三列对齐字段核验表。
+- **文献溯源档案与四项考据原语**（参考实现：`components/evidence-card/`）— 在学科路径刊头、来源方签、透明底左铜线 `<blockquote cite>` 与三列核验表基础上，配套连体卷宗折叠页（`.ft-atlas-drawer`）、三态考据书签方签（`.ft-atlas-pill`）、纯 CSS Booktabs 对照落差条（`.ft-atlas-ab`）与标准修订演进轴（`.ft-atlas-timeline`）。
 
 ## Do's and Don'ts
 

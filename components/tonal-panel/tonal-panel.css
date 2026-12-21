@@ -773,3 +773,450 @@
     border: 2px solid Highlight;
   }
 }
+
+/* ==========================================================================
+   新增区块插入锚点：置于 components/tonal-panel/tonal-panel.css 现有组件规则之后、
+   末尾 `:focus-visible` / `@media (prefers-reduced-motion)` / `@media (forced-colors)` 之前
+   ========================================================================== */
+
+/* 1. 精密校准折叠硬证据抽屉 (<details class="ft-tonal-drawer">) */
+.ft-tonal-panel:has(+ .ft-tonal-drawer),
+.ft-tonal-kpi-card:has(+ .ft-tonal-drawer),
+.ft-tonal-card:has(+ .ft-tonal-drawer) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-width: 0;
+  box-shadow: none;
+}
+
+.ft-tonal-drawer {
+  background: var(--design-surface, #ffffff);
+  border: 1px solid var(--design-card-ring, rgba(15, 23, 42, 0.075));
+  border-top: 1px solid var(--_divider-color, var(--design-divider, #ebeef3));
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.ft-tonal-kpi-card + .ft-tonal-drawer {
+  border-radius: 0 0 9px 9px;
+}
+
+.ft-tonal-drawer[data-standalone="true"] {
+  border-top: 1px solid var(--design-card-ring, rgba(15, 23, 42, 0.075));
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.ft-tonal-drawer > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--design-subtle, #f8fafc);
+  color: var(--design-primary, #1d1d1f);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ft-tonal-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ft-tonal-drawer[open] > summary {
+  border-bottom: 1px solid var(--_divider-color, var(--design-divider, #ebeef3));
+  font-weight: 600;
+}
+
+.ft-tonal-drawer__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--design-secondary, #525e6f);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.ft-tonal-drawer:not([open]) > summary .ft-tonal-drawer__meta::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--design-disabled, #64748b);
+}
+
+.ft-tonal-drawer[open] > summary .ft-tonal-drawer__meta::after {
+  content: "▴";
+  font-size: 11px;
+  color: var(--design-accent, #0071e3);
+}
+
+.ft-tonal-drawer__body {
+  padding: 16px;
+  background: var(--design-surface, #ffffff);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ft-tonal-drawer > summary:hover {
+    background: var(--design-hover, #f1f5f9);
+  }
+}
+
+/* 2. 三态光学左脊认知微签 (.ft-tonal-pill[data-state]) */
+.ft-tonal-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-tonal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--design-card-ring, rgba(15, 23, 42, 0.08));
+  border-left: 2.5px solid var(--design-disabled, #64748b);
+  background: var(--design-subtle, #f8fafc);
+  color: var(--design-secondary, #525e6f);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+.ft-tonal-pill[data-state="fact"] {
+  color: var(--design-success, #047857);
+  background: var(--design-success-bg, #ecfdf5);
+  border-color: rgba(4, 120, 87, 0.16);
+  border-left-color: #047857;
+}
+
+.ft-tonal-pill[data-state="assumption"] {
+  color: var(--design-warning, #92400e);
+  background: var(--design-warning-bg, #fff5e5);
+  border-color: rgba(217, 119, 6, 0.22);
+  border-left-color: #d97706;
+}
+
+.ft-tonal-pill[data-state="unknown"] {
+  color: var(--design-error, #b91c1c);
+  background: var(--design-error-bg, #ffefee);
+  border-color: rgba(220, 38, 38, 0.18);
+  border-left-color: #dc2626;
+}
+
+/* 3. 纯 CSS A/B 基线收益对比条 (.ft-tonal-ab) */
+.ft-tonal-ab {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ft-tonal-ab__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--design-card-ring, rgba(15, 23, 42, 0.075));
+  background: var(--design-subtle, #f8fafc);
+}
+
+.ft-tonal-ab__row[data-winner="true"] {
+  background: var(--design-surface, #ffffff);
+  border-color: rgba(0, 113, 227, 0.28);
+}
+
+.ft-tonal-ab__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ft-tonal-ab__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--design-primary, #1d1d1f);
+  font-weight: 500;
+}
+
+.ft-tonal-ab__row[data-winner="true"] .ft-tonal-ab__label {
+  font-weight: 600;
+}
+
+.ft-tonal-ab__value {
+  color: var(--design-primary, #1d1d1f);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  white-space: nowrap;
+}
+
+.ft-tonal-ab__unit {
+  font-weight: 400;
+  color: var(--design-secondary, #525e6f);
+  margin-inline-start: 2px;
+}
+
+.ft-tonal-ab__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--design-selected, #eff6ff);
+  color: var(--design-accent-soft-ink, #0051a8);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.ft-tonal-ab__badge--charcoal {
+  background: var(--design-charcoal, #18181b);
+  color: #ffffff;
+}
+
+.ft-tonal-ab__track {
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: 6px;
+  background: var(--design-recessed, #eef1f6);
+  overflow: hidden;
+}
+
+.ft-tonal-ab__fill {
+  display: block;
+  inline-size: var(--ab-pct, 50%);
+  block-size: 100%;
+  border-radius: 6px;
+  background: #94a3b8;
+  transition: inline-size 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ft-tonal-ab__row[data-winner="true"] .ft-tonal-ab__fill {
+  background: var(--design-accent, #0071e3);
+}
+
+.ft-tonal-ab__fill[data-tone="success"] {
+  background: #10b981;
+}
+
+/* 零内联样式预设比例档位 */
+.ft-tonal-ab__fill[data-pct="24"] { inline-size: 24%; }
+.ft-tonal-ab__fill[data-pct="36"] { inline-size: 36%; }
+.ft-tonal-ab__fill[data-pct="45"] { inline-size: 45%; }
+.ft-tonal-ab__fill[data-pct="52"] { inline-size: 52%; }
+.ft-tonal-ab__fill[data-pct="64"] { inline-size: 64%; }
+.ft-tonal-ab__fill[data-pct="72"] { inline-size: 72%; }
+.ft-tonal-ab__fill[data-pct="81"] { inline-size: 81%; }
+.ft-tonal-ab__fill[data-pct="88"] { inline-size: 88%; }
+.ft-tonal-ab__fill[data-pct="92"] { inline-size: 92%; }
+.ft-tonal-ab__fill[data-pct="96"] { inline-size: 96%; }
+.ft-tonal-ab__fill[data-pct="100"] { inline-size: 100%; }
+
+/* 4. 交付里程碑与消融定盘演进轴 (.ft-tonal-timeline) */
+.ft-tonal-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline-start: 22px;
+  margin: 0;
+  list-style: none;
+}
+
+.ft-tonal-timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-start: 4px;
+  inline-size: 1px;
+  background: #dfe4ec;
+}
+
+.ft-tonal-timeline__step {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--design-card-ring, rgba(15, 23, 42, 0.075));
+  background: var(--design-surface, #ffffff);
+  box-shadow: none;
+}
+
+.ft-tonal-timeline__step::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-start: -22px;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 9999px;
+  background: #94a3b8;
+  box-shadow: 0 0 0 2px var(--design-surface, #ffffff);
+}
+
+.ft-tonal-timeline__step[data-step="kill"] {
+  background: var(--design-surface, #ffffff);
+  color: var(--design-disabled, #64748b);
+}
+
+.ft-tonal-timeline__step[data-step="kill"]::before {
+  background: #94a3b8;
+}
+
+.ft-tonal-timeline__step[data-step="pivot"]::before {
+  background: #f59e0b;
+}
+
+.ft-tonal-timeline__step[data-step="lock"] {
+  background: var(--design-subtle, #f8fafc);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+.ft-tonal-timeline__step[data-step="lock"]::before {
+  background: var(--design-charcoal, #18181b);
+}
+
+.ft-tonal-timeline__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 4px;
+}
+
+.ft-tonal-timeline__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--design-primary, #1d1d1f);
+}
+
+.ft-tonal-timeline__step[data-step="kill"] .ft-tonal-timeline__title {
+  font-weight: 500;
+  color: var(--design-secondary, #525e6f);
+}
+
+.ft-tonal-timeline__meta {
+  font-family: 'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--design-secondary, #525e6f);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.ft-tonal-timeline__desc {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--design-secondary, #525e6f);
+}
+
+/* ==========================================================================
+   更新锚点：替换文件末尾现有 :focus-visible / reduced-motion / forced-colors 区块
+   ========================================================================== */
+
+.ft-tonal-drawer > summary:focus-visible,
+.ft-tonal-btn:focus-visible,
+.ft-tonal-input:focus-visible,
+.ft-tonal-nav-item:focus-visible {
+  outline: 2px solid var(--design-accent, #0071e3);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-tonal-drawer > summary,
+  .ft-tonal-ab__fill,
+  .ft-tonal-timeline__step,
+  .ft-tonal-btn {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ft-tonal-drawer,
+  .ft-tonal-pill,
+  .ft-tonal-ab__row,
+  .ft-tonal-timeline__step {
+    border-color: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  .ft-tonal-drawer[open] > summary {
+    border-bottom-color: CanvasText;
+  }
+
+  .ft-tonal-drawer > summary:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .ft-tonal-pill[data-state="fact"],
+  .ft-tonal-pill[data-state="assumption"],
+  .ft-tonal-pill[data-state="unknown"] {
+    border-left-width: 3px;
+    border-left-color: Highlight;
+  }
+
+  .ft-tonal-ab__track {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .ft-tonal-ab__fill {
+    background: GrayText;
+  }
+
+  .ft-tonal-ab__row[data-winner="true"] .ft-tonal-ab__fill {
+    background: Highlight;
+  }
+
+  .ft-tonal-ab__badge,
+  .ft-tonal-ab__badge--charcoal {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .ft-tonal-timeline::before {
+    background: CanvasText;
+  }
+
+  .ft-tonal-timeline__step::before {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .ft-tonal-timeline__step[data-step="lock"]::before {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (cinema-grade warm mineral gouache, kiss-cut stickers & clear-line narrator comic frames), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, or distill refined taste back into the local frontend-taste repo when explicitly requested.
+description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (cinema-grade warm mineral gouache, kiss-cut stickers & ticket-stub evidence drawers), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, or distill refined taste back into the local frontend-taste repo when explicitly requested.
 ---
 # Frontend Taste Inject
 
@@ -14,14 +14,14 @@ description: Load the user's personal frontend aesthetic taste and choose among 
    - **新建/初始化独立前端工程（含 `package.json` / `src/` 等多文件结构，或用户要求写入 `DESIGN.md`）**：选定主题后直接往项目根目录落一份**独立自包含的 `DESIGN.md`**（只落这一个文件，跨会话与多 Agent 永久共享）。
    - **随手写单文件 HTML / 临时看板**：不落文件，直接读入当前对话上下文。
 
-2. **按「受众场合 × 屏幕主角」直选一套主题**（跨界场景直接拍板并用半句话说明考量，不抛选择题打断工作流）：
+2. **按「受众场合 × 屏幕主角」直选一套主题**（四套主题均内置对位的**折叠硬证据 `<details>` 抽屉、三态左脊认知签 `fact|assumption|unknown`、纯 CSS A/B 增益对比条与 `kill|pivot|lock` 演进时间轴**，零跨主题串味）：
 
-   | 主题参数 | 适用主场 | 配套按需组件 |
+   | 主题参数 | 适用主场 | 配套按需组件（含四件套对位类名） |
    | --- | --- | --- |
-   | 默认（`comic`） | 机制科普白板、个人效率小工具、对话/灵感流、任务闯关 | `comic-panel`、`bubble` |
-   | `--theme clean`（`cupertino-tonal`） | FDE 交付阶段汇报、高管评审投屏、分步定盘看板、消融实验定量大榜 | `tonal-panel` |
-   | `--theme atlas`（`scholarly-atlas`） | 知识图谱、本体树与多支谱系血缘、标准/文献/台账逐条引注慢读 | `tree-card`、`evidence-card` |
-   | `--theme studio`（`spatial-studio`） | AI4S 与工程研发日常空间、约束指令舱、多方案筛选重排与实测核对 | `spatial-panel` |
+   | 默认（`comic`） | 机制科普白板、个人效率小工具、对话/灵感流 | `comic-panel`（`.ft-comic-drawer/pill/delta/timeline`）、`bubble` |
+   | `--theme clean`（`cupertino-tonal`） | FDE 交付阶段汇报、高管评审投屏、消融定量大榜 | `tonal-panel`（`.ft-tonal-drawer/pill/ab/timeline`） |
+   | `--theme atlas`（`scholarly-atlas`） | 知识图谱、本体树谱系血缘、标准/文献逐条引注慢读 | `tree-card`、`evidence-card`（`.ft-atlas-drawer/pill/ab/timeline`） |
+   | `--theme studio`（`spatial-studio`） | AI4S 与工程研发空间、约束指令舱、多方案筛选与实测核对 | `spatial-panel`（`.ft-spatial-drawer/pill/ab/timeline`） |
 
 3. **执行注入或落盘**（`<skill-dir>` 解析为本 `SKILL.md` 所在目录，或回退至 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/skills/frontend-taste-inject`）：
 

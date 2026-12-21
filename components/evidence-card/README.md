@@ -1,50 +1,32 @@
-# Evidence Card · 典籍路径刊头、文献溯源档案与三列核验表模块
+# Evidence Card · 文献溯源档案卡与考据原语
 
-面向科研与工业知识工作台的典籍路径刊头（`.ft-atlas-masthead`）、文献/标准参数抽取核验档案卡片（`.ft-evidence-card`）、纯纸本原文引注、三列对齐字段核验表（`.ft-spec-ledger`）、`4px` 档案状态方签及 Booktabs 低噪知识库表格。
+`scholarly-atlas` 主题（`--theme atlas`）下的**静态样式样张**，面向自然科学博物馆藏品档案、本体知识抽取以及标准/文献逐条引注核验场景。
 
 ## 使用场景
 
-- 工作台顶栏刊头：采用中文学科面包屑与现代无衬线等高标准号（`.ft-atlas-breadcrumb`）、`Noto Serif SC` 主标题及单色松烟深墨 `#263b3a` 竖线分隔统计带。
-- 文献/标准抽取核验卡：包含来源与条款定位顶栏（`.ft-source-tag` + `.ft-dossier-meta`）、透明纸底左铜线引注（`.ft-evidence-quote`）与三列对齐等高数字核验表（`.ft-spec-ledger`）。
-- Booktabs 知识台账：常规已归档行平实留白，仅待复核、冲突或推导行渲染 `4px` 档案方签（`.ft-status-slip`）。
+- 学科路径刊头、来源方签、透明底左铜线 `<blockquote cite>` 引注与三列对齐字段核验表（`.ft-spec-ledger`）。
+- **典籍附注与原始卷宗折叠页（`<details class="ft-atlas-drawer">`）**：紧跟在 `.ft-evidence-card` 或 `.ft-table-wrap` 后时，通过 `:has(+ .ft-atlas-drawer)` 自动收平上方容器底部圆角与底边并无缝拼合；独立放置时添加 `data-standalone="true"`（`12px` 圆角）。右侧 `.ft-atlas-drawer__folio` 利用 CSS `[open]` / `:not([open])` `::after` 自动切换 `▴` / `▾`。
+- **三态典籍考据书签方签（`.ft-atlas-pill`）**：采用 `4px` 档案微方签与 `2.5px` 左侧书签竖脊，通过 `data-state="fact | assumption | unknown"` 区分「文献实证 / 推导假设 / 待考阙如」。
+- **纯 CSS Booktabs 对照落差条（`.ft-atlas-ab`）**：用于跨源条款覆盖率与置信度对比，`.ft-atlas-ab__row[data-winner="true"]` 标记主采信源；填充条 `.ft-atlas-ab__fill` 同时支持 CSS 变量 `--ab-pct` 与 `[data-pct="94 | 87 | 72 | 54 | 42"]` 属性选择器，避免 HTML 内联样式。
+- **标准修订与谱系考据演进轴（`.ft-atlas-timeline`）**：以 `1px` 暖铜细丝串联 `.ft-atlas-timeline__step` 节点卡，通过 `data-step="kill | pivot | lock"` 编码废止旧标、条款修订与现行定本三种阶段状态。
 
 ## 设计 Tokens
 
-组件完全消除硬编码孤儿色值，所有描边由 `color-mix(in srgb, ...)` 派生自 [scholarly-atlas.md](../../themes/scholarly-atlas.md) 与 [tokens/scholarly-atlas.dtcg.json](../../tokens/scholarly-atlas.dtcg.json)。
+直接复用 `themes/scholarly-atlas.md` 中已定义的纸本与矿物色 tokens（零孤儿色值）：
 
-| 组件变量 | Theme 来源 | 用途 |
-| --- | --- | --- |
-| `--design-surface` / `--design-raised` | `colors.background.*` | 象牙面板（`#fffcf6`，`15px` 圆角）与舞台底色（`#fffdf7`） |
-| `--design-accent` / `--design-accent-strong` | `colors.brand.accent*` | 主确认按钮青瓷绿（`#296b68` → hover `#215855`） |
-| `--design-text-primary` / `--design-copper-ink` | `colors.text.*` | 统一松烟墨 KPI 大数（`#263b3a`）与校准过 AA 的深红铜标准号/值域墨（`#965c39`） |
-| `--design-highlight` | `colors.brand.copper` | 纯纸本透明底原文引注 `1.5px` 暖铜左竖线（`#b57750`） |
-| `--design-warning` / `error` / `info` | `colors.semantic.*` | `4px` 档案异常/推导状态方签文字与浅底（AA 对比度） |
-| `--design-marker-entity` / `relation` / `attribute` / `metric` | `colors.semanticMarkers.*` | 与 `tree-card` 统一的四形正交微标（实心圆/菱形/圆角方/空心环） |
+- 画布与纸层：`--design-paper`（`#f4f1ea`）、`--design-surface`（`#fffcf6`）、`--design-stage`（`#fffdf7`）、`--design-table-head`（`#f5f3ec`）
+- 墨色与强调：`--design-primary`（`#263b3a`）、`--design-secondary`（`#5c6b66`）、`--design-accent`（`#296b68`）、`--design-accent-strong`（`#215855`）、`--design-accent-soft`（`#e9f0e9`）
+- 铜色与细线：`--design-copper-ink`（`#965c39`）、`--design-copper-rule`（`#b57750`）、`--design-selected-copper`（`#b18a51`）、`--design-divider`（`#dddcd2`）、`--design-row-divider`（`#e6e4da`）
+- 考据三态：`--design-success` / `--design-success-bg`、`--design-warning` / `--design-warning-bg`、`--design-error` / `--design-error-bg`
+- 字体纪律：标题使用 `Noto Serif SC` `600`，所有数值、卷宗号、百分比与条款年代使用无衬线等高数字 `lining-nums tabular-nums`（`'lnum' 1, 'tnum' 1`）。
 
 ## 可访问性
 
-- 统一复用四形正交 `.ft-marker`，确保指标（空心圆环）与实体（实心圆）在灰度及 `forced-colors: active` 下完全可辨；小号深红铜 `#965c39` 与次级墨 `#5c6b66` 均通过 WCAG AA。
-- 原文摘录使用原生 `<blockquote cite="...">` 搭配 `<footer><cite>` 语义结构；三列核验表与知识台账表数值列均使用 `data-align="num"` 右对齐现代无衬线等高数字（`lining-nums tabular-nums`），物理单位降为 `400` 轻字重。
-- 输入框强制 `box-sizing: border-box` 防止窄容器溢出，`<=720px` 自动升至 `16px` 字号防移动端缩放；聚焦统一展示 `3px` 暖铜焦点环。
+- 折叠卷宗使用原生 `<details>` / `<summary>`，键盘可直接展开收起；`.ft-atlas-drawer > summary:focus-visible` 提供 `3px solid var(--design-focus-ring, rgba(181, 119, 80, 0.45))` 暖铜焦点环。
+- 考据书签方签容器声明 `role="note"`，所有文字与背景色组合满足 WCAG AA（`>= 4.5:1`）对比度；`forced-colors: active` 下保留高对比边框、进度条与焦点环。
+- 所有 `:hover` 样式包裹在 `@media (hover: hover) and (pointer: fine)` 中，避免触控设备粘滞悬停；`prefers-reduced-motion: reduce` 下移除全部过渡动画。
 
 ## 参考实现
 
-- [evidence-card.css](evidence-card.css)：学科面包屑刊头、统一松烟墨 KPI、`4px` 状态方签、纯纸本引注与三列对齐字段核验表样式。
-- [evidence-card.html](evidence-card.html)：**纯 HTML + CSS 静态样式样张**（无 JS 状态脚本：同屏展示刊头、Booktabs 台账表与文献抽取核验档案；入库/退回/驳回为静态视觉按钮，由宿主应用绑定状态）。
-
-最小结构：
-
-```html
-<article class="ft-evidence-card">
-  <div class="ft-dossier-meta">
-    <span>条款定位：<strong class="ft-dossier-meta__code">GB/T 16923 · §4.2</strong></span>
-    <span class="ft-dossier-meta__conf">抽取置信度 0.94</span>
-  </div>
-  <blockquote class="ft-evidence-quote" cite="urn:std:gbt:16923:section-4.2">
-    <p>固溶保温温度控制在 495~515°C，转移时间 ≤ 15s。</p>
-    <footer>原文出处：<cite class="ft-citation">GB/T 16923 §4.2</cite></footer>
-  </blockquote>
-</article>
-```
-
-来源：`Scholarly Atlas`（`themes/scholarly-atlas.md`）典籍刊头、复核与文献溯源沉淀模块。
+- `evidence-card.html`：零 `<script>`、零 `style=""` 内联样式的完整静态样张，使用公开国标 `GB/T 16923` 变形铝合金场景。
+- `evidence-card.css`：包含 4 项新增组件样式及无障碍回退规则，严禁引入旧式高低衬线数字字体。

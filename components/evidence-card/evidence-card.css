@@ -458,3 +458,434 @@
     border-width: 2px;
   }
 }
+
+/* === ANCHOR: Append after .ft-evidence-card / .ft-table-wrap base rules === */
+
+/* 1. 典籍附注与原始卷宗折叠页（.ft-atlas-drawer） */
+.ft-evidence-card:has(+ .ft-atlas-drawer),
+.ft-table-wrap:has(+ .ft-atlas-drawer) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.ft-atlas-drawer {
+  background: var(--design-surface, #fffcf6);
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: 0 0 15px 15px;
+  box-shadow: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.ft-table-wrap + .ft-atlas-drawer {
+  border-radius: 0 0 12px 12px;
+}
+
+.ft-atlas-drawer[data-standalone="true"] {
+  border-radius: 12px;
+}
+
+.ft-atlas-drawer > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px 11px 14px;
+  background: var(--design-table-head, #f5f3ec);
+  border-left: 2px solid var(--design-copper-rule, #b57750);
+  color: var(--design-primary, #263b3a);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: none;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.ft-atlas-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ft-atlas-drawer__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ft-atlas-drawer__folio {
+  font-family: var(
+    --design-font-numeral,
+    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif
+  );
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  color: var(--design-copper-ink, #965c39);
+  white-space: nowrap;
+}
+
+.ft-atlas-drawer:not([open]) > summary .ft-atlas-drawer__folio::after {
+  content: " ▾";
+}
+
+.ft-atlas-drawer[open] > summary .ft-atlas-drawer__folio::after {
+  content: " ▴";
+}
+
+.ft-atlas-drawer__body {
+  padding: 16px 18px 18px;
+  background: var(--design-surface, #fffcf6);
+  border-top: 1px solid var(--design-row-divider, #e6e4da);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ft-atlas-drawer__note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--design-secondary, #5c6b66);
+  max-width: 65ch;
+}
+
+.ft-atlas-drawer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 18px;
+  color: var(--design-secondary, #5c6b66);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+/* 2. 三态典籍考据书签方签（.ft-atlas-pill） */
+.ft-atlas-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ft-atlas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 7px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  box-shadow: none;
+  border: 1px solid transparent;
+  border-left-width: 2.5px;
+  white-space: nowrap;
+}
+
+.ft-atlas-pill[data-state="fact"] {
+  color: var(--design-success, #25634d);
+  background: var(--design-success-bg, #edf5f0);
+  border-color: color-mix(in srgb, var(--design-success, #25634d) 28%, var(--design-divider, #dddcd2));
+  border-left-color: var(--design-success, #25634d);
+}
+
+.ft-atlas-pill[data-state="assumption"] {
+  color: var(--design-warning, #8f5b14);
+  background: var(--design-warning-bg, #fcf6ea);
+  border-color: color-mix(in srgb, var(--design-copper-rule, #b57750) 32%, var(--design-divider, #dddcd2));
+  border-left-color: var(--design-copper-rule, #b57750);
+}
+
+.ft-atlas-pill[data-state="unknown"] {
+  color: var(--design-error, #a64438);
+  background: var(--design-error-bg, #fdf3f1);
+  border-color: color-mix(in srgb, var(--design-error, #a64438) 28%, var(--design-divider, #dddcd2));
+  border-left-color: var(--design-error, #a64438);
+}
+
+/* 3. 纯 CSS Booktabs 文献/实测对照落差条（.ft-atlas-ab） */
+.ft-atlas-ab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-atlas-ab__caption {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--design-primary, #263b3a);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ft-atlas-ab__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--design-surface, #fffcf6);
+  border: 1px solid var(--design-row-divider, #e6e4da);
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.ft-atlas-ab__row[data-winner="true"] {
+  background: var(--design-stage, #fffdf7);
+  border-color: var(--design-accent, #296b68);
+}
+
+.ft-atlas-ab__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--design-primary, #263b3a);
+}
+
+.ft-atlas-ab__label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.ft-atlas-ab__val {
+  font-family: var(
+    --design-font-numeral,
+    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif
+  );
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  color: var(--design-primary, #263b3a);
+  white-space: nowrap;
+}
+
+.ft-atlas-ab__row[data-winner="true"] .ft-atlas-ab__val {
+  color: var(--design-accent-strong, #215855);
+}
+
+.ft-atlas-ab__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  background: var(--design-accent-soft, #e9f0e9);
+  color: var(--design-accent-strong, #215855);
+}
+
+.ft-atlas-ab__chip[data-tone="copper"] {
+  background: var(--design-copper-tint, #f5ece0);
+  color: var(--design-copper-ink, #965c39);
+}
+
+.ft-atlas-ab__track {
+  inline-size: 100%;
+  block-size: 6px;
+  background: var(--design-table-head, #f5f3ec);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ft-atlas-ab__fill {
+  display: block;
+  block-size: 100%;
+  inline-size: var(--ab-pct, 50%);
+  background: var(--design-stone-muted, #a8a197);
+  border-radius: 2px;
+}
+
+.ft-atlas-ab__row[data-winner="true"] .ft-atlas-ab__fill {
+  background: var(--design-accent, #296b68);
+}
+
+.ft-atlas-ab__fill[data-pct="94"] { inline-size: 94%; }
+.ft-atlas-ab__fill[data-pct="87"] { inline-size: 87%; }
+.ft-atlas-ab__fill[data-pct="72"] { inline-size: 72%; }
+.ft-atlas-ab__fill[data-pct="54"] { inline-size: 54%; }
+.ft-atlas-ab__fill[data-pct="42"] { inline-size: 42%; }
+
+/* 4. 标准修订与谱系考据演进轴（.ft-atlas-timeline） */
+.ft-atlas-timeline {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 0 0 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-atlas-timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 6px;
+  inline-size: 1px;
+  background: var(--design-copper-rule, #b57750);
+  opacity: 0.65;
+}
+
+.ft-atlas-timeline__step {
+  position: relative;
+  padding: 10px 12px;
+  background: var(--design-surface, #fffcf6);
+  border: 1px solid var(--design-row-divider, #e6e4da);
+  border-radius: 9px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ft-atlas-timeline__step::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -20px;
+  inset-block-start: 14px;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 999px;
+  background: var(--design-stone-muted, #a8a197);
+  border: 2px solid var(--design-paper, #f4f1ea);
+  box-sizing: border-box;
+}
+
+.ft-atlas-timeline__step[data-step="kill"]::before {
+  background: var(--design-stone-muted, #a8a197);
+}
+
+.ft-atlas-timeline__step[data-step="pivot"]::before {
+  background: var(--design-marker-relation, #bd865b);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.ft-atlas-timeline__step[data-step="lock"] {
+  background: var(--design-stage, #fffdf7);
+  border-color: var(--design-selected-copper, #b18a51);
+}
+
+.ft-atlas-timeline__step[data-step="lock"]::before {
+  background: var(--design-accent, #296b68);
+}
+
+.ft-atlas-timeline__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ft-atlas-timeline__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  color: var(--design-primary, #263b3a);
+}
+
+.ft-atlas-timeline__meta {
+  font-family: var(
+    --design-font-numeral,
+    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif
+  );
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  color: var(--design-copper-ink, #965c39);
+  white-space: nowrap;
+}
+
+.ft-atlas-timeline__desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--design-secondary, #5c6b66);
+}
+
+/* === ANCHOR: Update existing @media (hover: hover) and (pointer: fine) block === */
+@media (hover: hover) and (pointer: fine) {
+  .ft-atlas-drawer > summary:hover {
+    background: var(--design-hover, #edf3ed);
+    color: var(--design-accent-strong, #215855);
+  }
+
+  .ft-atlas-ab__row:hover {
+    background: var(--design-hover, #edf3ed);
+  }
+
+  .ft-atlas-timeline__step:hover {
+    border-color: var(--design-divider, #dddcd2);
+  }
+}
+
+/* === ANCHOR: Update existing :focus-visible rules === */
+.ft-atlas-drawer > summary:focus-visible {
+  outline: 3px solid var(--design-focus-ring, rgba(181, 119, 80, 0.45));
+  outline-offset: -3px;
+}
+
+/* === ANCHOR: Update existing @media (prefers-reduced-motion: reduce) block === */
+@media (prefers-reduced-motion: reduce) {
+  .ft-atlas-drawer > summary,
+  .ft-atlas-ab__row,
+  .ft-atlas-ab__fill,
+  .ft-atlas-timeline__step {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* === ANCHOR: Update existing @media (forced-colors: active) block === */
+@media (forced-colors: active) {
+  .ft-atlas-drawer,
+  .ft-atlas-drawer__body,
+  .ft-atlas-pill,
+  .ft-atlas-ab__row,
+  .ft-atlas-ab__track,
+  .ft-atlas-timeline__step {
+    border-color: CanvasText;
+  }
+
+  .ft-atlas-drawer > summary:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .ft-atlas-ab__fill {
+    background: Highlight;
+  }
+
+  .ft-atlas-timeline::before {
+    background: CanvasText;
+  }
+
+  .ft-atlas-timeline__step::before {
+    background: CanvasText;
+    border-color: Canvas;
+  }
+}

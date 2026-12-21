@@ -838,3 +838,446 @@
     border: 2px solid Highlight;
   }
 }
+
+/* ==========================================================================
+ * Spatial Studio R&D — 4 New Native Narrative Primitives
+ * Insert BEFORE the closing :focus-visible / @media (prefers-reduced-motion) /
+ * @media (forced-colors) blocks in components/spatial-panel/spatial-panel.css
+ * Zero elevation, static hover color shifts only, sans-serif lining numerals
+ * ========================================================================== */
+
+/* 1. 含氧软槽代理模型与湿实验折叠舱 (.ft-spatial-drawer) */
+.ft-halo-card:has(+ .ft-spatial-drawer),
+.ft-spatial-table-wrap:has(+ .ft-spatial-drawer) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+}
+
+.ft-spatial-drawer {
+  background: var(--design-surface, #FFFFFF);
+  border: 1px solid var(--design-border, #E5E6EB);
+  border-radius: 0 0 12px 12px;
+  box-shadow: none;
+  margin: 0;
+  overflow: hidden;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ft-spatial-drawer[data-standalone="true"] {
+  border-radius: 12px;
+}
+
+.ft-spatial-drawer > summary {
+  align-items: center;
+  background: var(--design-slot, #F8F9FA);
+  color: var(--design-ink, #1D2129);
+  cursor: pointer;
+  display: flex;
+  font-family: 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 500;
+  gap: 10px;
+  justify-content: space-between;
+  line-height: 20px;
+  list-style: none;
+  padding: 10px 14px;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ft-spatial-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ft-spatial-drawer[open] > summary {
+  background: var(--design-ice-pill, #F8F9FF);
+  border-bottom: 1px solid var(--design-border, #E5E6EB);
+}
+
+.ft-spatial-drawer__title {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ft-spatial-drawer__meta {
+  align-items: center;
+  color: var(--design-accent, #3C49DD);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 400;
+  gap: 6px;
+  line-height: 18px;
+}
+
+.ft-spatial-drawer:not([open]) > summary .ft-spatial-drawer__meta::after {
+  content: "▾";
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ft-spatial-drawer[open] > summary .ft-spatial-drawer__meta::after {
+  content: "▴";
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ft-spatial-drawer__body {
+  background: var(--design-surface, #FFFFFF);
+  box-shadow: none;
+  color: var(--design-ink-muted, #4E5969);
+  display: grid;
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 400;
+  gap: 12px;
+  line-height: 20px;
+  padding: 14px 16px;
+}
+
+.ft-spatial-drawer__grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.ft-spatial-drawer__kv {
+  background: var(--design-slot, #F8F9FA);
+  border-radius: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+}
+
+.ft-spatial-drawer__label {
+  color: var(--design-ink-muted, #4E5969);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.ft-spatial-drawer__value {
+  color: var(--design-ink, #1D2129);
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.ft-spatial-drawer__unit {
+  color: var(--design-ink-muted, #4E5969);
+  font-weight: 400;
+  margin-inline-start: 2px;
+}
+
+/* 2. 三态科研边界认知微签 (.ft-spatial-pill) */
+.ft-spatial-pill {
+  align-items: center;
+  border-radius: 6px;
+  box-shadow: none;
+  display: inline-flex;
+  font-family: 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 500;
+  gap: 5px;
+  line-height: 16px;
+  padding: 2px 8px 2px 7px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ft-spatial-pill[data-state="fact"] {
+  background: #F2FBF5;
+  border: 1px solid #D3F0DC;
+  border-left: 2.5px solid var(--design-verified, #008022);
+  color: var(--design-verified, #008022);
+}
+
+.ft-spatial-pill[data-state="assumption"] {
+  background: var(--design-warning-soft, #FFF5EB);
+  border: 1px solid #F6DBC1;
+  border-left: 2.5px solid var(--design-warning, #B54E00);
+  color: var(--design-warning, #B54E00);
+}
+
+.ft-spatial-pill[data-state="unknown"] {
+  background: var(--design-error-soft, #FFEFEE);
+  border: 1px solid #F5CECB;
+  border-left: 2.5px solid var(--design-error, #C41C13);
+  color: var(--design-error, #C41C13);
+}
+
+/* 3. 纯 CSS 科研靛蓝基线增益对比条 (.ft-spatial-ab) */
+.ft-spatial-ab {
+  display: grid;
+  gap: 10px;
+}
+
+.ft-spatial-ab__row {
+  background: var(--design-slot, #F8F9FA);
+  border: 1px solid var(--design-border, #E5E6EB);
+  border-radius: 8px;
+  box-shadow: none;
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ft-spatial-ab__row[data-winner="true"] {
+  background: var(--design-surface, #FFFFFF);
+  border-color: #BFC7F8;
+  outline: 3px solid #EAEEFF;
+  outline-offset: 0;
+}
+
+.ft-spatial-ab__head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.ft-spatial-ab__name {
+  align-items: center;
+  color: var(--design-ink, #1D2129);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 7px;
+  line-height: 20px;
+}
+
+.ft-spatial-ab__metric {
+  color: var(--design-ink, #1D2129);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'PingFang SC', sans-serif;
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.ft-spatial-ab__unit {
+  color: var(--design-ink-muted, #4E5969);
+  font-weight: 400;
+  margin-inline-start: 2px;
+}
+
+.ft-spatial-ab__badge {
+  background: #EAEEFF;
+  border-radius: 4px;
+  color: var(--design-accent, #3C49DD);
+  font-family: 'Inter', 'PingFang SC', -apple-system, system-ui, sans-serif;
+  font-size: 11px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 1px 6px;
+}
+
+.ft-spatial-ab__track {
+  background: #EBEEF3;
+  border-radius: 999px;
+  box-shadow: none;
+  height: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.ft-spatial-ab__fill {
+  background: #C9CDD4;
+  border-radius: 999px;
+  box-shadow: none;
+  height: 100%;
+  inline-size: var(--ab-pct, 50%);
+  transition: inline-size 200ms ease-out;
+}
+
+.ft-spatial-ab__row[data-winner="true"] .ft-spatial-ab__fill {
+  background: var(--design-accent, #3C49DD);
+}
+
+.ft-spatial-ab__fill[data-pct="28"] { inline-size: 28%; }
+.ft-spatial-ab__fill[data-pct="40"] { inline-size: 40%; }
+.ft-spatial-ab__fill[data-pct="52"] { inline-size: 52%; }
+.ft-spatial-ab__fill[data-pct="60"] { inline-size: 60%; }
+.ft-spatial-ab__fill[data-pct="68"] { inline-size: 68%; }
+.ft-spatial-ab__fill[data-pct="76"] { inline-size: 76%; }
+.ft-spatial-ab__fill[data-pct="84"] { inline-size: 84%; }
+.ft-spatial-ab__fill[data-pct="92"] { inline-size: 92%; }
+.ft-spatial-ab__fill[data-pct="96"] { inline-size: 96%; }
+
+/* 4. 多轮寻优与实测回填演进轴 (.ft-spatial-timeline) */
+.ft-spatial-timeline {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  position: relative;
+}
+
+.ft-spatial-timeline::before {
+  background: #E2E7FF;
+  bottom: 14px;
+  content: "";
+  left: 6px;
+  position: absolute;
+  top: 14px;
+  width: 1.5px;
+}
+
+.ft-spatial-timeline__step {
+  background: var(--design-surface, #FFFFFF);
+  border: 1px solid var(--design-border, #E5E6EB);
+  border-radius: 12px;
+  box-shadow: none;
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  position: relative;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ft-spatial-timeline__step::before {
+  background: #C9CDD4;
+  border-radius: 999px;
+  box-shadow: none;
+  content: "";
+  height: 10px;
+  left: -22.25px;
+  position: absolute;
+  top: 16px;
+  width: 10px;
+}
+
+.ft-spatial-timeline__step[data-step="kill"]::before {
+  background: #C9CDD4;
+  outline: 3px solid #F2F3F5;
+}
+
+.ft-spatial-timeline__step[data-step="pivot"]::before {
+  background: var(--design-warning, #B54E00);
+  outline: 3px solid var(--design-warning-soft, #FFF5EB);
+}
+
+.ft-spatial-timeline__step[data-step="lock"] {
+  border-color: #BFC7F8;
+}
+
+.ft-spatial-timeline__step[data-step="lock"]::before {
+  background: var(--design-accent, #3C49DD);
+  outline: 3px solid #EAEEFF;
+}
+
+.ft-spatial-timeline__head {
+  align-items: center;
+  color: var(--design-ink, #1D2129);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 8px;
+  justify-content: space-between;
+  line-height: 20px;
+}
+
+.ft-spatial-timeline__title {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ft-spatial-timeline__meta {
+  color: var(--design-ink-muted, #4E5969);
+  font-family: 'JetBrains Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.ft-spatial-timeline__desc {
+  color: var(--design-ink-muted, #4E5969);
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+}
+
+/* Hover guard — color shifts only */
+@media (hover: hover) and (pointer: fine) {
+  .ft-spatial-drawer:not([open]) > summary:hover {
+    background: var(--design-ice-pill, #F8F9FF);
+  }
+
+  .ft-spatial-ab__row:not([data-winner="true"]):hover {
+    border-color: #C9CDD4;
+  }
+
+  .ft-spatial-timeline__step:not([data-step="lock"]):hover {
+    border-color: #C9CDD4;
+  }
+}
+
+/* Focus-visible — insert/replace existing focus-visible block */
+.ft-spatial-drawer > summary:focus-visible,
+.ft-spatial-ab__row:focus-visible,
+.ft-spatial-timeline__step:focus-visible {
+  outline: 2px solid var(--design-accent, #3C49DD);
+  outline-offset: 2px;
+}
+
+/* Reduced motion — insert/replace existing prefers-reduced-motion block */
+@media (prefers-reduced-motion: reduce) {
+  .ft-spatial-drawer,
+  .ft-spatial-drawer > summary,
+  .ft-spatial-ab__row,
+  .ft-spatial-ab__fill,
+  .ft-spatial-timeline__step {
+    transition: none;
+  }
+}
+
+/* Forced colors — insert/replace existing forced-colors block */
+@media (forced-colors: active) {
+  .ft-spatial-drawer,
+  .ft-spatial-drawer[open] > summary,
+  .ft-spatial-pill,
+  .ft-spatial-ab__row,
+  .ft-spatial-timeline__step {
+    border-color: CanvasText;
+    outline-color: CanvasText;
+  }
+
+  .ft-spatial-ab__track {
+    border: 1px solid CanvasText;
+  }
+
+  .ft-spatial-ab__fill,
+  .ft-spatial-timeline__step::before {
+    background: Highlight;
+  }
+}

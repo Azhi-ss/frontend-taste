@@ -216,15 +216,15 @@ components:
 
 ## Layout
 
-宽屏采用侧栏或顶栏 + 主白卡工作区 + `312px` 浅槽检视面板布局，窄屏自动流式单列折行（`<=768px` 输入框升至 `16px` 防缩放）。对比台账固定置顶 `#f5f7fb` 基线参照行（`.ft-tonal-baseline-row`），数值列右对齐配微增量角标，未变动或空值标静音 `—`。
+宽屏采用侧栏或顶栏 + 主白卡工作区 + `312px` 浅槽检视面板布局，窄屏自动流式单列折行（`<=768px` 输入框升至 `16px` 防缩放）。对比台账固定置顶 `#f5f7fb` 基线参照行（`.ft-tonal-baseline-row`），数值列右对齐配微增量角标，未变动或空值标静音 `—`。紧跟白卡下方的 `.ft-tonal-drawer` 以 `:has(+ .ft-tonal-drawer)` 自动收平上卡底角无缝衔接；`.ft-tonal-ab` 采用纯 CSS 上标题 + 下 `6px` 轨道行排布，`.ft-tonal-timeline` 以 `1px` `#dfe4ec` 垂直基准线串联里程碑节点。
 
 ## Elevation & Depth
 
-纯白卡片统一配 `1px solid rgba(15, 23, 42, 0.075)` 光学微描边与贴地微影（`0 1px 3px rgba(15, 23, 42, 0.04)`），防止会议室投屏泛白糊成一片；内嵌浅槽（`#f8fafc`）零阴影，并通过 `[data-surface]` 上下文级联自动翻转内部输入框底色（白卡上 `#f8fafc`，浅槽内 `#ffffff`）。
+纯白卡片统一配 `1px solid rgba(15, 23, 42, 0.075)` 光学微描边与贴地微影（`0 1px 3px rgba(15, 23, 42, 0.04)`），防止会议室投屏泛白糊成一片；内嵌浅槽（`#f8fafc`）零阴影，并通过 `[data-surface]` 上下文级联自动翻转内部输入框底色（白卡上 `#f8fafc`，浅槽内 `#ffffff`）。折叠证据抽屉展开体 `.ft-tonal-drawer__body`、三态认知微签 `.ft-tonal-pill` 与演进轴节点 `.ft-tonal-timeline__step` 均坚持零阴影纯面层表达。
 
 ## Shapes
 
-采用干练的工程同心递减圆角：主面板 `12px` → KPI 卡/炭黑终端/内槽 `9px` → 按钮/输入框/分段外轨 `8px` → 分段内滑块 `6px` → 代码与状态微签 `5px`。
+采用干练的工程同心递减圆角：主面板 `12px` → KPI 卡/炭黑终端/内槽/独立抽屉 `[data-standalone="true"]` `9px` → 按钮/输入框/分段外轨/演进轴节点 `8px` → 分段内滑块/对比条轨道 `6px` → 代码、三态认知微签（左脊 `2.5px`）与状态微签 `5px`。
 
 ## Motion & Micro-interaction
 
@@ -239,6 +239,10 @@ components:
 ## Components
 
 - **精修白卡与汇报台账套件**（参考实现：`components/tonal-panel/`）— 覆盖 `1px` 光学微描边白卡、`[data-surface]` 变量级联、KPI 淡彩 SVG 图标座 + 等比 Sparkline + `4px` 进度轨、`5%` `#18181b` 炭黑遥测终端窗与置顶基线对比表。
+- **精密校准折叠硬证据抽屉**（`.ft-tonal-drawer`）— 无缝附着主卡下方或 `data-standalone="true"` 独立放置，`#f8fafc` 槽头配 `SF Mono` 等宽规格签与 `[open]` 状态指示符，展开 `#ffffff` 零阴影证据明细。
+- **三态光学左脊认知微签**（`.ft-tonal-pill[data-state="fact|assumption|unknown"]`）— `5px` 圆角、`1px` 细边加 `2.5px` 校准色脊，区分实测事实、前置假设与待测盲区。
+- **纯 CSS A/B 基线收益对比条**（`.ft-tonal-ab`）— 零 JS 与零内联样式，支持 `--ab-pct` 与 `[data-pct]` 属性档位驱动 `6px` 轨道填充，胜出行配 `#0071e3` 光学细边与增益微签。
+- **交付里程碑与消融定盘演进轴**（`.ft-tonal-timeline`）— `1px` `#dfe4ec` 垂直光学基准线与 `9px` 三态校准圆点（`kill` / `pivot` / `lock`），结构化沉淀剪枝、重标定与定盘决策。
 
 ## Do's and Don'ts
 
