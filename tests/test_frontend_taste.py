@@ -487,6 +487,8 @@ class ComponentTests(unittest.TestCase):
         self.assertNotIn('Arial Rounded MT Bold', comic_panel_css)
         self.assertIn('translate(1px, 1px)', comic_panel_css)
         self.assertIn('.ft-comic-narrator', comic_panel_css)
+        self.assertIn('.ft-comic-frame[data-hatch="true"]::after', comic_panel_css)
+        self.assertIn('z-index: -2', comic_panel_css)
         self.assertIn('.ft-comic-unit', comic_panel_css)
 
         tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')

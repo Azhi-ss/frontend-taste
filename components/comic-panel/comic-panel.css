@@ -96,47 +96,69 @@
   color: var(--design-text-primary, #1f1a24);
 }
 
-/* Hergé Outer-Round / Inner-Crisp Graphic-Novel Frame + Pinned Top-Left Narrator Strip */
+/* Hergé Outer-Round / Inner-Crisp Graphic-Novel Frame + In-Flow Pinned Narrator Strip */
 .ft-comic-frame {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  padding: 36px 16px 16px;
+  padding: 16px;
   border: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
   border-radius: var(--design-radius-frame, 6px);
   background: var(--design-raised, #ffffff);
 }
 
-/* Spider-Verse 45-degree Fountain-Pen Hatch Shadow Bed (strictly on hero/winning frames) */
+.ft-comic-frame[data-hatch="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Spider-Verse 45-degree Fountain-Pen Hatch Shadow Bed (z-index: -2 behind ::after opaque card face) */
 .ft-comic-frame[data-hatch="true"]::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 5px -6px -6px 5px;
+  z-index: -2;
+  inset: 4px -7px -7px 4px;
   border: 1.25px solid var(--_panel-ink);
   border-radius: var(--design-radius-frame, 6px);
   background: repeating-linear-gradient(
     -45deg,
-    var(--_panel-ink) 0 1.6px,
-    var(--_panel-oat) 1.6px 5.2px
+    var(--_panel-ink) 0 1.5px,
+    var(--_panel-oat) 1.5px 5px
   );
   pointer-events: none;
 }
 
-.ft-comic-narrator {
+/* Opaque White Card Plate (z-index: -1): prevents isolation:isolate from painting ::before over white fill */
+.ft-comic-frame[data-hatch="true"]::after {
+  content: "";
   position: absolute;
-  inset-block-start: -1px;
-  inset-inline-start: -1px;
-  padding: 3px 11px;
-  border-inline-end: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
-  border-block-end: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
-  border-start-start-radius: calc(var(--design-radius-frame, 6px) - 1px);
+  z-index: -1;
+  inset: calc(-1 * var(--design-line-frame, 1.75px));
+  border: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
+  border-radius: var(--design-radius-frame, 6px);
+  background: var(--design-raised, #ffffff);
+  pointer-events: none;
+}
+
+/* In-flow top-left flush narrator strip: never collides with title even when wrapping on narrow 4-col cards */
+.ft-comic-narrator {
+  position: relative;
+  z-index: 1;
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: calc(100% + 18px);
+  margin-block-start: calc(-16px - var(--design-line-frame, 1.75px));
+  margin-inline-start: calc(-16px - var(--design-line-frame, 1.75px));
+  margin-block-end: 12px;
+  padding: 4px 11px;
+  border: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
+  border-start-start-radius: var(--design-radius-frame, 6px);
   border-end-end-radius: 4px;
   background: var(--_panel-oat);
   color: var(--_panel-ink);
   font-size: 11px;
   font-weight: 800;
-  line-height: 18px;
+  line-height: 1.45;
 }
 
 .ft-comic-frame[data-hatch="true"] .ft-comic-narrator {
