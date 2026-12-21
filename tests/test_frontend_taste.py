@@ -20,7 +20,7 @@ def load_module(name, relative):
 
 
 inject = load_module('frontend_taste_inject', 'skills/frontend-taste-inject/scripts/inject.py')
-publish = load_module('frontend_taste_publish', 'skills/frontend-taste-publish/scripts/publish.py')
+publish = load_module('frontend_taste_publish', 'scripts/publish.py')
 
 VALID_STYLE = '''---
 version: "alpha"
@@ -604,16 +604,19 @@ class PackagingTests(unittest.TestCase):
             'https://github.com/other/repository.git', 'Azhi-ss/frontend-taste'))
 
     def test_skill_names_and_scripts_exist(self):
-        for name in ('frontend-taste-inject', 'frontend-taste-publish'):
-            skill_dir = ROOT / 'skills' / name
-            text = (skill_dir / 'SKILL.md').read_text(encoding='utf-8')
-            self.assertTrue(text.startswith('---\nname: ' + name + '\n'))
-            self.assertIn('description:', text.split('---', 2)[1])
-            self.assertTrue(any((skill_dir / 'scripts').glob('*.py')))
-        inject_skill = (ROOT / 'skills' / 'frontend-taste-inject' / 'SKILL.md').read_text(encoding='utf-8')
-        self.assertLessEqual(len(inject_skill.encode('utf-8')), 4200)
-        self.assertIn('spatial-studio', inject_skill)
-        self.assertIn('--write-design-md', inject_skill)
+        self.assertTrue((ROOT / 'scripts' / 'publish.py').is_file())
+        self.assertFalse((ROOT / 'skills' / 'frontend-taste-publish').exists())
+        skill_dirs = [p.name for p in (ROOT / 'skills').iterdir() if p.is_dir()]
+        self.assertEqual(skill_dirs, ['frontend-taste-inject'])
+        skill_dir = ROOT / 'skills' / 'frontend-taste-inject'
+        text = (skill_dir / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertTrue(text.startswith('---\nname: frontend-taste-inject\n'))
+        self.assertIn('description:', text.split('---', 2)[1])
+        self.assertTrue((skill_dir / 'scripts' / 'inject.py').is_file())
+        self.assertLessEqual(len(text.encode('utf-8')), 4600)
+        self.assertIn('spatial-studio', text)
+        self.assertIn('--write-design-md', text)
+        self.assertIn('scripts/publish.py', text)
 
 
 if __name__ == '__main__':

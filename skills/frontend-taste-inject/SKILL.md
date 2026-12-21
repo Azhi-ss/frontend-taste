@@ -1,6 +1,6 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (cinema-grade warm mineral gouache, kiss-cut stickers & clear-line narrator comic frames), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — or emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, frontend, web pages, components, or dashboards.
+description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (cinema-grade warm mineral gouache, kiss-cut stickers & clear-line narrator comic frames), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, or distill refined taste back into the local frontend-taste repo when explicitly requested.
 ---
 # Frontend Taste Inject
 
@@ -18,7 +18,7 @@ description: Load the user's personal frontend aesthetic taste and choose among 
 
    | 主题参数 | 适用主场 | 配套按需组件 |
    | --- | --- | --- |
-   | 默认（`comic`） | 个人效率小工具、对话/灵感流、任务闯关、硬核机制互动科普游乐场 | `comic-panel`、`bubble` |
+   | 默认（`comic`） | 机制科普白板、个人效率小工具、对话/灵感流、任务闯关 | `comic-panel`、`bubble` |
    | `--theme clean`（`cupertino-tonal`） | FDE 交付阶段汇报、高管评审投屏、分步定盘看板、消融实验定量大榜 | `tonal-panel` |
    | `--theme atlas`（`scholarly-atlas`） | 知识图谱、本体树与多支谱系血缘、标准/文献/台账逐条引注慢读 | `tree-card`、`evidence-card` |
    | `--theme studio`（`spatial-studio`） | AI4S 与工程研发日常空间、约束指令舱、多方案筛选重排与实测核对 | `spatial-panel` |
@@ -42,3 +42,5 @@ description: Load the user's personal frontend aesthetic taste and choose among 
    ```
 
 4. **落代码前自检**：严格遵循 `DESIGN.md` 中的 YAML 令牌（`colors` / `typography` / `rounded` / `spacing` / `motion` / `components`）、无衬线等高数字（`lining-nums tabular-nums` + `400` 轻字单位）与 `Do's and Don'ts`，不混入未选主题特征或自证规则横幅。
+
+5. **审美回流归档（仅当用户明确要求“把这个风格/组件存回审美库”时执行）**：先彻底剥离具体项目名、客户名与私有数据，更新本机 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}` 内对应规范、令牌或静态组件样张，再运行 `python3 "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/scripts/publish.py" check` 与 `unittest` 校验通过后提交。

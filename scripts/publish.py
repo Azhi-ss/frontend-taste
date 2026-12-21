@@ -413,10 +413,9 @@ def status_paths(status):
 
 ALLOWED_REPO_FILES = {
     'DESIGN.md', 'README.md', 'components/README.md', 'themes/README.md',
+    'scripts/publish.py',
     'skills/frontend-taste-inject/SKILL.md',
     'skills/frontend-taste-inject/scripts/inject.py',
-    'skills/frontend-taste-publish/SKILL.md',
-    'skills/frontend-taste-publish/scripts/publish.py',
     'tests/test_frontend_taste.py',
 }
 
@@ -625,9 +624,9 @@ def default_repo_dir():
     configured = os.environ.get('FRONTEND_TASTE_DIR')
     if configured:
         return Path(configured)
-    bundled_root = Path(__file__).resolve().parents[3]
-    if (bundled_root / '.git').exists() and (bundled_root / 'DESIGN.md').is_file():
-        return bundled_root
+    for parent in Path(__file__).resolve().parents:
+        if (parent / '.git').exists() and (parent / 'DESIGN.md').is_file():
+            return parent
     return Path.home() / 'Projects' / 'frontend-taste'
 
 
