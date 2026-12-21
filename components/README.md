@@ -7,7 +7,7 @@
 | 模块 | 主题 | 职责 | 参考实现 |
 | --- | --- | --- | --- |
 | [Bubble](bubble/) | `comic` | 实墨发言人铭牌、原生矢量硬阴影、CSS 边框尖尾与单黄防撞局部竖标对话气泡 | [CSS](bubble/bubble.css) · [HTML](bubble/bubble.html) |
-| [Comic Panel](comic-panel/) | `comic` | 双层画册落影、2.5px 白边模切贴纸、贴顶旁白清线分镜格、燕麦 `#fbe28a` Tab 与等高数字表 | [CSS](comic-panel/comic-panel.css) · [HTML](comic-panel/comic-panel.html) |
+| [Comic Panel](comic-panel/) | `comic` | 双层书页画板、白边贴纸、清线分镜格、电影票根折叠抽屉、三态书签徽章、收益落差条与演进轴 | [CSS](comic-panel/comic-panel.css) · [HTML](comic-panel/comic-panel.html) |
 | [Tonal Panel](tonal-panel/) | `cupertino-tonal` | `1px` 光学微描边白卡、`[data-surface]` 级联、KPI 微锚点、`5%` 炭黑终端与置顶基线表 | [CSS](tonal-panel/tonal-panel.css) · [HTML](tonal-panel/tonal-panel.html) |
 | [Tree Card](tree-card/) | `scholarly-atlas` | 四形正交微标、跨界端口、多支汇合谱系边、无衬线等高数字与书刊底线 Tab | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
 | [Evidence Card](evidence-card/) | `scholarly-atlas` | 中文学科刊头、单色松烟墨 KPI、多源出处签、透明底左铜线引注与三列核验表 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |

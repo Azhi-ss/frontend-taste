@@ -1,4 +1,4 @@
-/* Comic Panel · Cinema Warm Gouache, Double-Sheet Album Shadow, Kiss-Cut Sticker & Clear-Line Narrator Frames */
+/* Comic Panel · Cinema Warm Gouache, Double-Sheet Album Shadow, Kiss-Cut Sticker, Clear-Line Frames, Ticket-Stub Drawer & Narrative Primitives */
 .ft-comic-panel {
   --_panel-ink: var(--design-ink, #1f1a24);
   --_panel-oat: var(--design-subtle, #f4ebdc);
@@ -67,7 +67,7 @@
   line-height: 22px;
 }
 
-/* Annie Atkins Kiss-Cut Die-Cut Vinyl Sticker: 2.5px ivory vinyl rim + 1.75px outer ink cut-line + 3px shadow */
+/* Annie Atkins Kiss-Cut Die-Cut Vinyl Sticker: 2.5px ivory vinyl rim + 1.75px outer ink cut-line + 3px shadow (max 1 per panel) */
 .ft-comic-sticker {
   display: inline-flex;
   align-items: center;
@@ -94,6 +94,44 @@
 .ft-comic-sticker[data-tone="mint"] {
   background: var(--design-mint, #52b788);
   color: var(--design-text-primary, #1f1a24);
+}
+
+/* Three-State Semantic Status Pill: Upright, Zero-Shadow, Left-Bookmark Spine + Clear-Line Ink Rim */
+.ft-comic-pill {
+  --_pill-ink: var(--design-ink, #1f1a24);
+  --_pill-spine: var(--design-ink, #1f1a24);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  inline-size: fit-content;
+  padding: 3px 10px;
+  border: 1.25px solid var(--_pill-ink);
+  border-inline-start: 3.5px solid var(--_pill-spine);
+  border-radius: var(--design-radius-xs, 4px);
+  background: var(--design-subtle, #f4ebdc);
+  color: var(--_pill-ink);
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ft-comic-pill[data-state="fact"] {
+  --_pill-spine: var(--design-success, #165239);
+  background: var(--design-success-bg, #d9efe3);
+  color: var(--design-success, #165239);
+}
+
+.ft-comic-pill[data-state="assumption"] {
+  --_pill-spine: var(--design-warning, #7a4600);
+  background: var(--design-warning-bg, #fdecc2);
+  color: var(--design-warning, #7a4600);
+}
+
+.ft-comic-pill[data-state="unknown"] {
+  --_pill-spine: var(--design-error, #a62c1e);
+  background: var(--design-error-bg, #fdede9);
+  color: var(--design-error, #a62c1e);
 }
 
 /* Hergé Outer-Round / Inner-Crisp Graphic-Novel Frame + In-Flow Pinned Narrator Strip */
@@ -173,6 +211,251 @@
   border-radius: var(--design-radius-frame, 6px);
   background: var(--design-raised, #ffffff);
   box-shadow: none;
+}
+
+/* Annie Atkins Perforated Ticket-Stub Hard-Evidence Drawer (<details class="ft-comic-drawer">) */
+.ft-comic-frame:not([data-hatch="true"]):has(+ .ft-comic-drawer),
+.ft-comic-zone:has(+ .ft-comic-drawer) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-block-end: 0;
+  margin-block-end: 0;
+}
+
+.ft-comic-drawer {
+  --_drawer-ink: var(--design-ink, #1f1a24);
+  --_drawer-cutout: var(--design-drawer-cutout, var(--design-surface, #fffdf8));
+  position: relative;
+  box-sizing: border-box;
+  border: var(--design-line-frame, 1.75px) solid var(--_drawer-ink);
+  border-block-start: 1.5px dashed #b9ac96;
+  border-radius: 0 0 var(--design-radius-frame, 6px) var(--design-radius-frame, 6px);
+  background: #faf4e8;
+  box-shadow: none;
+}
+
+.ft-comic-drawer[data-standalone="true"] {
+  border-block-start: var(--design-line-frame, 1.75px) solid var(--_drawer-ink);
+  border-radius: var(--design-radius-frame, 6px);
+}
+
+/* Left & Right Cinema Ticket Punch Notches */
+.ft-comic-drawer:not([data-standalone="true"])::before,
+.ft-comic-drawer:not([data-standalone="true"])::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -6px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--_drawer-cutout);
+  border: var(--design-line-frame, 1.75px) solid var(--_drawer-ink);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ft-comic-drawer:not([data-standalone="true"])::before {
+  inset-inline-start: -6px;
+  clip-path: inset(0 0 0 5px);
+}
+
+.ft-comic-drawer:not([data-standalone="true"])::after {
+  inset-inline-end: -6px;
+  clip-path: inset(0 5px 0 0);
+}
+
+.ft-comic-drawer > summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  color: var(--_drawer-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--design-motion-fast, 120ms) ease;
+}
+
+.ft-comic-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ft-comic-drawer > summary:hover {
+    background: #f2e8d5;
+  }
+}
+
+.ft-comic-drawer__stub {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--_drawer-ink);
+  border-radius: var(--design-radius-xs, 4px);
+  background: var(--design-surface, #fffdf8);
+  font-family: var(--design-font-mono, SFMono-Regular, Cascadia Code, Consolas, monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ft-comic-drawer[open] .ft-comic-drawer__stub::after {
+  content: "▲";
+  font-size: 9.5px;
+}
+
+.ft-comic-drawer:not([open]) .ft-comic-drawer__stub::after {
+  content: "▼";
+  font-size: 9.5px;
+}
+
+.ft-comic-drawer__body {
+  padding: 12px 14px;
+  border-block-start: 1px solid var(--_panel-divider, #e4d9c8);
+  border-radius: 0 0 calc(var(--design-radius-frame, 6px) - 1.5px) calc(var(--design-radius-frame, 6px) - 1.5px);
+  background: var(--design-raised, #ffffff);
+  font-size: 12.5px;
+}
+
+/* Pure-CSS A/B Metric Delta Comparison Bar (.ft-comic-delta) */
+.ft-comic-delta {
+  display: grid;
+  gap: 10px;
+}
+
+.ft-comic-delta__row {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--_panel-divider, #e4d9c8);
+  border-radius: var(--design-radius-frame, 6px);
+  background: var(--design-raised, #ffffff);
+}
+
+.ft-comic-delta__row[data-winner="true"] {
+  border: 1.5px solid var(--_panel-ink, #1f1a24);
+}
+
+.ft-comic-delta__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-comic-delta__chip {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: var(--design-radius-xs, 4px);
+  background: var(--_panel-ink, #1f1a24);
+  color: var(--design-highlight, #f6c445);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-comic-delta__track {
+  block-size: 10px;
+  border: 1px solid #dfd3be;
+  border-radius: var(--design-radius-xs, 4px);
+  background: var(--_panel-oat, #f4ebdc);
+  overflow: hidden;
+}
+
+.ft-comic-delta__fill {
+  inline-size: var(--delta-pct, 50%);
+  block-size: 100%;
+  border-inline-end: 1.5px solid var(--_panel-ink, #1f1a24);
+  background: #b8ae9e;
+}
+
+.ft-comic-delta__row[data-winner="true"] .ft-comic-delta__fill {
+  background: var(--design-highlight, #f6c445);
+}
+
+/* Research Pivot & Kill/Lock Evolution Timeline (.ft-comic-timeline) */
+.ft-comic-timeline {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-inline-start: 20px;
+}
+
+.ft-comic-timeline::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  inset-block: 8px;
+  inline-size: 2px;
+  background: var(--_panel-ink, #1f1a24);
+}
+
+.ft-comic-timeline__step {
+  position: relative;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--_panel-divider, #e4d9c8);
+  border-radius: var(--design-radius-frame, 6px);
+  background: var(--design-raised, #ffffff);
+  font-size: 12.5px;
+}
+
+.ft-comic-timeline__step::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -20px;
+  inset-block-start: 11px;
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--_panel-ink, #1f1a24);
+  border-radius: 999px;
+  background: var(--design-raised, #ffffff);
+}
+
+.ft-comic-timeline__step[data-step="kill"]::before {
+  background: #cfc6b6;
+}
+
+.ft-comic-timeline__step[data-step="pivot"]::before {
+  background: var(--design-playful, #ee7863);
+}
+
+.ft-comic-timeline__step[data-step="lock"] {
+  border: 1.5px solid var(--_panel-ink, #1f1a24);
+  background: var(--design-surface, #fffdf8);
+}
+
+.ft-comic-timeline__step[data-step="lock"]::before {
+  background: var(--design-highlight, #f6c445);
+}
+
+.ft-comic-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.ft-comic-timeline__meta {
+  color: var(--design-text-tertiary, #685e6b);
+  font-family: var(--design-font-mono, SFMono-Regular, Cascadia Code, Consolas, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Anchor-Preserving Press Physics: translate(x,y) + shadowOffset(x,y) === constant base */
@@ -331,7 +614,8 @@
 /* Orthogonal Ultramarine Cobalt Focus Ring */
 .ft-comic-btn:focus-visible,
 .ft-comic-tab:focus-visible,
-.ft-comic-input:focus-visible {
+.ft-comic-input:focus-visible,
+.ft-comic-drawer > summary:focus-visible {
   outline: 2px solid var(--design-focus-ring, #2b4c9b);
   outline-offset: 2px;
 }
@@ -418,7 +702,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ft-comic-btn,
-  .ft-comic-tab {
+  .ft-comic-tab,
+  .ft-comic-drawer > summary {
     transition: none;
   }
 }
@@ -428,6 +713,10 @@
   .ft-comic-frame,
   .ft-comic-zone,
   .ft-comic-sticker,
+  .ft-comic-pill,
+  .ft-comic-drawer,
+  .ft-comic-delta__row,
+  .ft-comic-timeline__step,
   .ft-comic-btn,
   .ft-comic-tabs,
   .ft-comic-input,
@@ -436,7 +725,14 @@
     outline-color: CanvasText;
     box-shadow: none;
   }
-  .ft-comic-frame[data-hatch="true"]::before {
+  .ft-comic-frame[data-hatch="true"] {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .ft-comic-frame[data-hatch="true"]::before,
+  .ft-comic-frame[data-hatch="true"]::after,
+  .ft-comic-drawer::before,
+  .ft-comic-drawer::after {
     display: none;
   }
   .ft-comic-tab[aria-selected="true"],
