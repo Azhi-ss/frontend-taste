@@ -100,9 +100,14 @@ class CanonicalStyleTests(unittest.TestCase):
             'cupertino-tonal',
             'scholarly-atlas',
             'spatial-studio',
-            'divider: "#dfd8ec"',
+            'canvas: "#fdf3e1"',
+            'highlight: "#f6c445"',
+            'playful: "#ee7863"',
+            'pop-crimson: "#c4284b"',
+            'divider: "#e4d9c8"',
             "'lnum' 1, 'tnum' 1",
             'lining-nums tabular-nums',
+            'Kiss-Cut',
             '## Overview',
             '## Colors',
             '## Typography',
@@ -111,9 +116,12 @@ class CanonicalStyleTests(unittest.TestCase):
             '`@components/comic-panel/comic-panel.html`',
         ):
             self.assertIn(expected, text)
+        self.assertNotIn('#f5edff', text)
+        self.assertNotIn("fontFamily: \"ui-rounded, 'Arial Rounded MT Bold'", text)
         self.assertLessEqual(len(text.encode('utf-8')), 11500)
         comic_tokens = (ROOT / 'tokens' / 'comic.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(comic_tokens, 'tokens/comic.dtcg.json'), comic_tokens)
+        self.assertNotIn('Arial Rounded MT Bold', json.loads(comic_tokens)['typography']['fontFamily']['sans']['$value'])
 
     def test_scholarly_atlas_theme_and_dtcg_tokens_are_valid(self):
         atlas_path = ROOT / 'themes' / 'scholarly-atlas.md'
@@ -296,7 +304,7 @@ class InjectTests(unittest.TestCase):
             project_dir = Path(directory) / 'my-new-app'
             project_dir.mkdir()
             for theme_key, expected_token in (
-                ('comic', '#ffd166'),
+                ('comic', '#f6c445'),
                 ('clean', '#0071e3'),
                 ('atlas', '#296b68'),
                 ('studio', '#3C49DD'),
@@ -472,9 +480,13 @@ class ComponentTests(unittest.TestCase):
             ])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
         self.assertNotIn('filter: drop-shadow', bubble_css)
+        self.assertNotIn('Arial Rounded MT Bold', bubble_css)
+        self.assertIn('.ft-bubble__speaker', bubble_css)
 
         comic_panel_css = (ROOT / 'components' / 'comic-panel' / 'comic-panel.css').read_text(encoding='utf-8')
+        self.assertNotIn('Arial Rounded MT Bold', comic_panel_css)
         self.assertIn('translate(1px, 1px)', comic_panel_css)
+        self.assertIn('.ft-comic-narrator', comic_panel_css)
         self.assertIn('.ft-comic-unit', comic_panel_css)
 
         tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')

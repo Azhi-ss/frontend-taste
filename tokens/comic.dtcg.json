@@ -1,67 +1,74 @@
 {
-  "$description": "Comic v3.0 (frontend-taste v3.0) W3C DTCG 2025.10 Design Tokens — Playful Flat-Ink Comic with Lining Tabular Data Convergence",
+  "$description": "Comic v3.1 Masterwork Edition (frontend-taste) W3C DTCG 2025.10 Design Tokens — Cinema Warm Mineral Gouache, Kiss-Cut Stickers, Clear-Line Narrator Frames & Lining Tabular Numerals",
   "color": {
     "surface": {
-      "canvas": { "$type": "color", "$value": "#fff5df", "$description": "Warm cream paper base canvas (halftone dots applied strictly here)" },
-      "panel": { "$type": "color", "$value": "#fffdf7", "$description": "Clean warm-white reading and panel surface" },
-      "raised": { "$type": "color", "$value": "#ffffff", "$description": "Crisp white input, secondary button, and inner table surface" },
-      "subtle": { "$type": "color", "$value": "#f5edff", "$description": "Soft lavender alternating section and accent bubble fill" },
-      "selected": { "$type": "color", "$value": "#ffe998", "$description": "Active segmented tab and selected item fill (pair strictly with #29243d ink)" },
-      "highlight": { "$type": "color", "$value": "#ffd166", "$description": "Single primary CTA solid fill per viewport or 4px local marker bar (10.56:1 with #29243d)" },
-      "highlightHover": { "$type": "color", "$value": "#ffc642", "$description": "Primary CTA hover fill" },
-      "hover": { "$type": "color", "$value": "#dff5ff", "$description": "Secondary button and interactive row hover sky tint" }
+      "canvas": { "$type": "color", "$value": "#fdf3e1", "$description": "French Dispatch warm parchment base canvas (4.5% subtle sepia-ink grain strictly on outer margin)" },
+      "panel": { "$type": "color", "$value": "#fffdf8", "$description": "Warm ivory comic album sheet surface" },
+      "raised": { "$type": "color", "$value": "#ffffff", "$description": "Crisp white inner reading card, table, input, and kiss-cut sticker vinyl rim" },
+      "subtle": { "$type": "color", "$value": "#f4ebdc", "$description": "Warm linen oat for segmented tab trays, narrator strips, and secondary zones (zero digital lavender)" },
+      "selected": { "$type": "color", "$value": "#fbe28a", "$description": "Active segmented tab soft honey-ochre fill (pair strictly with #1f1a24 ink)" },
+      "highlight": { "$type": "color", "$value": "#f6c445", "$description": "Marigold gold for single Primary CTA per viewport, hero narrator strip, or 4px local marker bar (11.5:1 with #1f1a24)" },
+      "highlightHover": { "$type": "color", "$value": "#edb830", "$description": "Primary CTA pressed marigold hover fill" },
+      "hover": { "$type": "color", "$value": "#f9f1e2", "$description": "Warm vellum hover tint for table rows and secondary controls" }
     },
     "ink": {
-      "primary": { "$type": "color", "$value": "#29243d", "$description": "Deep violet comic ink for primary text, outlines, and hard shadows (13.48:1 AAA)" },
-      "secondary": { "$type": "color", "$value": "#514a6b", "$description": "Muted violet secondary reading ink (6.92:1 AA+)" },
-      "tertiary": { "$type": "color", "$value": "#6c6482", "$description": "Metadata, light 400-weight physical units, and caption ink (4.88:1 AA)" },
-      "disabled": { "$type": "color", "$value": "#998faa", "$description": "Disabled, placeholder, and quiet unchanged em-dash (—) ink" },
-      "onAccent": { "$type": "color", "$value": "#ffffff", "$description": "White foreground strictly for solid #6c5ce7 accent fills (4.86:1 AA)" }
+      "primary": { "$type": "color", "$value": "#1f1a24", "$description": "Walnut-sumi fountain-pen ink for primary text, comic frames, speaker pills, and hard shadows (16.2:1 AAA)" },
+      "secondary": { "$type": "color", "$value": "#4e4652", "$description": "Warm charcoal-umber secondary reading ink (8.6:1 AAA)" },
+      "tertiary": { "$type": "color", "$value": "#685e6b", "$description": "Metadata, light 400-weight physical units, and caption ink (6.1:1 AA+)" },
+      "disabled": { "$type": "color", "$value": "#968c99", "$description": "Disabled, placeholder, and quiet unchanged em-dash (—) ink" },
+      "onAccent": { "$type": "color", "$value": "#ffffff", "$description": "Pure white foreground strictly for solid #2b4c9b cobalt and #c4284b pop-crimson fills" }
     },
     "border": {
-      "ink": { "$type": "color", "$value": "#29243d", "$description": "Outer 2px panel and 1.5px interactive control ink stroke" },
-      "divider": { "$type": "color", "$value": "#dfd8ec", "$description": "Inner 1px low-noise divider and table perimeter border (zero shadow)" },
-      "focusRing": { "$type": "color", "$value": "#6c5ce7", "$description": "2px orthogonal focus-visible outline with 2px offset" }
+      "ink": { "$type": "color", "$value": "#1f1a24", "$description": "Outer 2px album sheet, 1.75px comic frame/bubble, and 1.5px interactive control ink stroke" },
+      "kissCut": { "$type": "color", "$value": "#fffdf8", "$description": "2.5px inner vinyl kiss-cut rim on die-cut stickers" },
+      "divider": { "$type": "color", "$value": "#e4d9c8", "$description": "Inner 1px warm stone-oat hairline divider and table rule" },
+      "focusRing": { "$type": "color", "$value": "#2b4c9b", "$description": "2px orthogonal ultramarine cobalt focus-visible outline with 2px offset" }
     },
     "brand": {
-      "accent": { "$type": "color", "$value": "#6c5ce7", "$description": "Electric violet brand accent and halftone dot ink" },
-      "accentHover": { "$type": "color", "$value": "#5b4bd6", "$description": "Electric violet hover fill" },
-      "playful": { "$type": "color", "$value": "#ff8fa3", "$description": "Sakura pink sticker badge fill (7.18:1 with #29243d ink)" },
-      "mint": { "$type": "color", "$value": "#2ec4a0", "$description": "Mint accent fill (6.74:1 with #29243d ink)" }
+      "accent": { "$type": "color", "$value": "#2b4c9b", "$description": "French ultramarine cobalt ink for secondary accent controls (8.3:1 AA+)" },
+      "accentHover": { "$type": "color", "$value": "#223d7e", "$description": "Ultramarine cobalt hover fill" },
+      "playful": { "$type": "color", "$value": "#ee7863", "$description": "Mendl's terracotta-coral gouache for kiss-cut die-cut stickers (5.96:1 with #1f1a24)" },
+      "popCrimson": { "$type": "color", "$value": "#c4284b", "$description": "Risograph pop crimson stamp fill (5.61:1 with #ffffff)" },
+      "mint": { "$type": "color", "$value": "#52b788", "$description": "Celadon-pistachio gouache sticker fill (7.1:1 with #1f1a24)" }
     },
     "status": {
-      "successText": { "$type": "color", "$value": "#087f5b" },
-      "successBg": { "$type": "color", "$value": "#c9f6df" },
-      "warningText": { "$type": "color", "$value": "#8a5300" },
-      "warningBg": { "$type": "color", "$value": "#fff0b8" },
-      "errorText": { "$type": "color", "$value": "#bc365f" },
-      "errorBg": { "$type": "color", "$value": "#ffe1ec" }
+      "successText": { "$type": "color", "$value": "#165239" },
+      "successBg": { "$type": "color", "$value": "#d9efe3" },
+      "warningText": { "$type": "color", "$value": "#7a4600" },
+      "warningBg": { "$type": "color", "$value": "#fdecc2" },
+      "errorText": { "$type": "color", "$value": "#a62c1e" },
+      "errorBg": { "$type": "color", "$value": "#fdede9" }
     }
   },
   "typography": {
     "fontFamily": {
-      "sans": { "$type": "fontFamily", "$value": ["ui-rounded", "Arial Rounded MT Bold", "PingFang SC", "Microsoft YaHei", "system-ui", "sans-serif"] },
+      "sans": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "system-ui", "sans-serif"], "$description": "Clean modern geometric/humanist sans stack without Arial Rounded MT Bold body hijack" },
+      "display": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "system-ui", "sans-serif"] },
       "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "system-ui", "sans-serif"], "$description": "Full-height lining-nums tabular-nums sans stack for quantitative tables (zero oldstyle-nums)" },
       "mono": { "$type": "fontFamily", "$value": ["SFMono-Regular", "Cascadia Code", "Consolas", "monospace"] }
     }
   },
   "dimension": {
     "radius": {
-      "xs": { "$type": "dimension", "$value": "6px" },
-      "control": { "$type": "dimension", "$value": "10px" },
-      "inner": { "$type": "dimension", "$value": "12px" },
-      "panel": { "$type": "dimension", "$value": "18px" },
+      "xs": { "$type": "dimension", "$value": "4px" },
+      "frame": { "$type": "dimension", "$value": "6px" },
+      "control": { "$type": "dimension", "$value": "8px" },
+      "bubble": { "$type": "dimension", "$value": "14px" },
+      "panel": { "$type": "dimension", "$value": "16px" },
       "pill": { "$type": "dimension", "$value": "999px" }
     },
     "lineWidth": {
       "divider": { "$type": "dimension", "$value": "1px" },
       "control": { "$type": "dimension", "$value": "1.5px" },
-      "panel": { "$type": "dimension", "$value": "2px" }
+      "frame": { "$type": "dimension", "$value": "1.75px" },
+      "panel": { "$type": "dimension", "$value": "2px" },
+      "kissCut": { "$type": "dimension", "$value": "2.5px" }
     },
     "shadowOffset": {
       "control": { "$type": "dimension", "$value": "2px", "$description": "Anchor-preserving press invariant: translate + shadowOffset = 2px" },
+      "primaryCta": { "$type": "dimension", "$value": "3px" },
       "controlHover": { "$type": "dimension", "$value": "1px" },
-      "panel": { "$type": "dimension", "$value": "6px" }
+      "panel": { "$type": "dimension", "$value": "7px" }
     }
   }
 }

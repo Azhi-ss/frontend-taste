@@ -6,7 +6,7 @@
 
 | 主题标识 | 气质定位 | 典型主场 | 跨界与让位边界 | 规范与组件 |
 | --- | --- | --- | --- | --- |
-| `comic` | **手作纸墨 · 轻快消阻** | 个人效率工具、对话/灵感流、任务闯关 | **破格选用**：硬核机制互动科普游乐场；**让位**：外部客户汇报或严肃工程研发 | [DESIGN.md](../DESIGN.md) · [comic.dtcg.json](../tokens/comic.dtcg.json) · `comic-panel` · `bubble` |
+| `comic` | **电影水粉 · 清线分镜** | 机制科普白板、个人效率工具、对话/灵感流、任务闯关 | **破格选用**：两格分镜技术原理拆解与互动游乐场；**让位**：外部客户正式商务汇报或重度科研筛选 | [DESIGN.md](../DESIGN.md) · [comic.dtcg.json](../tokens/comic.dtcg.json) · `comic-panel` · `bubble` |
 | `cupertino-tonal` (`clean`) | **精修银白 · 汇报镇场** | FDE 阶段评审投屏、分步定盘对比、ROI 与消融实验定量大榜 | **破格选用**：一页纸定量进展与吞吐监控；**让位**：多轮约束输入筛选切 `spatial-studio` | [cupertino-tonal.md](cupertino-tonal.md) · [cupertino-tonal.dtcg.json](../tokens/cupertino-tonal.dtcg.json) · `tonal-panel` |
 | `scholarly-atlas` (`atlas`) | **温润宣纸 · 谱系溯源** | 知识图谱、本体树与多支汇合谱系、标准/文献/台账引注核验 | **破格选用**：证据链与法规条款逐条核对；**让位**：参数寻优作业或商业 KPI 投屏 | [scholarly-atlas.md](scholarly-atlas.md) · [scholarly-atlas.dtcg.json](../tokens/scholarly-atlas.dtcg.json) · `tree-card` · `evidence-card` |
 | `spatial-studio` (`studio`) | **清透冰雾 · 空间协作** | AI4S 与工程研发工作台、约束指令舱、多方案重排审核与实测核对 | **破格选用**：人机多轮协同筛选空间；**让位**：纯静态汇报切 `clean`，长文慢读切 `atlas` | [spatial-studio.md](spatial-studio.md) · [spatial-studio.dtcg.json](../tokens/spatial-studio.dtcg.json) · `spatial-panel` |

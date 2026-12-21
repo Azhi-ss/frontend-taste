@@ -6,33 +6,31 @@
   <title>Comic Bubble · Static HTML+CSS Specimen</title>
   <style>
     :root {
-      --design-canvas: #fff5df;
-      --design-surface: #fffdf7;
+      --design-canvas: #fdf3e1;
+      --design-surface: #fffdf8;
       --design-raised: #ffffff;
-      --design-subtle: #f5edff;
-      --design-highlight: #ffd166;
-      --design-highlight-hover: #ffc642;
-      --design-success-bg: #c9f6df;
-      --design-warning-bg: #fff0b8;
-      --design-error-bg: #ffe1ec;
-      --design-text-primary: #29243d;
-      --design-text-secondary: #514a6b;
-      --design-ink: #29243d;
-      --design-divider: #dfd8ec;
-      --design-focus-ring: #6c5ce7;
+      --design-subtle: #f4ebdc;
+      --design-highlight: #f6c445;
+      --design-highlight-hover: #edb830;
+      --design-success-bg: #d9efe3;
+      --design-warning-bg: #fdecc2;
+      --design-error-bg: #fdede9;
+      --design-text-primary: #1f1a24;
+      --design-text-secondary: #4e4652;
+      --design-ink: #1f1a24;
+      --design-divider: #e4d9c8;
+      --design-focus-ring: #2b4c9b;
       --design-line-divider: 1px;
-      --design-line-control: 1.5px;
-      --design-line-panel: 2px;
-      --design-border-panel: 2px solid #29243d;
-      --design-radius-xs: 6px;
-      --design-radius-control: 10px;
-      --design-radius-inner: 12px;
-      --design-radius-panel: 18px;
-      --design-font-sans: ui-rounded, "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+      --design-line-frame: 1.75px;
+      --design-border-panel: 2px solid #1f1a24;
+      --design-radius-xs: 4px;
+      --design-radius-frame: 6px;
+      --design-radius-control: 8px;
+      --design-radius-bubble: 14px;
+      --design-radius-panel: 16px;
+      --design-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
       --design-font-mono: SFMono-Regular, Cascadia Code, Consolas, monospace;
-      --design-shadow-offset-control: 2px;
-      --design-shadow-control: 2px 2px 0 0 #29243d;
-      --design-shadow-panel: 6px 6px 0 0 #29243d;
+      --design-shadow-panel: 3px 3px 0 0 #f4ebdc, 3px 3px 0 1.5px #1f1a24, 7px 7px 0 0 #1f1a24;
     }
     * { box-sizing: border-box; }
     body {
@@ -41,8 +39,8 @@
       padding: clamp(20px, 5vw, 56px);
       color: var(--design-text-primary);
       background-color: var(--design-canvas);
-      background-image: radial-gradient(circle at 1px 1px, rgb(108 92 231 / 9%) 1px, transparent 1.2px);
-      background-size: 18px 18px;
+      background-image: radial-gradient(circle at 1px 1px, rgb(31 26 36 / 4.5%) 1px, transparent 1.2px);
+      background-size: 22px 22px;
       font-family: var(--design-font-sans);
     }
     main {
@@ -62,28 +60,28 @@
       gap: 16px;
       padding-block-end: 20px;
       margin-block-end: 28px;
-      border-block-end: 1px solid var(--design-divider);
+      border-block-end: 1.5px solid var(--design-divider);
     }
-    h1 { margin: 0 0 6px; font-size: 24px; line-height: 32px; font-weight: 800; }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.4px; }
     .demo-intro { margin: 0; color: var(--design-text-secondary); font-size: 14px; }
     .demo-cta {
       padding: 10px 16px;
-      border: 1.5px solid var(--design-ink);
+      border: 1.75px solid var(--design-ink);
       border-radius: var(--design-radius-control);
       background: var(--design-highlight);
-      box-shadow: 2px 2px 0 0 var(--design-ink);
+      box-shadow: 3px 3px 0 0 var(--design-ink);
       color: var(--design-text-primary);
-      font: 700 14px/20px var(--design-font-sans);
+      font: 800 14px/20px var(--design-font-sans);
       cursor: pointer;
       transition: transform 80ms cubic-bezier(0.2, 0, 0, 1), box-shadow 80ms cubic-bezier(0.2, 0, 0, 1), background-color 120ms;
     }
     .demo-cta:hover {
       background: var(--design-highlight-hover);
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 0 var(--design-ink);
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1.5px 1.5px 0 0 var(--design-ink);
     }
     .demo-cta:active {
-      transform: translate(2px, 2px);
+      transform: translate(3px, 3px);
       box-shadow: none;
     }
     .demo-cta:focus-visible {
@@ -98,33 +96,36 @@
   <main>
     <header>
       <div>
-        <h1>Bubble, crisp vector ink.</h1>
-        <p class="demo-intro" role="note">静态 HTML + CSS 样式样张（不含 JS 状态脚本）：原生矢量硬阴影 + 真实边框尖尾，右上按钮可直接体验底座锚定按压物理。</p>
+        <h1>Bubble, graphic-novel vector ink.</h1>
+        <p class="demo-intro" role="note">静态 HTML + CSS 样式样张（不含 JS 状态脚本）：实墨发言人铭牌 + 原生矢量硬阴影 + 真实边框尖尾，彻底修复圆头英文粗体劫持。</p>
       </div>
       <button class="demo-cta" type="button">导出 PNG</button>
     </header>
     <section class="demo-thread" aria-label="气泡组件示例">
       <article class="ft-bubble" data-enter>
-        <strong class="ft-bubble__title">默认气泡</strong>
-        <p>采用原生矢量 <code>box-shadow</code> 与真实边框旋转拼接尖尾，高分屏中英混排锐利不发虚。</p>
-        <small class="ft-bubble__meta"><time datetime="2026-12-16T10:45:00+09:00">10:45</time> · Agent</small>
+        <span class="ft-bubble__speaker">Q1 · 评审追问</span>
+        <strong class="ft-bubble__title">为什么合训否定词 AUROC 掉到了 63.1%？</strong>
+        <p>采用现代无衬线与原生矢量 <code>box-shadow</code>，中英文术语混排干练锐利，尖尾角自动收束至 4px。</p>
+        <small class="ft-bubble__meta"><time datetime="2026-12-21T10:45:00+09:00">10:45</time> · Reviewer</small>
       </article>
 
       <article class="ft-bubble" data-tone="highlight" data-tail="right" data-align="end" data-enter>
-        <strong class="ft-bubble__title">重点消息</strong>
-        <p>局部 4px 荧光黄竖标与标题底纹突出重点，把整块实心黄留给右上角唯一主按钮。</p>
-        <small class="ft-bubble__meta">10:46 · Reviewer</small>
+        <span class="ft-bubble__speaker">A1 · 人话拆解</span>
+        <strong class="ft-bubble__title">出口双尺直接相减</strong>
+        <p>局部 4px 琥珀金竖标与标题荧光底纹突出重点，把整块实心黄留给右上角唯一主按钮。</p>
+        <small class="ft-bubble__meta">10:46 · 已核验类比边界</small>
       </article>
 
       <article class="ft-bubble" data-tone="accent" data-enter>
+        <span class="ft-bubble__speaker">NOTE · 暖亚麻底</span>
         <strong class="ft-bubble__title">代码与短消息均稳固</strong>
-        <p>内嵌代码块降级为 1px 浅紫灰弱边界零阴影；单字短气泡亦保持最小安全宽度不穿帮。</p>
-        <pre class="ft-bubble__code"><code>const taste = "vector-ink";
+        <p>辅助气泡改用同色温暖亚麻燕麦底（<code>#f4ebdc</code>），内嵌代码块退回 1px 暖石细线零阴影。</p>
+        <pre class="ft-bubble__code"><code>const palette = "warm-mineral-gouache";
 const theme = "comic";</code></pre>
       </article>
 
       <article class="ft-bubble" data-tone="success" data-tail="none" data-enter>
-        <strong class="ft-bubble__title">✓ 已完成</strong>
+        <strong class="ft-bubble__title">✓ 主底座可正式封版</strong>
         <p>成功状态同时保留符号和文字；连续消息可设 <code>data-tail="none"</code> 收起尾巴。</p>
       </article>
     </section>

@@ -1,31 +1,41 @@
-/* Bubble reference module. Map --design-* from DESIGN.md / tokens/comic.dtcg.json. */
+/* Bubble · Graphic-Novel Speech Callout with Crisp Vector Tail, Solid-Ink Speaker Pill & Single-Gold Marker */
 .ft-bubble {
-  --_bubble-bg: var(--design-surface, Canvas);
-  --_bubble-text: var(--design-text-primary, CanvasText);
-  --_bubble-meta: var(--design-text-secondary, CanvasText);
-  --_bubble-ink: var(--design-ink, currentColor);
-  --_bubble-highlight: var(--design-highlight, Highlight);
-  --_bubble-line: var(--design-line-control, 1.5px);
-  --_bubble-shadow-offset: var(--design-shadow-offset-control, 2px);
+  --_bubble-bg: var(--design-surface, #fffdf8);
+  --_bubble-text: var(--design-text-primary, #1f1a24);
+  --_bubble-meta: var(--design-text-secondary, #4e4652);
+  --_bubble-ink: var(--design-ink, #1f1a24);
+  --_bubble-highlight: var(--design-highlight, #f6c445);
+  --_bubble-line: var(--design-line-frame, 1.75px);
+  --_bubble-shadow-offset: 3px;
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   inline-size: fit-content;
   min-inline-size: 4.5rem;
-  max-inline-size: min(42ch, 100%);
+  max-inline-size: min(46ch, 100%);
   padding: var(--design-space-3, 12px) var(--design-space-4, 16px);
   border: var(--_bubble-line) solid var(--_bubble-ink);
-  border-start-start-radius: var(--design-radius-panel, 18px);
-  border-start-end-radius: var(--design-radius-panel, 18px);
-  border-end-end-radius: var(--design-radius-panel, 18px);
-  border-end-start-radius: var(--design-radius-xs, 6px);
+  border-start-start-radius: var(--design-radius-bubble, 14px);
+  border-start-end-radius: var(--design-radius-bubble, 14px);
+  border-end-end-radius: var(--design-radius-bubble, 14px);
+  border-end-start-radius: var(--design-radius-xs, 4px);
   color: var(--_bubble-text);
   background-color: var(--_bubble-bg);
   box-shadow: var(
-    --design-shadow-control,
+    --design-shadow-bubble,
     var(--_bubble-shadow-offset) var(--_bubble-shadow-offset) 0 0 var(--_bubble-ink)
   );
-  font-family: var(--design-font-sans, ui-rounded, system-ui, sans-serif);
+  font-family: var(
+    --design-font-sans,
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    system-ui,
+    sans-serif
+  );
   font-size: var(--design-text-body, 14px);
   line-height: var(--design-leading-body, 22px);
   overflow-wrap: anywhere;
@@ -36,13 +46,13 @@
   z-index: 3;
 }
 
-/* Vector CSS-border tail: crisp subpixel text without raster blur, survives forced-colors natively. */
+/* Vector CSS-border tail: razor-sharp subpixel text without raster blur, survives forced-colors natively. */
 .ft-bubble::before {
   content: "";
   position: absolute;
   z-index: 1;
   box-sizing: border-box;
-  inset-inline-start: 22px;
+  inset-inline-start: 20px;
   inset-block-end: calc(-6px - (var(--_bubble-line) * 0.5));
   inline-size: 12px;
   block-size: 12px;
@@ -59,7 +69,7 @@
   content: "";
   position: absolute;
   z-index: 2;
-  inset-inline-start: 16px;
+  inset-inline-start: 14px;
   inset-block-end: 0;
   inline-size: 26px;
   block-size: 9px;
@@ -67,50 +77,67 @@
   pointer-events: none;
 }
 
-/* Single-yellow anti-collision: warm-white surface + 4px inset marker bar + title highlighter underline. */
+/* Solid-Ink Graphic-Novel Speaker Nameplate (e.g. "Q1 · 评审追问") */
+.ft-bubble__speaker {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  margin-block-end: 6px;
+  margin-inline-end: 6px;
+  border-radius: var(--design-radius-xs, 4px);
+  background: var(--_bubble-ink);
+  color: var(--design-surface, #fffdf8);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 17px;
+  letter-spacing: 0.02em;
+}
+
+/* Single-gold anti-collision: warm ivory/vellum surface + 4px inset marigold bar + title highlighter underline. */
 .ft-bubble[data-tone="highlight"] {
+  --_bubble-bg: #fbf3e3;
   padding-inline-start: calc(var(--design-space-4, 16px) + 10px);
   background-image: linear-gradient(var(--_bubble-highlight), var(--_bubble-highlight));
   background-repeat: no-repeat;
-  background-position: left 12px top 12px;
+  background-position: left 11px top 12px;
   background-size: 4px calc(100% - 24px);
 }
 
 .ft-bubble[data-tone="highlight"] .ft-bubble__title {
   inline-size: fit-content;
   padding-inline: 2px;
-  background: linear-gradient(transparent 60%, var(--_bubble-highlight) 60%);
+  background: linear-gradient(transparent 62%, var(--_bubble-highlight) 62%);
 }
 
 .ft-bubble[data-tone="accent"] {
-  --_bubble-bg: var(--design-subtle, Canvas);
+  --_bubble-bg: var(--design-subtle, #f4ebdc);
 }
 .ft-bubble[data-tone="success"] {
-  --_bubble-bg: var(--design-success-bg, Canvas);
+  --_bubble-bg: var(--design-success-bg, #d9efe3);
 }
 .ft-bubble[data-tone="warning"] {
-  --_bubble-bg: var(--design-warning-bg, Canvas);
+  --_bubble-bg: var(--design-warning-bg, #fdecc2);
 }
 .ft-bubble[data-tone="error"] {
-  --_bubble-bg: var(--design-error-bg, Canvas);
+  --_bubble-bg: var(--design-error-bg, #fdede9);
 }
 
 .ft-bubble[data-tail="right"] {
-  border-end-start-radius: var(--design-radius-panel, 18px);
-  border-end-end-radius: var(--design-radius-xs, 6px);
+  border-end-start-radius: var(--design-radius-bubble, 14px);
+  border-end-end-radius: var(--design-radius-xs, 4px);
 }
 .ft-bubble[data-tail="right"]::before {
   inset-inline-start: auto;
-  inset-inline-end: 22px;
+  inset-inline-end: 20px;
 }
 .ft-bubble[data-tail="right"]::after {
   inset-inline-start: auto;
-  inset-inline-end: 16px;
+  inset-inline-end: 14px;
 }
 
 .ft-bubble[data-tail="none"] {
-  border-end-start-radius: var(--design-radius-panel, 18px);
-  border-end-end-radius: var(--design-radius-panel, 18px);
+  border-end-start-radius: var(--design-radius-bubble, 14px);
+  border-end-end-radius: var(--design-radius-bubble, 14px);
 }
 .ft-bubble[data-tail="none"]::before,
 .ft-bubble[data-tail="none"]::after {
@@ -123,11 +150,13 @@
 .ft-bubble > :first-child { margin-block-start: 0; }
 .ft-bubble > :last-child { margin-block-end: 0; }
 .ft-bubble p { margin-block: 0 var(--design-space-2, 8px); }
+
 .ft-bubble__title {
-  display: block;
+  display: inline-block;
   margin-block-end: var(--design-space-1, 4px);
   font-weight: 800;
 }
+
 .ft-bubble__meta {
   display: block;
   margin-block-start: var(--design-space-2, 8px);
@@ -135,16 +164,17 @@
   font-size: var(--design-text-meta, 12px);
   line-height: var(--design-leading-meta, 18px);
 }
+
 .ft-bubble__code {
   max-inline-size: 100%;
   margin: var(--design-space-3, 12px) 0 0;
   padding: var(--design-space-2, 8px) var(--design-space-3, 12px);
   overflow-x: auto;
-  border: var(--design-line-divider, 1px) solid var(--design-divider, #dfd8ec);
-  border-radius: var(--design-radius-control, 10px);
-  background: var(--design-raised, Canvas);
+  border: var(--design-line-divider, 1px) solid var(--design-divider, #e4d9c8);
+  border-radius: var(--design-radius-frame, 6px);
+  background: var(--design-raised, #ffffff);
   box-shadow: none;
-  font-family: var(--design-font-mono, ui-monospace, monospace);
+  font-family: var(--design-font-mono, SFMono-Regular, Cascadia Code, Consolas, monospace);
   font-size: var(--design-text-code, 12px);
   line-height: var(--design-leading-code, 20px);
   overflow-wrap: normal;
@@ -152,7 +182,7 @@
 
 .ft-bubble a:focus-visible,
 .ft-bubble button:focus-visible {
-  outline: 2px solid var(--design-focus-ring, #6c5ce7);
+  outline: 2px solid var(--design-focus-ring, #2b4c9b);
   outline-offset: 2px;
 }
 
@@ -188,6 +218,9 @@
   }
   .ft-bubble::after {
     background-color: Canvas;
+  }
+  .ft-bubble__speaker {
+    border: 1px solid CanvasText;
   }
   .ft-bubble[data-tone="highlight"] {
     border-inline-start-width: 4px;

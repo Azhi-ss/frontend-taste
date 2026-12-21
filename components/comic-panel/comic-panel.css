@@ -1,16 +1,32 @@
-/* Comic Panel, Anchor-Preserving Tactile Controls & Inner-Light Table. */
+/* Comic Panel · Cinema Warm Gouache, Double-Sheet Album Shadow, Kiss-Cut Sticker & Clear-Line Narrator Frames */
 .ft-comic-panel {
-  --_panel-ink: var(--design-ink, #29243d);
-  --_panel-divider: var(--design-divider, #dfd8ec);
+  --_panel-ink: var(--design-ink, #1f1a24);
+  --_panel-oat: var(--design-subtle, #f4ebdc);
+  --_panel-divider: var(--design-divider, #e4d9c8);
   --_ctrl-offset: var(--design-shadow-offset-control, 2px);
   box-sizing: border-box;
   padding: clamp(20px, 4vw, 32px);
   border: var(--design-line-panel, 2px) solid var(--_panel-ink);
-  border-radius: var(--design-radius-panel, 18px);
-  background: var(--design-surface, #fffdf7);
-  box-shadow: var(--design-shadow-panel, 6px 6px 0 0 #29243d);
-  color: var(--design-text-primary, #29243d);
-  font-family: var(--design-font-sans, ui-rounded, "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif);
+  border-radius: var(--design-radius-panel, 16px);
+  background: var(--design-surface, #fffdf8);
+  box-shadow: var(
+    --design-shadow-panel,
+    3px 3px 0 0 var(--_panel-oat),
+    3px 3px 0 1.5px var(--_panel-ink),
+    7px 7px 0 0 var(--_panel-ink)
+  );
+  color: var(--design-text-primary, #1f1a24);
+  font-family: var(
+    --design-font-sans,
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    system-ui,
+    sans-serif
+  );
 }
 
 .ft-comic-panel__head {
@@ -21,55 +37,123 @@
   gap: var(--design-space-4, 16px);
   padding-block-end: var(--design-space-4, 16px);
   margin-block-end: var(--design-space-5, 20px);
-  border-block-end: 1px solid var(--_panel-divider);
+  border-block-end: 1.5px solid var(--_panel-divider);
 }
 
 .ft-comic-title {
   margin: 0;
+  font-family: var(
+    --design-font-display,
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    system-ui,
+    sans-serif
+  );
   font-size: 24px;
   line-height: 32px;
   font-weight: 800;
+  letter-spacing: -0.4px;
 }
 
 .ft-comic-subtitle {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   max-inline-size: 65ch;
-  color: var(--design-text-secondary, #514a6b);
+  color: var(--design-text-secondary, #4e4652);
   font-size: 14px;
   line-height: 22px;
 }
 
-/* Controlled -2deg Sticker Badge (non-interactive only, max 1 per panel, dark ink contrast lock) */
+/* Annie Atkins Kiss-Cut Die-Cut Vinyl Sticker: 2.5px ivory vinyl rim + 1.75px outer ink cut-line + 3px shadow */
 .ft-comic-sticker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  border: var(--design-line-control, 1.5px) solid var(--_panel-ink);
-  border-radius: var(--design-radius-pill, 999px);
-  background: var(--design-playful, #ff8fa3);
-  color: var(--design-text-primary, #29243d);
-  box-shadow: 2px 2px 0 0 var(--_panel-ink);
-  font-size: 12px;
+  padding: 2px 10px;
+  border: var(--design-line-kisscut, 2.5px) solid var(--design-surface, #fffdf8);
+  outline: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
+  border-radius: var(--design-radius-frame, 6px);
+  background: var(--design-playful, #ee7863);
+  color: var(--design-text-primary, #1f1a24);
+  box-shadow: 3px 3px 0 0 var(--_panel-ink);
+  font-size: 11.5px;
   font-weight: 800;
   line-height: 18px;
+  letter-spacing: 0.02em;
   transform: rotate(-2deg);
 }
-.ft-comic-sticker[data-tone="mint"] {
-  background: var(--design-mint, #2ec4a0);
+
+.ft-comic-sticker[data-tone="crimson"] {
+  background: var(--design-pop-crimson, #c4284b);
+  color: var(--design-text-on-accent, #ffffff);
 }
 
-/* Inner-Light Zone (12px radius, 1px #dfd8ec weak border, ZERO shadow — prevents box-in-box heaviness) */
+.ft-comic-sticker[data-tone="mint"] {
+  background: var(--design-mint, #52b788);
+  color: var(--design-text-primary, #1f1a24);
+}
+
+/* Hergé Outer-Round / Inner-Crisp Graphic-Novel Frame + Pinned Top-Left Narrator Strip */
+.ft-comic-frame {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 36px 16px 16px;
+  border: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
+  border-radius: var(--design-radius-frame, 6px);
+  background: var(--design-raised, #ffffff);
+}
+
+/* Spider-Verse 45-degree Fountain-Pen Hatch Shadow Bed (strictly on hero/winning frames) */
+.ft-comic-frame[data-hatch="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px -6px -6px 5px;
+  border: 1.25px solid var(--_panel-ink);
+  border-radius: var(--design-radius-frame, 6px);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--_panel-ink) 0 1.6px,
+    var(--_panel-oat) 1.6px 5.2px
+  );
+  pointer-events: none;
+}
+
+.ft-comic-narrator {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: -1px;
+  padding: 3px 11px;
+  border-inline-end: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
+  border-block-end: var(--design-line-frame, 1.75px) solid var(--_panel-ink);
+  border-start-start-radius: calc(var(--design-radius-frame, 6px) - 1px);
+  border-end-end-radius: 4px;
+  background: var(--_panel-oat);
+  color: var(--_panel-ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+}
+
+.ft-comic-frame[data-hatch="true"] .ft-comic-narrator {
+  background: var(--design-highlight, #f6c445);
+}
+
+/* Quiet Inner Reading Zone (6px crisp frame, 1px warm stone rule, ZERO shadow) */
 .ft-comic-zone {
   box-sizing: border-box;
   padding: var(--design-space-4, 16px) var(--design-space-5, 20px);
   border: 1px solid var(--_panel-divider);
-  border-radius: var(--design-radius-inner, 12px);
+  border-radius: var(--design-radius-frame, 6px);
   background: var(--design-raised, #ffffff);
   box-shadow: none;
 }
 
-/* Anchor-Preserving Press Physics: translate(x,y) + shadowOffset(x,y) === (2px, 2px) */
+/* Anchor-Preserving Press Physics: translate(x,y) + shadowOffset(x,y) === constant base */
 .ft-comic-btn {
   box-sizing: border-box;
   display: inline-flex;
@@ -79,9 +163,9 @@
   min-block-size: 40px;
   padding: 8px 16px;
   border: var(--design-line-control, 1.5px) solid var(--_panel-ink);
-  border-radius: var(--design-radius-control, 10px);
+  border-radius: var(--design-radius-control, 8px);
   background: var(--design-raised, #ffffff);
-  color: var(--design-text-primary, #29243d);
+  color: var(--design-text-primary, #1f1a24);
   box-shadow: var(--_ctrl-offset) var(--_ctrl-offset) 0 0 var(--_panel-ink);
   font: inherit;
   font-size: 14px;
@@ -94,32 +178,16 @@
     background-color var(--design-motion-fast, 120ms) ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ft-comic-btn:hover {
-    background: var(--design-hover, #dff5ff);
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 0 var(--_panel-ink);
-  }
-  .ft-comic-btn[data-variant="primary"]:hover {
-    background: var(--design-highlight-hover, #ffc642);
-  }
-  .ft-comic-btn[data-variant="accent"]:hover {
-    background: var(--design-accent-hover, #5b4bd6);
-  }
-  .ft-comic-btn[data-variant="ghost"]:hover {
-    background: var(--design-subtle, #f5edff);
-    transform: none;
-    box-shadow: none;
-  }
-}
-
 .ft-comic-btn[data-variant="primary"] {
-  background: var(--design-highlight, #ffd166);
-  color: var(--design-text-primary, #29243d);
+  border-width: var(--design-line-frame, 1.75px);
+  background: var(--design-highlight, #f6c445);
+  color: var(--design-text-primary, #1f1a24);
+  box-shadow: 3px 3px 0 0 var(--_panel-ink);
+  font-weight: 800;
 }
 
 .ft-comic-btn[data-variant="accent"] {
-  background: var(--design-accent, #6c5ce7);
+  background: var(--design-accent, #2b4c9b);
   color: var(--design-text-on-accent, #ffffff);
 }
 
@@ -129,20 +197,46 @@
   box-shadow: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .ft-comic-btn:hover {
+    background: var(--design-hover, #f9f1e2);
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 0 var(--_panel-ink);
+  }
+  .ft-comic-btn[data-variant="primary"]:hover {
+    background: var(--design-highlight-hover, #edb830);
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1.5px 1.5px 0 0 var(--_panel-ink);
+  }
+  .ft-comic-btn[data-variant="accent"]:hover {
+    background: var(--design-accent-hover, #223d7e);
+  }
+  .ft-comic-btn[data-variant="ghost"]:hover {
+    background: var(--_panel-oat);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 .ft-comic-btn:active:not([data-variant="ghost"]) {
   transform: translate(var(--_ctrl-offset), var(--_ctrl-offset));
   box-shadow: none;
 }
 
-/* Zero-Jitter Segmented Tabs (inactive reserves 1.5px transparent border; active uses #ffe998, NOT #ffd166) */
+.ft-comic-btn[data-variant="primary"]:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* Zero-Jitter Warm Linen Oat Segmented Tabs (active uses #fbe28a honey-ochre, preserving #f6c445 for sole CTA) */
 .ft-comic-tabs {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--_panel-divider);
-  border-radius: var(--design-radius-inner, 12px);
-  background: var(--design-subtle, #f5edff);
+  border: 1.5px solid var(--_panel-ink);
+  border-radius: var(--design-radius-control, 8px);
+  background: var(--_panel-oat);
 }
 
 .ft-comic-tab {
@@ -150,9 +244,9 @@
   min-block-size: 36px;
   padding: 6px 14px;
   border: var(--design-line-control, 1.5px) solid transparent;
-  border-radius: calc(var(--design-radius-inner, 12px) - 4px);
+  border-radius: calc(var(--design-radius-control, 8px) - 3px);
   background: transparent;
-  color: var(--design-text-secondary, #514a6b);
+  color: var(--design-text-secondary, #4e4652);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -165,105 +259,128 @@
 .ft-comic-tab[aria-selected="true"],
 .ft-comic-tab[aria-pressed="true"] {
   border-color: var(--_panel-ink);
-  background: var(--design-selected, #ffe998);
-  color: var(--design-text-primary, #29243d);
-  box-shadow: 1px 1px 0 0 var(--_panel-ink);
+  background: var(--design-selected, #fbe28a);
+  color: var(--design-text-primary, #1f1a24);
+  box-shadow: 1.5px 1.5px 0 0 var(--_panel-ink);
 }
 
-/* Tactile Form Field & Validation */
+/* Tactile Form Field & Warm Gouache Validation */
 .ft-comic-field {
   display: grid;
   gap: 6px;
 }
+
 .ft-comic-label {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
+
 .ft-comic-input {
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: 42px;
   padding: 9px 12px;
   border: var(--design-line-control, 1.5px) solid var(--_panel-ink);
-  border-radius: var(--design-radius-control, 10px);
+  border-radius: var(--design-radius-control, 8px);
   background: var(--design-raised, #ffffff);
   box-shadow: 2px 2px 0 0 var(--_panel-ink);
-  color: var(--design-text-primary, #29243d);
+  color: var(--design-text-primary, #1f1a24);
   font: inherit;
   font-size: 14px;
 }
+
 .ft-comic-input::placeholder {
-  color: var(--design-text-disabled, #998faa);
-}
-.ft-comic-input[aria-invalid="true"] {
-  border-color: var(--design-error, #bc365f);
-  background: var(--design-error-bg, #ffe1ec);
-  box-shadow: 2px 2px 0 0 var(--design-error, #bc365f);
-}
-.ft-comic-error {
-  margin: 0;
-  color: var(--design-error, #bc365f);
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--design-text-disabled, #968c99);
 }
 
-/* Orthogonal Focus Ring: never overwrites box-shadow and stands clear of dark #29243d ink */
+.ft-comic-input[aria-invalid="true"] {
+  border-color: var(--design-error, #a62c1e);
+  background: var(--design-error-bg, #fdede9);
+  box-shadow: 2px 2px 0 0 var(--design-error, #a62c1e);
+}
+
+.ft-comic-error {
+  margin: 0;
+  color: var(--design-error, #a62c1e);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Orthogonal Ultramarine Cobalt Focus Ring */
 .ft-comic-btn:focus-visible,
 .ft-comic-tab:focus-visible,
 .ft-comic-input:focus-visible {
-  outline: 2px solid var(--design-focus-ring, #6c5ce7);
+  outline: 2px solid var(--design-focus-ring, #2b4c9b);
   outline-offset: 2px;
 }
 
-/* Dense Inner Table: pure white surface + 1px #dfd8ec weak lines, ZERO hard shadow */
+/* Crisp Inner Table: pure white surface + warm oat header + lining tabular numerals */
 .ft-comic-table-wrap {
   inline-size: 100%;
   overflow-x: auto;
-  border: 1px solid var(--_panel-divider);
-  border-radius: var(--design-radius-inner, 12px);
+  border: 1.5px solid var(--_panel-ink);
+  border-radius: var(--design-radius-frame, 6px);
   background: var(--design-raised, #ffffff);
 }
+
 .ft-comic-table {
   inline-size: 100%;
   border-collapse: collapse;
   font-size: 13px;
   text-align: left;
 }
+
 .ft-comic-table thead th {
   padding: 10px 14px;
-  background: var(--design-surface, #fffdf7);
-  color: var(--design-text-secondary, #514a6b);
+  background: var(--_panel-oat);
+  color: var(--design-text-primary, #1f1a24);
   font-size: 12px;
-  font-weight: 700;
-  border-block-end: 1px solid var(--_panel-divider);
+  font-weight: 800;
+  border-block-end: 1.5px solid var(--_panel-ink);
 }
+
 .ft-comic-table tbody td {
   padding: 10px 14px;
   border-block-end: 1px solid var(--_panel-divider);
   font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
 }
+
 .ft-comic-table [data-align="num"] {
   text-align: right;
-  font-family: var(--design-font-numeral, "Inter", -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif);
+  font-family: var(
+    --design-font-numeral,
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "PingFang SC",
+    system-ui,
+    sans-serif
+  );
   font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
   white-space: nowrap;
 }
+
 .ft-comic-unit {
-  color: var(--design-text-tertiary, #6c6482);
+  color: var(--design-text-tertiary, #685e6b);
   font-weight: 400;
   font-size: 12px;
   margin-inline-start: 2px;
 }
+
 .ft-comic-empty {
-  color: var(--design-text-disabled, #998faa);
+  color: var(--design-text-disabled, #968c99);
 }
+
 .ft-comic-table tbody tr:last-child td {
   border-block-end: 0;
 }
+
 @media (hover: hover) and (pointer: fine) {
   .ft-comic-table tbody tr:hover {
-    background: var(--design-hover, #dff5ff);
+    background: var(--design-hover, #f9f1e2);
   }
 }
 
@@ -286,6 +403,7 @@
 
 @media (forced-colors: active) {
   .ft-comic-panel,
+  .ft-comic-frame,
   .ft-comic-zone,
   .ft-comic-sticker,
   .ft-comic-btn,
@@ -293,7 +411,11 @@
   .ft-comic-input,
   .ft-comic-table-wrap {
     border-color: CanvasText;
+    outline-color: CanvasText;
     box-shadow: none;
+  }
+  .ft-comic-frame[data-hatch="true"]::before {
+    display: none;
   }
   .ft-comic-tab[aria-selected="true"],
   .ft-comic-tab[aria-pressed="true"],

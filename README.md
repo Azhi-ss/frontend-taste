@@ -21,9 +21,9 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/theme-comic.svg" alt="Comic 手作漫画纸" width="100%" />
-<br/><b>🖍️ Comic · 手作漫画纸</b> <sub><a href="DESIGN.md">规范</a> · <a href="components/comic-panel/">样张</a></sub>
-<br/><sub>奶油纸 + 深紫墨线硬阴影。写效率小玩具、对话气泡、机制游乐场时开着玩。</sub>
+<img src="assets/theme-comic.svg" alt="Comic 电影水粉与清线漫画" width="100%" />
+<br/><b>🖍️ Comic · 电影水粉与清线漫画</b> <sub><a href="DESIGN.md">规范</a> · <a href="components/comic-panel/">样张</a></sub>
+<br/><sub>同色温矿物水粉 + 双层画册墨影 + 白边模切贴纸 + 贴顶旁白分镜格。写机制科普白板、对话气泡与效率小工具时既有张力又有作品感。</sub>
 </td>
 <td width="50%" valign="top">
 <img src="assets/theme-clean.svg" alt="Cupertino Tonal 精修银白" width="100%" />

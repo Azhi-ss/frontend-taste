@@ -1,6 +1,6 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (playful tactile flat-ink), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — or emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, frontend, web pages, components, or dashboards.
+description: Load the user's personal frontend aesthetic taste and choose among four visual themes — Comic (cinema-grade warm mineral gouache, kiss-cut stickers & clear-line narrator comic frames), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), or Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization) — or emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, frontend, web pages, components, or dashboards.
 ---
 # Frontend Taste Inject
 

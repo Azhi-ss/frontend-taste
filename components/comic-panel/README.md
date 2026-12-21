@@ -1,12 +1,12 @@
-# Comic Panel · 外重内轻面板与底座锚定控件套件
+# Comic Panel · 双层书页画板、清线旁白分镜格与模切贴纸套件
 
-面向 `comic` 默认主题的核心主面板与交互控件参考模块，涵盖「外重内轻」主容器、底座锚定按压按钮、零抖动分段切换器、单点微倾贴纸、触感输入框及零阴影内嵌数据表。
+面向 `comic` 默认主题的核心主舞台与交互控件参考模块，融合电影同底色温矿物水粉、双层画册书页落影、`2.5px` 白边模切贴纸、法比清线贴顶旁白分镜格（含 `45°` 钢笔排线阴影垫）、底座锚定按钮与无衬线等高数字表。
 
 ## 使用场景
 
-- 个人效率工具、创意画板、科普游乐场与轻量工作台的主舞台骨架：外层面板采用 `18px` 圆角、`2px` 深紫墨线与 `6px 6px 0 0` 硬阴影；内部功能分区（`.ft-comic-zone`）与数据表（`.ft-comic-table-wrap`）严格退回 `12px` 圆角、`1px solid #dfd8ec` 浅紫灰弱边界且**零阴影**，表格数值列统一右对齐等高基线数字（`[data-align="num"]`）、物理单位降为 `400` 轻字重（`.ft-comic-unit`）、空值静音显示 `—`（`.ft-comic-empty`），彻底杜绝粗黑框套娃与符号胶囊雨。
-- 符合真实贴纸物理的按钮组（`.ft-comic-btn`）：全屏唯一主操作用 `data-variant="primary"`（实心 `#ffd166` 配深紫墨字），辅助强调操作用 `data-variant="accent"`（实心 `#6c5ce7` 配纯白字），常规次级操作用纯白底。
-- 面板内视图或状态筛选（`.ft-comic-tabs`）：未激活项预留 `1.5px` 透明边框防止切换抖动，激活项采用柔和暖黄 `#ffe998`（不与 `#ffd166` 主 CTA 撞色）。
+- 机制科普白板、个人效率工具与灵感游乐场的主舞台骨架：外层面板（`.ft-comic-panel`）采用 `16px` 圆角、`2px` 浓钢笔墨线与双层画册落影（`3px` 燕麦纸夹层 + `1.5px` 墨边 + `7px` 实墨硬阴影）；内部叙事画格（`.ft-comic-frame`）采用**外圆内方**的 `6px` 直朗清线框与左上贴顶旁白条（`.ft-comic-narrator`），重点胜出画格通过 `data-hatch="true"` 开启 `45°` 钢笔排线阴影垫，常规功能分区（`.ft-comic-zone`）则退回 `1px solid #e4d9c8` 暖石细线零阴影。
+- 道具级真·白边模切贴纸（`.ft-comic-sticker`）：自带 `2.5px` 纯白乙烯基留边（Kiss-Cut Rim）、`1.75px` 外围墨线刀口与 `3px` 独立落影（支持默认珊瑚红、`data-tone="crimson"` 孔版绯红与 `data-tone="mint"` 青瓷薄荷），告别像“写歪按钮”的裸胶囊。
+- 底座锚定按钮（`.ft-comic-btn`）与暖燕麦分段器（`.ft-comic-tabs`）：唯一主 CTA 使用琥珀金 `#f6c445`（`3px` 实墨落影），次级强调按钮使用法式深钴蓝 `#2b4c9b`，分段激活项退半档至蜂蜜黄 `#fbe28a`，数据表数值列严格右对齐 `lining-nums tabular-nums`。
 
 ## 设计 Tokens
 
@@ -14,35 +14,41 @@
 
 | 组件变量 | DESIGN 来源 | 用途 |
 | --- | --- | --- |
-| `--design-surface` / `--design-raised` | `colors.background.*` | 主面板暖白底（`#fffdf7`）与内部分区/输入框纯白底（`#ffffff`） |
-| `--design-highlight` / `--design-highlight-hover` | `colors.background.highlight*` | 唯一主 CTA 荧光黄（`#ffd166` → hover `#ffc642`，锁死 `#29243d` 字） |
-| `--design-selected` | `colors.background.selected` | 分段 Tab 激活暖黄底（`#ffe998`，锁死 `#29243d` 字） |
-| `--design-accent` / `--design-text-on-accent` | `colors.brand.accent` / `text.onAccent` | 紫色操作按钮（`#6c5ce7` 配 `#ffffff` 白字，`4.86:1` AA） |
-| `--design-playful` / `--design-mint` | `colors.brand.*` | `-2deg` 单点非交互贴纸底色（`#ff8fa3` / `#2ec4a0`） |
-| `--design-ink` / `--design-divider` | `colors.border.*` | 外层深紫墨线（`#29243d`）与内层弱分隔线（`#dfd8ec`） |
-| `--design-shadow-offset-control` | `shadows.controlOffset` | 底座锚定标量偏移（`2px`：满足 $\vec{T} + \vec{S} = (2\text{px}, 2\text{px})$） |
-| `--design-focus-ring` | `colors.border.focusRing` | 正交解耦的 `2px` 键盘焦点环（`#6c5ce7`） |
+| `--design-surface` / `--design-raised` | `colors.surface` / `raised` | 主画板暖象牙白底（`#fffdf8`）与内部分镜/表格纯白底（`#ffffff`） |
+| `--design-subtle` | `colors.subtle` | 暖亚麻燕麦色槽位、旁白条与书页夹层（`#f4ebdc`，零数码冷紫） |
+| `--design-highlight` / `--design-highlight-hover` | `colors.highlight*` | 唯一主 CTA 与胜出旁白格琥珀金（`#f6c445` → `#edb830`，锁死 `#1f1a24` 字） |
+| `--design-selected` | `colors.selected` | 分段 Tab 激活柔和蜂蜜黄（`#fbe28a`） |
+| `--design-accent` / `--design-text-on-accent` | `colors.accent` / `on-accent` | 深钴蓝辅助强调按钮（`#2b4c9b` 配 `#ffffff` 白字，`8.3:1` AA+） |
+| `--design-playful` / `--design-pop-crimson` / `--design-mint` | `colors.*` | `-2deg` 白边模切贴纸三款矿物水粉底色（`#ee7863` / `#c4284b` / `#52b788`） |
+| `--design-ink` / `--design-divider` | `colors.primary` / `divider` | 浓胡桃钢笔墨线（`#1f1a24`）与内层暖石细线（`#e4d9c8`） |
+| `--design-focus-ring` | `colors.accent` | 正交解耦的 `2px` 钴蓝键盘焦点环（`#2b4c9b`） |
 
 ## 可访问性
 
-- **底座锚定按压物理**：按钮常态 `translate(0, 0)` + `2px` 硬阴影，悬停半压 `translate(1px, 1px)` + `1px` 阴影，按下贴底 `translate(2px, 2px)` + `box-shadow: none`，右下阴影锚点全程静止不漂移；悬停态通过 `@media (hover: hover) and (pointer: fine)` 门控。
-- **正交焦点环与对比度锁死**：`:focus-visible` 使用 `outline: 2px solid #6c5ce7; outline-offset: 2px`，既不覆盖 `box-shadow` 硬阴影也不与 `#29243d` 粗边框混成一团；所有亮色填充严格绑定深紫墨字（`6.74:1–12.28:1`）。
-- 窄屏（`<=768px`）下输入框自动提升至 `16px` 字号防 iOS 自动放大，按钮与 Tab 触控高度提升至 `44px`；支持 `prefers-reduced-motion` 与 `forced-colors` 系统边框回退。
+- **底座锚定按压物理与正文字体排雷**：按钮右下阴影锚点在悬停半压与点击贴底时全程静止；正文与英文缩写彻底移除 `Arial Rounded MT Bold`，确保技术术语与等高数字清晰干练。
+- **正交焦点环与高对比回退**：`:focus-visible` 使用 `outline: 2px solid #2b4c9b; outline-offset: 2px`；所有水粉填充与文本组合均满足 `5.61:1–16.2:1` WCAG AA/AAA 对比度。
+- 窄屏（`<=768px`）下输入框自动提升至 `16px` 字号，按钮与 Tab 触控高度提升至 `44px`；支持 `prefers-reduced-motion` 与 `forced-colors`（高对比模式下自动隐藏排线阴影垫并映射为系统边框）。
 
 ## 参考实现
 
-- [comic-panel.css](comic-panel.css)：外重内轻面板、底座锚定按钮、零抖动分段 Tab、贴纸徽章、触感输入框与内层弱线表格样式。
-- [comic-panel.html](comic-panel.html)：**纯 HTML + CSS 静态样式样张**（无 JS 状态脚本：原生 CSS 可直接体验按钮底座锚定按压物理，分段 Tab 切换与表单动作通过静态 DOM 属性示意）。
+- [comic-panel.css](comic-panel.css)：双层画册落影、白边模切贴纸、贴顶旁白清线分镜格、底座锚定按钮、燕麦分段 Tab 与等高数字表格样式。
+- [comic-panel.html](comic-panel.html)：**纯 HTML + CSS 静态样式样张**（无 JS 状态脚本：原生 CSS 可直接体验底座锚定按压物理，并展示两格清线分镜与工作台表格）。
 
 最小结构：
 
 ```html
 <section class="ft-comic-panel">
   <header class="ft-comic-panel__head">
-    <h2 class="ft-comic-title">任务面板</h2>
-    <button type="button" class="ft-comic-btn" data-variant="primary">导出 PNG</button>
+    <div>
+      <span class="ft-comic-sticker">★ 核心突破</span>
+      <h2 class="ft-comic-title">机制分镜画板</h2>
+    </div>
+    <button type="button" class="ft-comic-btn" data-variant="primary">导出画板 PNG</button>
   </header>
-  <div class="ft-comic-zone">内层 1px #dfd8ec 弱边界零阴影内容区</div>
+  <article class="ft-comic-frame" data-hatch="true">
+    <span class="ft-comic-narrator">01 · 关键结论 ★</span>
+    <p>外圆内方清线分镜格与 45° 钢笔排线阴影垫。</p>
+  </article>
 </section>
 ```
 
