@@ -17,7 +17,7 @@
     <rect x="3" y="3" width="122" height="27" rx="6" fill="#1f1a24"/>
     <rect width="122" height="27" rx="6" fill="#fffdf8" stroke="#1f1a24" stroke-width="1.75"/>
     <rect x="2.5" y="2.5" width="117" height="22" rx="4" fill="#f6c445"/>
-    <text x="61" y="17.5" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', system-ui, sans-serif" font-size="11" font-weight="800" fill="#1f1a24">★ TASTE ZINE v3.1</text>
+    <text x="61" y="17.5" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', system-ui, sans-serif" font-size="11" font-weight="800" fill="#1f1a24">★ TASTE ZINE v3.3</text>
   </g>
 
   <!-- Bottom Row: 3 Personal Mood Pills -->
@@ -31,5 +31,5 @@
 
   <rect x="606" y="56" width="256" height="50" rx="8" fill="#fffdf8" stroke="#e4d9c8"/>
   <text x="620" y="75" font-family="'Inter', -apple-system, 'PingFang SC', system-ui, sans-serif" font-size="11" font-weight="700" fill="#2b4c9b">衣柜库存</text>
-  <text x="620" y="94" font-family="'Inter', -apple-system, 'PingFang SC', system-ui, sans-serif" font-size="12.5" fill="#4e4652">1 枚精简技能 · 4 套皮肤 · 6 组纯 CSS 样张</text>
+  <text x="620" y="94" font-family="'Inter', -apple-system, 'PingFang SC', system-ui, sans-serif" font-size="12.5" fill="#4e4652">1 枚精简技能 · 5 套皮肤 · 7 组纯 CSS 样张</text>
 </svg>

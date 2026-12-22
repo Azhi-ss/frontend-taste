@@ -1,0 +1,781 @@
+/* Blanc Panel: Haute-Couture White Sci-Fi Light-Table, 0px Architectural Cuts, 45deg Diamond Motif, Specular Meniscus Vitrine Slabs, Platinum Tuning-Fork Spectrum & 4 Symmetric Narrative Primitives. */
+.ft-blanc-shell {
+  --design-canvas: #fcfdff;
+  --design-zenith: #eaeff7;
+  --design-surface: #ffffff;
+  --design-subtle: #f6f8fc;
+  --design-prism-hover: #eef3fb;
+  --design-primary: #111318;
+  --design-secondary: #4e5462;
+  --design-muted: #5c6474;
+  --design-champagne-ink: #7a583b;
+  --design-champagne-bg: #faf5ef;
+  --design-slate-ink: #465062;
+  --design-slate-bg: #f3f6fb;
+  --design-hairline: #e1e5ee;
+  --design-hairline-strong: rgba(17, 19, 24, 0.28);
+  --design-on-dark: #ffffff;
+  --design-font-serif: "Didot", "Bodoni 72", "Cormorant Garamond", "Playfair Display", "Songti SC", "Noto Serif SC", "STSong", serif;
+  --design-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --design-font-mono: "SF Mono", "JetBrains Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  min-block-size: 100vh;
+  margin: 0;
+  background: linear-gradient(180deg, var(--design-zenith) 0%, var(--design-canvas) 320px, var(--design-canvas) 100%);
+  color: var(--design-primary);
+  font-family: var(--design-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ft-blanc-num {
+  font-family: var(--design-font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.ft-blanc-unit {
+  margin-inline-start: 3px;
+  color: var(--design-muted);
+  font-family: var(--design-font-sans);
+  font-size: 0.76em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Sticky Coordinate Top Bar */
+.ft-blanc-topbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  block-size: 50px;
+  padding: 0 32px;
+  background: rgba(252, 253, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(118%);
+  -webkit-backdrop-filter: blur(20px) saturate(118%);
+  border-block-end: 1px solid var(--design-hairline);
+}
+
+.ft-blanc-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ft-blanc-brand__name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.ft-blanc-brand__badge {
+  padding: 2px 6px;
+  border: 1px solid var(--design-hairline-strong);
+  font-family: var(--design-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ft-blanc-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ft-blanc-nav__link {
+  padding: 4px 0;
+  border-block-end: 1.5px solid transparent;
+  color: var(--design-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ft-blanc-nav__link[aria-current="page"] {
+  color: var(--design-primary);
+  font-weight: 600;
+  border-block-end-color: var(--design-primary);
+}
+
+.ft-blanc-cta {
+  box-sizing: border-box;
+  padding: 6px 13px;
+  border: 1px solid var(--design-primary);
+  border-radius: 0;
+  background: var(--design-primary);
+  color: var(--design-on-dark);
+  font-family: var(--design-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Act I: Light-Table Plinth Hero (.ft-blanc-plinth) */
+.ft-blanc-plinth {
+  position: relative;
+  box-sizing: border-box;
+  max-inline-size: 1180px;
+  margin: 24px auto 0;
+  padding: 36px 40px 34px;
+  border: 1px solid var(--design-hairline);
+  background-color: var(--design-canvas);
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.ft-blanc-kicker {
+  margin: 0 0 10px;
+  color: var(--design-muted);
+  font-family: var(--design-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.ft-blanc-display {
+  margin: 0 0 8px;
+  font-family: var(--design-font-serif);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.ft-blanc-display em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.ft-blanc-subtitle {
+  margin: 0 0 12px;
+  font-family: var(--design-font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--design-primary);
+}
+
+.ft-blanc-lead {
+  margin: 0 0 22px;
+  max-inline-size: 46ch;
+  color: var(--design-secondary);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.ft-blanc-gyro-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ft-blanc-gyro-svg {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  block-size: auto;
+  display: block;
+}
+
+.ft-blanc-reticle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--design-secondary);
+  font-family: var(--design-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ft-blanc-reticle__box {
+  inline-size: 26px;
+  block-size: 26px;
+  border: 1px solid var(--design-hairline-strong);
+  background: var(--design-surface);
+  color: var(--design-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Main Atelier Container */
+.ft-blanc-main {
+  box-sizing: border-box;
+  max-inline-size: 1180px;
+  margin: 0 auto;
+  padding: 32px 0 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* C08: Zero-Rest Specular Meniscus Vitrine Grid (.ft-blanc-vitrine & .ft-blanc-tile) */
+.ft-blanc-vitrine {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ft-blanc-tile {
+  position: relative;
+  box-sizing: border-box;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--design-hairline);
+  border-radius: 0;
+  background: var(--design-surface);
+  overflow: hidden;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.ft-blanc-bracket {
+  position: absolute;
+  inline-size: 8px;
+  block-size: 8px;
+  border-color: var(--design-primary);
+  border-style: solid;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.ft-blanc-bracket--tl { inset-block-start: 4px; inset-inline-start: 4px; border-width: 1.5px 0 0 1.5px; }
+.ft-blanc-bracket--tr { inset-block-start: 4px; inset-inline-end: 4px; border-width: 1.5px 1.5px 0 0; }
+.ft-blanc-bracket--bl { inset-block-end: 4px; inset-inline-start: 4px; border-width: 0 0 1.5px 1.5px; }
+.ft-blanc-bracket--br { inset-block-end: 4px; inset-inline-end: 4px; border-width: 0 1.5px 1.5px 0; }
+
+.ft-blanc-tile__kicker {
+  margin: 0 0 12px;
+  color: var(--design-muted);
+  font-family: var(--design-font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ft-blanc-tile__kpi {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-blanc-tile__sub {
+  margin: 0;
+  color: var(--design-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Split 2-Column Analytical Grid */
+.ft-blanc-grid-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.ft-blanc-panel {
+  box-sizing: border-box;
+  padding: 22px 24px;
+  border: 1px solid var(--design-hairline);
+  background: var(--design-surface);
+}
+
+.ft-blanc-panel__title {
+  margin: 0 0 16px;
+  font-family: var(--design-font-serif);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+/* C09: Platinum Tuning-Fork 5-Fold Spectrum (.ft-blanc-spectrum) */
+.ft-blanc-spectrum {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 12px;
+  block-size: 156px;
+  padding: 16px 12px 0;
+  border-block-end: 1px solid var(--design-primary);
+}
+
+.ft-blanc-fork {
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ft-blanc-fork__val {
+  margin-block-end: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-blanc-fork__stem {
+  position: relative;
+  inline-size: 1.5px;
+  block-size: 72%;
+  background: var(--design-primary);
+}
+
+.ft-blanc-fork__stem[data-pct="89"] { block-size: 89%; }
+.ft-blanc-fork__stem[data-pct="78"] { block-size: 78%; }
+.ft-blanc-fork__stem[data-pct="82"] { block-size: 82%; }
+.ft-blanc-fork__stem[data-pct="74"] { block-size: 74%; }
+.ft-blanc-fork__stem[data-pct="80"] { block-size: 80%; }
+
+.ft-blanc-fork__node {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: 50%;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1.5px solid var(--design-primary);
+  background: var(--design-surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ft-blanc-spectrum__labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-block-start: 8px;
+  text-align: center;
+  color: var(--design-muted);
+  font-family: var(--design-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Borderless Hairline Table */
+.ft-blanc-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ft-blanc-table th {
+  padding: 0 0 9px;
+  border-block-end: 1px solid var(--design-primary);
+  color: var(--design-muted);
+  font-family: var(--design-font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.ft-blanc-table td {
+  padding: 10px 8px 10px 0;
+  border-block-end: 1px solid var(--design-hairline);
+  color: var(--design-secondary);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-blanc-table .is-num {
+  text-align: right;
+  color: var(--design-primary);
+  white-space: nowrap;
+  padding-inline-end: 0;
+}
+
+/* ==========================================================================
+   4 SYMMETRIC NARRATIVE & EVIDENCE PRIMITIVES (Atelier Blanc Couture Parity)
+   ========================================================================== */
+
+/* 1. Architectural Hairline Collapsible Evidence Drawer (<details class="ft-blanc-drawer">) */
+.ft-blanc-panel:has(+ .ft-blanc-drawer) {
+  border-block-end-width: 0;
+}
+
+.ft-blanc-drawer {
+  border: 1px solid var(--design-hairline);
+  border-radius: 0;
+  background: var(--design-surface);
+}
+
+.ft-blanc-drawer[data-standalone="true"] {
+  border: 1px solid var(--design-hairline-strong);
+}
+
+.ft-blanc-drawer > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--design-subtle);
+  color: var(--design-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ft-blanc-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ft-blanc-drawer[open] > summary {
+  border-block-end: 1px solid var(--design-hairline);
+}
+
+.ft-blanc-drawer__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--design-muted);
+  font-family: var(--design-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.ft-blanc-drawer:not([open]) > summary .ft-blanc-drawer__meta::after {
+  content: "+";
+  font-size: 14px;
+  color: var(--design-primary);
+}
+
+.ft-blanc-drawer[open] > summary .ft-blanc-drawer__meta::after {
+  content: "×";
+  font-size: 14px;
+  color: var(--design-primary);
+}
+
+.ft-blanc-drawer__body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 2. C06 Double-Hairline Woven Couture Care-Label Epistemic Slips (.ft-blanc-pill[data-state]) */
+.ft-blanc-pill-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ft-blanc-pill {
+  box-sizing: border-box;
+  padding: 3px;
+  border: 1px solid rgba(17, 19, 24, 0.18);
+  border-radius: 0;
+  background: var(--design-surface);
+}
+
+.ft-blanc-pill__seam {
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(17, 19, 24, 0.08);
+  border-inline-start: 2.5px solid var(--design-primary);
+  color: var(--design-primary);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-blanc-pill[data-state="fact"] .ft-blanc-pill__seam {
+  border-inline-start-color: var(--design-primary);
+  background: var(--design-surface);
+}
+
+.ft-blanc-pill[data-state="assumption"] .ft-blanc-pill__seam {
+  border-inline-start-color: var(--design-champagne-ink);
+  background: var(--design-champagne-bg);
+  color: var(--design-champagne-ink);
+}
+
+.ft-blanc-pill[data-state="unknown"] .ft-blanc-pill__seam {
+  border-inline-start-color: var(--design-slate-ink);
+  background: var(--design-slate-bg);
+  color: var(--design-slate-ink);
+}
+
+/* 3. C03 Pure-CSS Optical Vernier Caliper Gain Comparator (.ft-blanc-vernier / .ft-blanc-ab) */
+.ft-blanc-ab,
+.ft-blanc-vernier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ft-blanc-ab__row {
+  padding: 11px 14px;
+  border: 1px solid var(--design-hairline);
+  background: var(--design-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ft-blanc-ab__row[data-winner="true"] {
+  border-color: var(--design-hairline-strong);
+  background: var(--design-surface);
+}
+
+.ft-blanc-ab__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.ft-blanc-ab__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--design-primary);
+}
+
+.ft-blanc-ab__badge {
+  padding: 1px 6px;
+  background: var(--design-primary);
+  color: var(--design-on-dark);
+  font-family: var(--design-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.ft-blanc-ab__value {
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-blanc-ab__track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 9px;
+  display: flex;
+  align-items: center;
+}
+
+.ft-blanc-ab__track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 1px;
+  background: rgba(17, 19, 24, 0.22);
+}
+
+.ft-blanc-ab__fill {
+  position: relative;
+  display: block;
+  block-size: 2.5px;
+  inline-size: 50%;
+  background: var(--design-muted);
+}
+
+.ft-blanc-ab__row[data-winner="true"] .ft-blanc-ab__fill {
+  background: var(--design-primary);
+}
+
+/* 45deg Rotated Vernier Diamond Cursor at the tip of the Optical Caliper Fill */
+.ft-blanc-ab__fill::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -4px;
+  inset-block-start: 50%;
+  inline-size: 7px;
+  block-size: 7px;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ft-blanc-ab__fill[data-pct="40"] { inline-size: 40%; }
+.ft-blanc-ab__fill[data-pct="49"] { inline-size: 49%; }
+.ft-blanc-ab__fill[data-pct="58"] { inline-size: 58%; }
+.ft-blanc-ab__fill[data-pct="60"] { inline-size: 60%; }
+.ft-blanc-ab__fill[data-pct="65"] { inline-size: 65%; }
+.ft-blanc-ab__fill[data-pct="74"] { inline-size: 74%; }
+.ft-blanc-ab__fill[data-pct="80"] { inline-size: 80%; }
+.ft-blanc-ab__fill[data-pct="92"] { inline-size: 92%; }
+.ft-blanc-ab__fill[data-pct="100"] { inline-size: 100%; }
+
+/* 4. Couture Platinum Thread & 45deg Diamond Evolution Timeline (.ft-blanc-timeline) */
+.ft-blanc-timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding-inline-start: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ft-blanc-timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 4px;
+  inline-size: 1px;
+  background: rgba(17, 19, 24, 0.18);
+}
+
+.ft-blanc-timeline__step {
+  position: relative;
+  padding: 11px 14px;
+  border: 1px solid var(--design-hairline);
+  background: var(--design-surface);
+}
+
+.ft-blanc-timeline__step::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-start: -21px;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1px solid var(--design-muted);
+  background: var(--design-surface);
+}
+
+.ft-blanc-timeline__step[data-step="pivot"]::before {
+  border-color: var(--design-champagne-ink);
+  background: var(--design-champagne-ink);
+  transform: rotate(45deg);
+}
+
+.ft-blanc-timeline__step[data-step="lock"] {
+  border-color: var(--design-hairline-strong);
+  background: var(--design-subtle);
+}
+
+.ft-blanc-timeline__step[data-step="lock"]::before {
+  border-color: var(--design-primary);
+  background: var(--design-primary);
+  transform: rotate(45deg);
+}
+
+.ft-blanc-timeline__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 4px;
+}
+
+.ft-blanc-timeline__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--design-primary);
+}
+
+.ft-blanc-timeline__step[data-step="kill"] .ft-blanc-timeline__title {
+  font-weight: 500;
+  color: var(--design-muted);
+}
+
+.ft-blanc-timeline__meta {
+  color: var(--design-muted);
+  font-family: var(--design-font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ft-blanc-timeline__desc {
+  margin: 0;
+  color: var(--design-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ft-blanc-note {
+  margin-block-end: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--design-hairline);
+  background: var(--design-subtle);
+  color: var(--design-secondary);
+  font-family: var(--design-font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ft-blanc-tile:hover {
+    background: linear-gradient(135deg, var(--design-prism-hover) 0%, var(--design-surface) 62%);
+    border-color: var(--design-hairline-strong);
+  }
+  .ft-blanc-tile:hover .ft-blanc-bracket {
+    opacity: 1;
+  }
+  .ft-blanc-drawer > summary:hover {
+    background: var(--design-prism-hover);
+  }
+}
+
+.ft-blanc-cta:focus-visible,
+.ft-blanc-nav__link:focus-visible,
+.ft-blanc-drawer > summary:focus-visible {
+  outline: 2px solid var(--design-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 920px) {
+  .ft-blanc-plinth,
+  .ft-blanc-grid-2col,
+  .ft-blanc-pill-group {
+    grid-template-columns: 1fr;
+  }
+  .ft-blanc-vitrine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-blanc-tile,
+  .ft-blanc-bracket {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ft-blanc-plinth,
+  .ft-blanc-tile,
+  .ft-blanc-panel,
+  .ft-blanc-drawer,
+  .ft-blanc-pill,
+  .ft-blanc-ab__row,
+  .ft-blanc-timeline__step,
+  .ft-blanc-cta {
+    border-color: CanvasText;
+  }
+  .ft-blanc-ab__fill,
+  .ft-blanc-fork__stem,
+  .ft-blanc-timeline::before {
+    background: Highlight;
+  }
+}

@@ -1,8 +1,8 @@
 # Visual Themes
 
-`frontend-taste` 采用「共享第一层通用审美底座 + 并列四套视觉主题」架构，全部共享 `--design-*` 语义变量契约、无衬线等高基线数字（`lining-nums tabular-nums`）与无障碍底线。
+`frontend-taste` 采用「共享第一层通用审美底座 + 并列五套视觉主题」架构，全部共享 `--design-*` 语义变量契约、无衬线等高基线数字（`lining-nums tabular-nums`）与无障碍底线。
 
-## 四主题选型矩阵
+## 五主题选型矩阵
 
 | 主题标识 | 气质定位 | 典型主场 | 跨界与让位边界 | 规范与组件 |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | `cupertino-tonal` (`clean`) | **精修银白 · 汇报镇场** | FDE 阶段评审投屏、分步定盘对比、ROI 与消融实验定量大榜 | **破格选用**：一页纸定量进展与吞吐监控；**让位**：多轮约束输入筛选切 `spatial-studio` | [cupertino-tonal.md](cupertino-tonal.md) · [cupertino-tonal.dtcg.json](../tokens/cupertino-tonal.dtcg.json) · `tonal-panel` |
 | `scholarly-atlas` (`atlas`) | **温润宣纸 · 谱系溯源** | 知识图谱、本体树与多支汇合谱系、标准/文献/台账引注核验 | **破格选用**：证据链与法规条款逐条核对；**让位**：参数寻优作业或商业 KPI 投屏 | [scholarly-atlas.md](scholarly-atlas.md) · [scholarly-atlas.dtcg.json](../tokens/scholarly-atlas.dtcg.json) · `tree-card` · `evidence-card` |
 | `spatial-studio` (`studio`) | **清透冰雾 · 空间协作** | AI4S 与工程研发工作台、约束指令舱、多方案重排审核与实测核对 | **破格选用**：人机多轮协同筛选空间；**让位**：纯静态汇报切 `clean`，长文慢读切 `atlas` | [spatial-studio.md](spatial-studio.md) · [spatial-studio.dtcg.json](../tokens/spatial-studio.dtcg.json) · `spatial-panel` |
+| `atelier-blanc` (`blanc`) | **高定白瓷 · 科幻光桌** | 旗舰模型/开源官宣门面页、三维分子与材料微观机理展台、Keynote 高动态交互原型（内置 AI 八维物理动态母法） | **破格选用**：需要强科幻感官张力与多维动态编排的舞台式 Demo；**让位**：日常高频多筛选项盯盘切 `spatial-studio` | [atelier-blanc.md](atelier-blanc.md) · [atelier-blanc.dtcg.json](../tokens/atelier-blanc.dtcg.json) · `blanc-panel` |
 
 ## 按需注入
 
@@ -18,4 +19,5 @@ python3 skills/frontend-taste-inject/scripts/inject.py                # comic（
 python3 skills/frontend-taste-inject/scripts/inject.py --theme clean  # cupertino-tonal
 python3 skills/frontend-taste-inject/scripts/inject.py --theme atlas  # scholarly-atlas
 python3 skills/frontend-taste-inject/scripts/inject.py --theme studio # spatial-studio
+python3 skills/frontend-taste-inject/scripts/inject.py --theme blanc  # atelier-blanc (couture / kinetic)
 ```

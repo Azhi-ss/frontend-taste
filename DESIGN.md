@@ -182,13 +182,14 @@ components:
 
 ## Overview
 
-融合电影胶片美术（Wes Anderson 同底色温矿物水粉与 Annie Atkins 模切道具）、法比清线漫画（Hergé 贴顶旁白分镜格）与波普印刷（《平行宇宙》局部 45° 钢笔排线阴影垫）的手作纸墨视觉系统。保留实墨硬阴影、模切贴纸与明黄主按钮张力，同时以胶片级色域统调与“外圆内方”骨骼消除模板感。
+融合电影胶片美术（Wes Anderson 同底色温矿物水粉与 Annie Atkins 模切道具）、法比清线漫画（Hergé 贴顶旁白分镜格）与波普印刷（45° 钢笔排线阴影垫）的手作纸墨视觉系统。保留实墨硬阴影、模切贴纸与明黄主按钮张力，以同源色域与“外圆内方”骨骼消除模板感。
 
-跨场景四主题路由（遵循官方 `google-labs-code/design.md` 单文件规范）：
-- `comic`（本文件）：机制科普白板、个人效率工具、对话气泡与灵感游乐场。
-- `cupertino-tonal`（`clean`）：FDE 汇报投屏、分步定盘对比看板与消融定量大榜。
-- `scholarly-atlas`（`atlas`）：知识图谱、多支谱系血缘与标准文献溯源慢读。
-- `spatial-studio`（`studio`）：AI4S 与工程研发工作台、约束指令舱与多方案筛选审核。
+跨场景五主题路由（`google-labs-code/design.md` 单文件规范）：
+- `comic`（本文件）：机制科普白板、效率小工具、对话气泡与灵感游乐场。
+- `cupertino-tonal`（`clean`）：汇报投屏、分步定盘看板与消融定量大榜。
+- `scholarly-atlas`（`atlas`）：知识图谱、谱系血缘与文献溯源慢读。
+- `spatial-studio`（`studio`）：AI4S 研发工作台、约束指令舱与多方案筛选。
+- `atelier-blanc`（`blanc`）：高定白瓷科幻光桌、3D 分子/精密陈列与八维动态展台。
 
 ## Colors
 

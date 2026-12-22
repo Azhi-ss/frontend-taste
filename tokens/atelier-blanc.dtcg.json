@@ -1,0 +1,62 @@
+{
+  "$description": "Atelier Blanc Kinetic v1.0 (frontend-taste v3.3) W3C DTCG 2025.10 Design Tokens — Haute-Couture White Sci-Fi Light-Table & 8-Axis Generative Motion System",
+  "color": {
+    "surface": {
+      "canvas": { "$type": "color", "$value": "#FCFDFF", "$description": "Grand Palais softbox pure white light-table cyclorama" },
+      "zenith": { "$type": "color", "$value": "#EAEFF7", "$description": "Cool Parisian skylight zenith gradient band" },
+      "stage": { "$type": "color", "$value": "#FFFFFF", "$description": "Zero-distortion architectural vitrine glass slab surface" },
+      "subtle": { "$type": "color", "$value": "#F6F8FC", "$description": "Recessed telemetry header bar and couture dossier summary band" },
+      "prismHover": { "$type": "color", "$value": "#EEF3FB", "$description": "Studio softbox meniscus sheen highlight tint on hovered vitrine slabs" },
+      "chalkAlt": { "$type": "color", "$value": "#F7F5F0", "$description": "Optional warm atelier chalk sub-palette canvas" },
+      "crystalAlt": { "$type": "color", "$value": "#F0F4FA", "$description": "Optional diamond-ice optical lab sub-palette canvas" }
+    },
+    "ink": {
+      "primary": { "$type": "color", "$value": "#111318", "$description": "Obsidian sumi ink for headlines, vernier diamond cursor, and active underlines (18.4:1 AAA)" },
+      "secondary": { "$type": "color", "$value": "#4E5462", "$description": "Editorial prose and metric subtitle ink (7.64:1 AAA on white)" },
+      "muted": { "$type": "color", "$value": "#5C6474", "$description": "10px uppercase tracked coordinate micro-type and 400-weight physical unit ink (5.97:1 AA+)" },
+      "onDark": { "$type": "color", "$value": "#FFFFFF", "$description": "Crisp white label ink on solid #111318 overdrive CTA and active reticles" }
+    },
+    "epistemic": {
+      "factInk": { "$type": "color", "$value": "#111318", "$description": "Verified fact stamp & 2.5px left couture spine on white care-label" },
+      "mechanismInk": { "$type": "color", "$value": "#7A583B", "$description": "Champagne-bronze mechanism stamp & spine (6.08:1 AA+ on #FAF5EF)" },
+      "mechanismBg": { "$type": "color", "$value": "#FAF5EF", "$description": "Warm nacre silk fill inside mechanism care-label seam" },
+      "boundaryInk": { "$type": "color", "$value": "#465062", "$description": "Cool platinum-slate physical boundary stamp & spine (7.38:1 AAA on #F3F6FB)" },
+      "boundaryBg": { "$type": "color", "$value": "#F3F6FB", "$description": "Cool optical mist fill inside boundary care-label seam" }
+    },
+    "border": {
+      "hairline": { "$type": "color", "$value": "#E1E5EE", "$description": "1px architectural grid and borderless ledger rule" },
+      "hairlineStrong": { "$type": "color", "$value": "rgba(17, 19, 24, 0.28)", "$description": "Hovered vitrine meniscus rim, reticle frame, and care-label outer stitch" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "editorialSerif": { "$type": "fontFamily", "$value": ["Didot", "Bodoni 72", "Cormorant Garamond", "Playfair Display", "Songti SC", "Noto Serif SC", "STSong", "serif"], "$description": "High-contrast Parisian couture serif exclusively for hero & section display titles" },
+      "sans": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "system-ui", "sans-serif"] },
+      "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "system-ui", "sans-serif"], "$description": "Strict sans-serif lining-nums tabular-nums stack for ballistic odometers, vernier calipers, and aligned audit tables" },
+      "mono": { "$type": "fontFamily", "$value": ["SF Mono", "JetBrains Mono", "SFMono-Regular", "ui-monospace", "Menlo", "Consolas", "monospace"] }
+    }
+  },
+  "dimension": {
+    "radius": {
+      "sharp": { "$type": "dimension", "$value": "0px", "$description": "Canonical architectural razor-square corner across slabs, reticles, care-labels, and drawers" },
+      "micro": { "$type": "dimension", "$value": "2px", "$description": "Maximum permitted micro-chamfer" }
+    },
+    "motif": {
+      "reticleBox": { "$type": "dimension", "$value": "26px" },
+      "vernierDiamond": { "$type": "dimension", "$value": "9px" },
+      "tuningForkStem": { "$type": "dimension", "$value": "1.5px" }
+    }
+  },
+  "kinetic": {
+    "spring": {
+      "stiffness": { "$type": "number", "$value": 180 },
+      "damping": { "$type": "number", "$value": 14 }
+    },
+    "photons": {
+      "defaultBudget": { "$type": "number", "$value": 1100 }
+    },
+    "tilt": {
+      "maxDegrees": { "$type": "number", "$value": 7 }
+    }
+  }
+}

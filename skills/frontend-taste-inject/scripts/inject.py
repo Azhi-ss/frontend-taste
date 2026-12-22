@@ -27,6 +27,10 @@ THEME_PATHS = {
     'studio': 'themes/spatial-studio.md',
     'spatial': 'themes/spatial-studio.md',
     'bohrium': 'themes/spatial-studio.md',
+    'atelier-blanc': 'themes/atelier-blanc.md',
+    'blanc': 'themes/atelier-blanc.md',
+    'couture': 'themes/atelier-blanc.md',
+    'kinetic': 'themes/atelier-blanc.md',
 }
 
 
@@ -43,7 +47,7 @@ def resolve_target_path(path_arg, theme_arg):
         key = theme_arg.strip().lower()
         if key not in THEME_PATHS:
             raise TasteError(
-                'unknown theme {!r}; supported: comic, cupertino-tonal (clean), scholarly-atlas (atlas), spatial-studio (studio)'.format(
+                'unknown theme {!r}; supported: comic, cupertino-tonal (clean), scholarly-atlas (atlas), spatial-studio (studio), atelier-blanc (blanc)'.format(
                     theme_arg))
         resolved = THEME_PATHS[key]
         if path_arg is not None and path_arg != resolved:

@@ -12,9 +12,10 @@
 | [Tree Card](tree-card/) | `scholarly-atlas` | 四形正交微标、跨界端口、多支汇合谱系边、无衬线等高数字与书刊底线 Tab | [CSS](tree-card/tree-card.css) · [HTML](tree-card/tree-card.html) |
 | [Evidence Card](evidence-card/) | `scholarly-atlas` | 中文学科刊头、透明底左铜线引注、三列核验表、典籍卷宗折叠页、考据书签方签、Booktabs 落差条与标准演进轴 | [CSS](evidence-card/evidence-card.css) · [HTML](evidence-card/evidence-card.html) |
 | [Spatial Panel](spatial-panel/) | `spatial-studio` | `#F7FAFE` 折叠图标轨、零阴影指令舱、`6px` 同心光晕卡、含氧软槽折叠舱、科研边界微签、靛蓝增益条与寻优轴 | [CSS](spatial-panel/spatial-panel.css) · [HTML](spatial-panel/spatial-panel.html) |
+| [Blanc Panel](blanc-panel/) | `atelier-blanc` | `0px` 直角高定净白光桌、陀螺标尺舞台、悬停水光棱镜砖、铂金音叉光谱、直角档案抽屉、双发丝线水洗标三态签与光学游标尺 | [CSS](blanc-panel/blanc-panel.css) · [HTML](blanc-panel/blanc-panel.html) |
 
 ## 模块契约
 
 - 扁平目录 `components/<slug>/`，包含 `README.md`（四节）与零内联 `style=""` 的 **纯 HTML + CSS 静态样式样张**（不含业务 JS 状态机；交互态通过 DOM 属性或原生 CSS 伪类展示）。
-- 四套主题在保持零视觉串味的前提下共享 **4 类对位叙事/证据原语**（折叠硬证据 `<details>` 抽屉、三态左脊认知微签 `data-state="fact|assumption|unknown"`、纯 CSS 基线增益对比条、三态演进时间轴 `data-step="kill|pivot|lock"`）。
+- 五套主题在保持零视觉串味的前提下共享 **4 类对位叙事/证据原语**（折叠硬证据 `<details>` 抽屉、三态左脊认知微签 `data-state="fact|assumption|unknown"`、纯 CSS 基线增益对比条、三态演进时间轴 `data-step="kill|pivot|lock"`）。
 - 统一消费 `--design-*` 语义变量（零硬编码孤儿色值，不含具体项目接口或私有业务规则），支持触屏 `:hover` 门控、窄屏 `16px` 输入、`prefers-reduced-motion` 与 `forced-colors`。

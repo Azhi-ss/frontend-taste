@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Blanc Kinetic · 静态样式样张</title>
+  <link rel="stylesheet" href="blanc-panel.css">
+</head>
+<body class="ft-blanc-shell">
+  <header class="ft-blanc-topbar">
+    <div class="ft-blanc-brand">
+      <span class="ft-blanc-brand__name">Atelier Blanc</span>
+      <span class="ft-blanc-brand__badge">Kinetic Light-Table</span>
+    </div>
+    <nav class="ft-blanc-nav" aria-label="展台章节">
+      <a class="ft-blanc-nav__link" href="#plinth" aria-current="page">01 · 光桌舞台</a>
+      <a class="ft-blanc-nav__link" href="#vitrine">02 · 水光棱镜</a>
+      <a class="ft-blanc-nav__link" href="#evidence">03 · 核验档案</a>
+    </nav>
+    <button class="ft-blanc-cta" type="button">触发相位校准</button>
+  </header>
+
+  <section class="ft-blanc-plinth" id="plinth" aria-label="三维构象与陀螺瞄准舞台">
+    <div>
+      <p class="ft-blanc-kicker ft-blanc-num">SPECIMEN N° 05 · STEREO PARITY · BATCH OPT-2026</p>
+      <h1 class="ft-blanc-display">Laque <em>Cinétique</em></h1>
+      <p class="ft-blanc-subtitle">对映体三维构象与离轴相位光桌展台</p>
+      <p class="ft-blanc-lead">首屏保持净白摄影棚留白与高对比度衬线刊头，交互页挂载常驻三维爆炸拆解画布、涡流光子场与实时陀螺投影锁定环，定量刻度统一交由下方光学游标尺对齐。</p>
+
+      <div class="ft-blanc-vernier" aria-label="首屏主指标光学游标尺">
+        <div class="ft-blanc-ab__row" data-winner="true">
+          <div class="ft-blanc-ab__head">
+            <span class="ft-blanc-ab__label">
+              <span>反对称残差算子 M2 vs 全局基线 B0</span>
+              <span class="ft-blanc-ab__badge">+11.5 pp</span>
+            </span>
+            <span class="ft-blanc-ab__value ft-blanc-num">0.8020<span class="ft-blanc-unit">AUC</span></span>
+          </div>
+          <div class="ft-blanc-ab__track">
+            <span class="ft-blanc-ab__fill" data-pct="80"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-blanc-gyro-stage">
+      <svg class="ft-blanc-gyro-svg" viewBox="0 0 280 220" role="img" aria-label="纯白瓷构象雕塑与陀螺游标锁定环示意">
+        <ellipse cx="144" cy="182" rx="92" ry="18" fill="#EAEFF7" />
+        <circle cx="144" cy="108" r="76" fill="none" stroke="#111318" stroke-opacity="0.16" stroke-width="1" />
+        <circle cx="144" cy="108" r="52" fill="none" stroke="#7A583B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="16 8 4 8" />
+        <line x1="92" y1="126" x2="144" y2="108" stroke="#788296" stroke-width="7" stroke-linecap="round" />
+        <line x1="144" y1="108" x2="188" y2="74" stroke="#788296" stroke-width="7" stroke-linecap="round" />
+        <line x1="144" y1="108" x2="184" y2="138" stroke="#788296" stroke-width="6" stroke-linecap="round" />
+        <circle cx="92" cy="126" r="15" fill="#FFFFFF" stroke="#8C96A8" stroke-width="1.5" />
+        <circle cx="184" cy="138" r="14" fill="#FFFFFF" stroke="#8C96A8" stroke-width="1.5" />
+        <circle cx="144" cy="108" r="18" fill="#FAF5EF" stroke="#7A583B" stroke-width="1.6" />
+        <circle cx="188" cy="74" r="19" fill="#FAF5EF" stroke="#7A583B" stroke-width="1.6" />
+        <polyline points="144,108 112,42 54,42" fill="none" stroke="#7A583B" stroke-width="1" />
+        <rect x="140" y="104" width="8" height="8" fill="none" stroke="#111318" stroke-width="1" />
+      </svg>
+      <div class="ft-blanc-reticle">
+        <span>LOCK C* PARITY · (R) ⇄ (S)</span>
+        <span class="ft-blanc-reticle__box">⇄</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="ft-blanc-main">
+    <section class="ft-blanc-vitrine" id="vitrine" aria-label="静态零畸变悬停水光棱镜指标砖">
+      <article class="ft-blanc-tile">
+        <span class="ft-blanc-bracket ft-blanc-bracket--tl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--tr"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--bl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--br"></span>
+        <p class="ft-blanc-tile__kicker">AXIS 01 · OPEN RETRIEVAL</p>
+        <p class="ft-blanc-tile__kpi ft-blanc-num">0.7119<span class="ft-blanc-unit">AUC</span></p>
+        <p class="ft-blanc-tile__sub">同构五折零骨架泄漏盲测 · 非劣效 p = 0.650</p>
+      </article>
+
+      <article class="ft-blanc-tile">
+        <span class="ft-blanc-bracket ft-blanc-bracket--tl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--tr"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--bl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--br"></span>
+        <p class="ft-blanc-tile__kicker">AXIS 02 · CLIFF DETECTION</p>
+        <p class="ft-blanc-tile__kpi ft-blanc-num">0.8020<span class="ft-blanc-unit">AUC</span></p>
+        <p class="ft-blanc-tile__sub">对映体悬崖 0.6044 · 双键几何切片 0.6704</p>
+      </article>
+
+      <article class="ft-blanc-tile">
+        <span class="ft-blanc-bracket ft-blanc-bracket--tl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--tr"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--bl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--br"></span>
+        <p class="ft-blanc-tile__kicker">AXIS 03 · DIRECTED CORR</p>
+        <p class="ft-blanc-tile__kpi ft-blanc-num">0.3215<span class="ft-blanc-unit">ρ</span></p>
+        <p class="ft-blanc-tile__sub">经验贝叶斯收缩增益 +0.0607 · 10/10 折胜出</p>
+      </article>
+
+      <article class="ft-blanc-tile">
+        <span class="ft-blanc-bracket ft-blanc-bracket--tl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--tr"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--bl"></span>
+        <span class="ft-blanc-bracket ft-blanc-bracket--br"></span>
+        <p class="ft-blanc-tile__kicker">AXIS 04 · EXPLICIT PARITY</p>
+        <p class="ft-blanc-tile__kpi ft-blanc-num">100.0<span class="ft-blanc-unit">%</span></p>
+        <p class="ft-blanc-tile__sub">显式单中心三维反射闭环 · 辅助评估省 15.5×</p>
+      </article>
+    </section>
+
+    <div class="ft-blanc-grid-2col">
+      <div>
+        <section class="ft-blanc-panel" aria-label="铂金音叉五折光谱与对位台账">
+          <h2 class="ft-blanc-panel__title">五折同构分布音叉谱与校准台账</h2>
+          <div class="ft-blanc-spectrum" role="img" aria-label="五折指标音叉分布高度 0.892 至 0.783">
+            <div class="ft-blanc-fork"><span class="ft-blanc-fork__val">0.892</span><span class="ft-blanc-fork__stem" data-pct="89"><span class="ft-blanc-fork__node"></span></span></div>
+            <div class="ft-blanc-fork"><span class="ft-blanc-fork__val">0.776</span><span class="ft-blanc-fork__stem" data-pct="78"><span class="ft-blanc-fork__node"></span></span></div>
+            <div class="ft-blanc-fork"><span class="ft-blanc-fork__val">0.816</span><span class="ft-blanc-fork__stem" data-pct="82"><span class="ft-blanc-fork__node"></span></span></div>
+            <div class="ft-blanc-fork"><span class="ft-blanc-fork__val">0.744</span><span class="ft-blanc-fork__stem" data-pct="74"><span class="ft-blanc-fork__node"></span></span></div>
+            <div class="ft-blanc-fork"><span class="ft-blanc-fork__val">0.783</span><span class="ft-blanc-fork__stem" data-pct="78"><span class="ft-blanc-fork__node"></span></span></div>
+          </div>
+          <div class="ft-blanc-spectrum__labels">
+            <span>Fold 0</span><span>Fold 1</span><span>Fold 2</span><span>Fold 3</span><span>Fold 4</span>
+          </div>
+
+          <table class="ft-blanc-table">
+            <thead>
+              <tr>
+                <th scope="col">切片方案</th>
+                <th scope="col" class="is-num">手性距离</th>
+                <th scope="col" class="is-num">几何悬崖</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>B0 · 全局无向单分子基线</td>
+                <td class="is-num">0.4753</td>
+                <td class="is-num">0.7226</td>
+              </tr>
+              <tr>
+                <td>M1 · 清零奇对称三维切片对照</td>
+                <td class="is-num">0.4827</td>
+                <td class="is-num">0.6654</td>
+              </tr>
+              <tr>
+                <td>M2 · 完整反对称残差与方差收缩</td>
+                <td class="is-num">0.6044</td>
+                <td class="is-num">0.8020</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <details class="ft-blanc-drawer" id="evidence" open>
+          <summary>
+            <span>高定档案抽屉 · 三态水洗标与光学游标增益对比</span>
+            <span class="ft-blanc-drawer__meta">N=302 · 5-FOLD CV</span>
+          </summary>
+          <div class="ft-blanc-drawer__body">
+            <div class="ft-blanc-pill-group" role="list" aria-label="三态水洗标认知说明">
+              <div class="ft-blanc-pill" data-state="fact" role="listitem">
+                <div class="ft-blanc-pill__seam">实测事实 · 双集群 10/10 折零梯度漂移闭环</div>
+              </div>
+              <div class="ft-blanc-pill" data-state="assumption" role="listitem">
+                <div class="ft-blanc-pill__seam">核心机理 · 单标量正交消去拓宽分离角 +28.7°</div>
+              </div>
+              <div class="ft-blanc-pill" data-state="unknown" role="listitem">
+                <div class="ft-blanc-pill__seam">物理边界 · 隐去手性标记后隐式生成回落 40.0%</div>
+              </div>
+            </div>
+
+            <div class="ft-blanc-ab" aria-label="光学游标增益对照">
+              <div class="ft-blanc-ab__row" data-winner="true">
+                <div class="ft-blanc-ab__head">
+                  <span class="ft-blanc-ab__label">
+                    <span>闭式超球面正交消去 (κ = 0.783)</span>
+                    <span class="ft-blanc-ab__badge">+41.7 pp</span>
+                  </span>
+                  <span class="ft-blanc-ab__value">91.7<span class="ft-blanc-unit">%</span></span>
+                </div>
+                <div class="ft-blanc-ab__track">
+                  <span class="ft-blanc-ab__fill" data-pct="92"></span>
+                </div>
+              </div>
+
+              <div class="ft-blanc-ab__row">
+                <div class="ft-blanc-ab__head">
+                  <span class="ft-blanc-ab__label">稠密适配器基线 (10.6M 参数)</span>
+                  <span class="ft-blanc-ab__value">50.0<span class="ft-blanc-unit">%</span></span>
+                </div>
+                <div class="ft-blanc-ab__track">
+                  <span class="ft-blanc-ab__fill" data-pct="49"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <aside class="ft-blanc-panel" aria-label="动态光桌遥测说明与演进时间轴">
+        <div class="ft-blanc-note" role="note" aria-label="静态样张与动态引擎契约说明">
+          STATIC SPECIMEN NOTE · 本页为纯 CSS 零脚本静态契约样张；在交互展台模式下，Agent 按 themes/atelier-blanc.md 挂载常驻三维拆解画布、涡流光子场与欠阻尼弹簧积分器。
+        </div>
+
+        <h2 class="ft-blanc-panel__title">方法演进时间轴</h2>
+        <ol class="ft-blanc-timeline">
+          <li class="ft-blanc-timeline__step" data-step="kill">
+            <div class="ft-blanc-timeline__head">
+              <span class="ft-blanc-timeline__title">剪枝 · 裸余弦推理与未收缩残差</span>
+              <span class="ft-blanc-timeline__meta">STAGE I</span>
+            </div>
+            <p class="ft-blanc-timeline__desc">省略逐词偏置造成伪跌幅，小样本残差标准差过冲 1.98×。</p>
+          </li>
+          <li class="ft-blanc-timeline__step" data-step="pivot">
+            <div class="ft-blanc-timeline__head">
+              <span class="ft-blanc-timeline__title">转向 · 离散旋度分解与切片正交隔离</span>
+              <span class="ft-blanc-timeline__meta">STAGE II</span>
+            </div>
+            <p class="ft-blanc-timeline__desc">引入经验贝叶斯方差收缩与零漂移序列极性池化器。</p>
+          </li>
+          <li class="ft-blanc-timeline__step" data-step="lock">
+            <div class="ft-blanc-timeline__head">
+              <span class="ft-blanc-timeline__title">定盘 · 反对称残差与三维流形守护重采样</span>
+              <span class="ft-blanc-timeline__meta">STAGE III</span>
+            </div>
+            <p class="ft-blanc-timeline__desc">双硬件同构五折全部通过显著性门禁，锁定发版配置。</p>
+          </li>
+        </ol>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -100,6 +100,7 @@ class CanonicalStyleTests(unittest.TestCase):
             'cupertino-tonal',
             'scholarly-atlas',
             'spatial-studio',
+            'atelier-blanc',
             'canvas: "#fdf3e1"',
             'highlight: "#f6c445"',
             'playful: "#ee7863"',
@@ -132,7 +133,7 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(inject.validate_style(atlas_text, 'themes/scholarly-atlas.md'), atlas_text)
         self.assertEqual(
             publish.validate_themes(ROOT),
-            ['cupertino-tonal', 'scholarly-atlas', 'spatial-studio'])
+            ['atelier-blanc', 'cupertino-tonal', 'scholarly-atlas', 'spatial-studio'])
         for expected in (
             'version: "alpha"',
             'name: "Scholarly Atlas Archival"',
@@ -213,6 +214,42 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(token_data['color']['surface']['shell']['$value'], '#F7FAFE')
         self.assertEqual(token_data['color']['brand']['indigo']['$value'], '#3C49DD')
         self.assertEqual(token_data['dimension']['radius']['halo']['$value'], '18px')
+
+    def test_atelier_blanc_kinetic_theme_and_dtcg_tokens_are_valid(self):
+        blanc_path = ROOT / 'themes' / 'atelier-blanc.md'
+        blanc_text = blanc_path.read_text(encoding='utf-8')
+        self.assertEqual(
+            publish.validate_style(blanc_text, 'themes/atelier-blanc.md', base_dir=ROOT / 'themes'),
+            hashlib.sha256(blanc_text.encode()).hexdigest())
+        self.assertEqual(inject.validate_style(blanc_text, 'themes/atelier-blanc.md'), blanc_text)
+        for expected in (
+            'version: "alpha"',
+            'name: "Atelier Blanc Kinetic"',
+            'primary: "#111318"',
+            'canvas: "#FCFDFF"',
+            'zenith: "#EAEFF7"',
+            'champagne-ink: "#7A583B"',
+            'sharp: "0px"',
+            "'lnum' 1, 'tnum' 1",
+            'lining-nums tabular-nums',
+            'World-as-Interface',
+            'uExplode',
+            '3D → 2D',
+            'Curl-Vortex',
+            'a = -k(x - target) - c·v',
+            '.ft-blanc-drawer',
+            '.ft-blanc-pill',
+            '.ft-blanc-vernier',
+            '.ft-blanc-timeline',
+        ):
+            self.assertIn(expected, blanc_text)
+        token_text = (ROOT / 'tokens' / 'atelier-blanc.dtcg.json').read_text(encoding='utf-8')
+        self.assertEqual(
+            inject.validate_style(token_text, 'tokens/atelier-blanc.dtcg.json'), token_text)
+        token_data = json.loads(token_text)
+        self.assertEqual(token_data['color']['surface']['canvas']['$value'], '#FCFDFF')
+        self.assertEqual(token_data['dimension']['radius']['sharp']['$value'], '0px')
+        self.assertEqual(token_data['kinetic']['spring']['stiffness']['$value'], 180)
 
     def test_design_md_linter_catches_spec_violations(self):
         # 1. Missing required section
@@ -308,6 +345,7 @@ class InjectTests(unittest.TestCase):
                 ('clean', '#0071e3'),
                 ('atlas', '#296b68'),
                 ('studio', '#3C49DD'),
+                ('blanc', '#111318'),
             ):
                 target_file = project_dir / 'DESIGN.md'
                 stdout = io.StringIO()
@@ -412,7 +450,7 @@ class InjectTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn('hash', stderr.getvalue())
 
-    def test_theme_flag_routes_across_all_four_themes_and_guards_conflicts(self):
+    def test_theme_flag_routes_across_all_five_themes_and_guards_conflicts(self):
         self.assertEqual(inject.resolve_target_path(None, 'comic'), 'DESIGN.md')
         self.assertEqual(inject.resolve_target_path(None, 'atlas'), 'themes/scholarly-atlas.md')
         self.assertEqual(inject.resolve_target_path(None, 'scholarly-atlas'), 'themes/scholarly-atlas.md')
@@ -423,18 +461,22 @@ class InjectTests(unittest.TestCase):
         self.assertEqual(inject.resolve_target_path(None, 'spatial'), 'themes/spatial-studio.md')
         self.assertEqual(inject.resolve_target_path(None, 'bohrium'), 'themes/spatial-studio.md')
         self.assertEqual(inject.resolve_target_path(None, 'spatial-studio'), 'themes/spatial-studio.md')
+        self.assertEqual(inject.resolve_target_path(None, 'blanc'), 'themes/atelier-blanc.md')
+        self.assertEqual(inject.resolve_target_path(None, 'couture'), 'themes/atelier-blanc.md')
+        self.assertEqual(inject.resolve_target_path(None, 'kinetic'), 'themes/atelier-blanc.md')
+        self.assertEqual(inject.resolve_target_path(None, 'atelier-blanc'), 'themes/atelier-blanc.md')
         with self.assertRaisesRegex(inject.TasteError, 'unknown theme'):
             inject.resolve_target_path(None, 'cyberpunk')
         with self.assertRaisesRegex(inject.TasteError, 'conflicting --path'):
-            inject.resolve_target_path('DESIGN.md', 'studio')
+            inject.resolve_target_path('DESIGN.md', 'blanc')
         with tempfile.TemporaryDirectory() as directory:
             empty_cache = Path(directory) / 'cache'
             stdout = io.StringIO()
             with mock.patch.dict(os.environ, {'GH_CLI': '/nonexistent/gh'}), mock.patch('sys.stdout', stdout):
-                code = inject.main(['--theme', 'studio', '--cache-dir', str(empty_cache), '--local-dir', str(ROOT)])
+                code = inject.main(['--theme', 'blanc', '--cache-dir', str(empty_cache), '--local-dir', str(ROOT)])
             self.assertEqual(code, 0)
-            self.assertIn('path=themes/spatial-studio.md', stdout.getvalue())
-            self.assertIn('Spatial Studio', stdout.getvalue())
+            self.assertIn('path=themes/atelier-blanc.md', stdout.getvalue())
+            self.assertIn('Atelier Blanc Kinetic', stdout.getvalue())
 
     def test_unsafe_repository_and_path_fail(self):
         for value in ('../evil', './evil', 'owner/..', 'owner/.', 'missing-slash'):
@@ -475,7 +517,7 @@ class ComponentTests(unittest.TestCase):
         self.assertEqual(
             publish.validate_components(ROOT),
             [
-                'bubble', 'comic-panel', 'evidence-card',
+                'blanc-panel', 'bubble', 'comic-panel', 'evidence-card',
                 'spatial-panel', 'tonal-panel', 'tree-card',
             ])
         bubble_css = (ROOT / 'components' / 'bubble' / 'bubble.css').read_text(encoding='utf-8')
@@ -540,6 +582,20 @@ class ComponentTests(unittest.TestCase):
         self.assertIn('href="#verify-specimen"', spatial_html)
         self.assertIn('class="ft-specimen-note"', spatial_html)
 
+        blanc_css = (ROOT / 'components' / 'blanc-panel' / 'blanc-panel.css').read_text(encoding='utf-8')
+        blanc_html = (ROOT / 'components' / 'blanc-panel' / 'blanc-panel.html').read_text(encoding='utf-8')
+        self.assertIn('.ft-blanc-plinth', blanc_css)
+        self.assertIn('.ft-blanc-vitrine', blanc_css)
+        self.assertIn('.ft-blanc-tile', blanc_css)
+        self.assertIn('.ft-blanc-spectrum', blanc_css)
+        self.assertIn('.ft-blanc-drawer', blanc_css)
+        self.assertIn('.ft-blanc-pill', blanc_css)
+        self.assertIn('.ft-blanc-vernier', blanc_css)
+        self.assertIn('.ft-blanc-timeline', blanc_css)
+        self.assertIn('lining-nums tabular-nums', blanc_css)
+        self.assertIn('(hover: hover) and (pointer: fine)', blanc_css)
+        self.assertNotIn('style="', blanc_html)
+
         for token_file in sorted((ROOT / 'tokens').glob('*.dtcg.json')):
             parsed = json.loads(token_file.read_text(encoding='utf-8'))
             numeral_stack = parsed['typography']['fontFamily']['numeral']['$value']
@@ -597,14 +653,15 @@ class ComponentTests(unittest.TestCase):
             publish.validate_assets(ROOT),
             [
                 'hero-desk.jpg', 'status-card.svg', 'stickers-strip.jpg',
-                'theme-atlas.svg', 'theme-clean.svg', 'theme-comic.svg', 'theme-studio.svg',
+                'theme-atlas.svg', 'theme-blanc.svg', 'theme-clean.svg',
+                'theme-comic.svg', 'theme-studio.svg',
             ])
         self.assertEqual(publish.component_modules([
-            'DESIGN.md', 'README.md', 'themes/README.md', 'themes/spatial-studio.md',
-            'tokens/spatial-studio.dtcg.json', 'assets/hero-desk.jpg', 'assets/theme-comic.svg',
-            'components/spatial-panel/spatial-panel.css',
+            'DESIGN.md', 'README.md', 'themes/README.md', 'themes/atelier-blanc.md',
+            'tokens/atelier-blanc.dtcg.json', 'assets/hero-desk.jpg', 'assets/theme-blanc.svg',
+            'components/blanc-panel/blanc-panel.css',
             'skills/frontend-taste-inject/SKILL.md', 'tests/test_frontend_taste.py',
-        ]), ['spatial-panel'])
+        ]), ['blanc-panel'])
         for value in ('src/demo.js', 'components/Bad/demo.css',
                       'components/bubble/nested/demo.css', 'components/bubble/demo.py',
                       'themes/Bad.md', 'tokens/bad.py', 'assets/Bad.svg', 'assets/sub/a.svg'):
@@ -633,6 +690,7 @@ class PackagingTests(unittest.TestCase):
         self.assertTrue((skill_dir / 'scripts' / 'inject.py').is_file())
         self.assertLessEqual(len(text.encode('utf-8')), 4600)
         self.assertIn('spatial-studio', text)
+        self.assertIn('atelier-blanc', text)
         self.assertIn('--write-design-md', text)
         self.assertIn('scripts/publish.py', text)
 

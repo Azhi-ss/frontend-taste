@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 276" width="520" height="276" role="img" aria-label="Atelier Blanc Kinetic 高定净白科幻光桌缩略预览">
+  <defs>
+    <linearGradient id="ab-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAEFF7"/>
+      <stop offset="48%" stop-color="#FCFDFF"/>
+      <stop offset="100%" stop-color="#F8F5F0"/>
+    </linearGradient>
+    <radialGradient id="ab-pearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F5ECE3"/>
+      <stop offset="100%" stop-color="#C7B6A6"/>
+    </radialGradient>
+    <radialGradient id="ab-porcelain" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#EDF1F7"/>
+      <stop offset="100%" stop-color="#B9C3D4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Pure Softbox White Light-Table Stage (0px Architectural Razor Cut) -->
+  <rect width="520" height="276" fill="url(#ab-sky)"/>
+  <rect x="0.5" y="0.5" width="519" height="275" fill="none" stroke="#E1E5EE" stroke-width="1"/>
+
+  <!-- Subtle Oblivion Light-Table 1px Micro-Grid & Corner Registration Brackets -->
+  <path d="M12 22V12H22 M498 12H508V22 M12 254V264H22 M498 264H508V254" fill="none" stroke="#111318" stroke-width="1.3"/>
+  <text x="24" y="25" font-family="'SF Mono', Menlo, monospace" font-size="8.5" letter-spacing="2.2" fill="#5C6474">ATELIER BLANC · KINETIC V2</text>
+  <rect x="424" y="14" width="74" height="16" fill="#111318"/>
+  <text x="461" y="25" text-anchor="middle" font-family="'SF Mono', Menlo, monospace" font-size="8" letter-spacing="1.4" fill="#FFFFFF">OVERDRIVE</text>
+
+  <!-- Left Haute-Couture Serif Lockup + C03 Optical Vernier Caliper -->
+  <text x="26" y="84" font-family="'Didot', 'Bodoni 72', Georgia, serif" font-size="31" fill="#111318">Laque <tspan font-style="italic">Blanche</tspan></text>
+  <text x="26" y="106" font-family="'Songti SC', 'Noto Serif SC', serif" font-size="12" letter-spacing="1.8" fill="#4E5462">高定白瓷雕塑与八维科幻光桌</text>
+
+  <!-- C03 Optical Vernier Caliper Ruler -->
+  <line x1="26" y1="138" x2="218" y2="138" stroke="#111318" stroke-opacity="0.24" stroke-width="1"/>
+  <line x1="118" y1="133" x2="118" y2="143" stroke="#7A583B" stroke-width="1.4"/>
+  <line x1="118" y1="138" x2="176" y2="138" stroke="#111318" stroke-width="2.6"/>
+  <rect x="172.5" y="134.5" width="7" height="7" fill="#111318" transform="rotate(45 176 138)"/>
+  <text x="26" y="128" font-family="'SF Mono', Menlo, monospace" font-size="8.5" fill="#5C6474">OPTICAL VERNIER</text>
+  <text x="218" y="128" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="10" font-weight="600" fill="#111318">0.8020 (+11.5 pp)</text>
+
+  <!-- Right 3D Exploded Porcelain Conformer + Oblivion Gyroscope Compass Rings -->
+  <ellipse cx="366" cy="158" rx="96" ry="20" fill="#E3EAF4" fill-opacity="0.65"/>
+  <circle cx="366" cy="108" r="64" fill="none" stroke="#111318" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="366" cy="108" r="44" fill="none" stroke="#7A583B" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="14 7 3 7"/>
+  <line x1="316" y1="122" x2="366" y2="108" stroke="#B7C2D4" stroke-width="7" stroke-linecap="round"/>
+  <line x1="366" y1="108" x2="408" y2="74" stroke="#C8B8A8" stroke-width="7" stroke-linecap="round"/>
+  <line x1="366" y1="108" x2="406" y2="136" stroke="#B7C2D4" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="316" cy="122" r="14" fill="url(#ab-porcelain)"/>
+  <circle cx="406" cy="136" r="13" fill="url(#ab-porcelain)"/>
+  <circle cx="366" cy="108" r="17" fill="url(#ab-pearl)"/>
+  <circle cx="408" cy="74" r="18" fill="url(#ab-pearl)"/>
+  <polyline points="366,108 336,52 284,52" fill="none" stroke="#7A583B" stroke-width="1"/>
+  <text x="282" y="48" font-family="'SF Mono', Menlo, monospace" font-size="8" fill="#7A583B">LOCK C* · 60FPS</text>
+
+  <!-- Bottom Row: C08 Specular Vitrine Slabs + C06 Woven Care-Label + C09 Tuning Forks -->
+  <rect x="24" y="186" width="146" height="68" fill="#FFFFFF" stroke="#111318" stroke-opacity="0.28"/>
+  <path d="M27 193V189H31 M163 189H167V193 M27 247V251H31 M163 251H167V247" fill="none" stroke="#111318" stroke-width="1.2"/>
+  <text x="34" y="203" font-family="'SF Mono', Menlo, monospace" font-size="8" fill="#5C6474">VITRINE SLAB · C08</text>
+  <text x="34" y="230" font-family="'Inter', -apple-system, sans-serif" font-size="21" font-weight="400" fill="#111318">100.0%</text>
+  <text x="34" y="244" font-family="'Inter', -apple-system, sans-serif" font-size="9" fill="#4E5462">3D 悬浮棱镜与扫描光束</text>
+
+  <rect x="182" y="186" width="156" height="68" fill="#FFFFFF" stroke="#111318" stroke-opacity="0.20"/>
+  <rect x="185" y="189" width="150" height="62" fill="#FAF5EF" stroke="#111318" stroke-opacity="0.08"/>
+  <line x1="185" y1="189" x2="185" y2="251" stroke="#7A583B" stroke-width="2.5"/>
+  <text x="195" y="205" font-family="'SF Mono', Menlo, monospace" font-size="8" font-weight="600" fill="#7A583B">MÉCANISME · 水洗标</text>
+  <text x="195" y="224" font-family="'Inter', -apple-system, sans-serif" font-size="10" fill="#4E5462">双发丝线织唛激光走线</text>
+  <text x="195" y="240" font-family="'SF Mono', Menlo, monospace" font-size="9" fill="#7A583B">+28.69° · 0.0 DRIFT</text>
+
+  <rect x="350" y="186" width="146" height="68" fill="#FFFFFF" stroke="#E1E5EE"/>
+  <text x="360" y="202" font-family="'SF Mono', Menlo, monospace" font-size="8" fill="#5C6474">TUNING-FORK · C09</text>
+  <line x1="362" y1="244" x2="484" y2="244" stroke="#111318" stroke-width="1"/>
+  <line x1="378" y1="244" x2="378" y2="212" stroke="#111318" stroke-width="1.5"/>
+  <rect x="375.5" y="209.5" width="5" height="5" fill="#FFFFFF" stroke="#111318" stroke-width="1.2" transform="rotate(45 378 212)"/>
+  <line x1="406" y1="244" x2="406" y2="220" stroke="#111318" stroke-width="1.5"/>
+  <rect x="403.5" y="217.5" width="5" height="5" fill="#FFFFFF" stroke="#111318" stroke-width="1.2" transform="rotate(45 406 220)"/>
+  <line x1="434" y1="244" x2="434" y2="215" stroke="#111318" stroke-width="1.5"/>
+  <rect x="431.5" y="212.5" width="5" height="5" fill="#111318" transform="rotate(45 434 215)"/>
+  <line x1="462" y1="244" x2="462" y2="223" stroke="#111318" stroke-width="1.5"/>
+  <rect x="459.5" y="220.5" width="5" height="5" fill="#FFFFFF" stroke="#111318" stroke-width="1.2" transform="rotate(45 462 223)"/>
+</svg>
