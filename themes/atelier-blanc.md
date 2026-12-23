@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "Atelier Blanc Kinetic"
-description: "Haute-couture white sci-fi light-table system uniting a scroll-scrubbed 3D exploded porcelain stage, 60fps 3D-to-2D gyroscope reticles, curl-vortex photons, spring vernier calipers, and 3D specular vitrine slabs."
+description: "Haute-couture white sci-fi light-table system uniting a scroll-scrubbed 3D porcelain stage, zero-drift stationary typography, solid white anti-overlap vitrine slabs, 1:1 Retina HiDPI instruments, and 3-band non-overlapping spectrum charts."
 colors:
   primary: "#111318"
   secondary: "#4E5462"
@@ -158,50 +158,53 @@ components:
 
 严禁暗黑赛博霓虹或企业后台浅蓝底，全屏维持 **85% 高定净白系 + 10% 铂金冷雾 + 5% 深墨与香槟铜**：
 - **Grand Palais Pure (`#FCFDFF`) & Softbox Zenith (`#EAEFF7`)**：天顶冷光平滑过渡至纯白展台 `#FFFFFF`，在光桌地面叠极淡 `1px` 建筑微网格与摄影棚铂金负补光轮廓，避免白瓷器物淹没于白底。
-- **Obsidian Sumi (`#111318`) & Champagne Nacre (`#7A583B`)**：主文字、游标菱形与唯一主按钮锁死深墨 `#111318`（白字 `#FFFFFF` `18.6:1` AAA）；核心焦点原子、机理水洗标与陀螺副弧采用低饱和香槟铜 `#7A583B`（配 `#FAF5EF` `6.08:1` AA+），边界提示用冷岩蓝灰 `#465062`（配 `#F3F6FB` `7.38:1` AAA）。
+- **Obsidian Sumi (`#111318`) & Champagne Nacre (`#7A583B`)**：主文字、游标菱形与唯一主按钮锁死深墨 `#111318`（白字 `#FFFFFF` `18.6:1` AAA）；核心焦点原子、机理水洗标与均值基准采用低饱和香槟铜 `#7A583B`（配 `#FAF5EF` `6.08:1` AA+），边界提示用冷岩蓝灰 `#465062`（配 `#F3F6FB` `7.38:1` AAA）。
 
 ## Typography
 
-执行**高定时尚衬线标题 + 无衬线等高数字 + 等宽遥测微标**三轨分工，**严禁背景流体波纹扭曲任何 DOM 文字**：
-- 主舞台与章节标题采用高对比度现代衬线（`Didot` / `Bodoni 72` / `Cormorant Garamond` / `Songti SC`），允许斜体副词营造秀场刊头张力；四角锚点与陀螺遥测统一 `10px` 大写宽字距（`0.18em–0.26em`）等宽字体。
+执行**高定时尚衬线标题 + 无衬线等高数字 + 等宽遥测微标**三轨分工，并死守**零文字漂移纪律（Zero-Drift Label Integrity）**：
+- 主舞台与章节标题采用高对比度现代衬线（`Didot` / `Bodoni 72` / `Cormorant Garamond` / `Songti SC`），允许斜体副词营造秀场刊头张力；四角锚点与底部遥测统一 `10px` 大写宽字距（`0.18em–0.26em`）等宽字体。
 - 一切 KPI 指标（`32px/400`）、游标尺、光谱读数与台账表格强制现代无衬线 `lining-nums tabular-nums`（`fontFeature: "'lnum' 1, 'tnum' 1"`），物理单位降为 `400` 轻字重退后。
+- **零文字漂移硬护栏**：严禁背景流体扭曲文字，严禁在三维主体上方绘制随投影晃动的悬浮文字引线，严禁按钮磁吸平移、滚动斜切（`skewY`）、卡片 `:hover` 三维翻转倾斜或柱顶读数随拨弦摆动；所有标签与读数必须 100% 锁定在静止像素坐标。
 
 ## Layout
 
-打破首屏堆砌十几个圆角框的 SaaS 看板模板，采用**「首屏 80% 留白三维光桌舞台 + 下屏建筑发丝线棱镜陈列矩阵」**纵向叙事：首屏四角仅锚定极简坐标与状态开关，左侧悬浮衬线刊头与 `.ft-blanc-vernier` 光学游标尺，右侧交由三维主体与陀螺瞄准环呼吸；下屏以 `1px` 直角网格铺开 `.ft-blanc-vitrine` 四列指标砖、`.ft-blanc-pill` 三列水洗标、`.ft-blanc-spectrum` 音叉光谱与 `.ft-blanc-drawer` 折叠台账。`<=960px` 四列折为双列/单列，全视口零横向溢出。
+打破首屏堆砌十几个圆角框的 SaaS 看板模板，采用**「首屏 80% 留白三维光桌舞台 + 下屏实心纯白棱镜陈列矩阵」**无重叠纵向叙事：
+- **空间分栏与跨幕淡出防重叠**：首屏与三维拆解幕将全部控制卡收归左侧单栏，右侧完整留白给三维主体与实底边角热点（`[ ⇄ ]` / `[ + ]`）；当滚入下方数据矩阵与台账章节时，底层常驻 3D 与 HUD 画布自动平滑淡出（`opacity → 0.08 / 0`），彻底杜绝三维几何体穿透数据卡片。
+- **图表三段式防重叠图例带（3-Band Disjoint Chart Geometry）**：一切音叉光谱（`.ft-blanc-spectrum`）与示波器画布必须通过 `1px` 细线物理隔离为互不侵入的三段纵向带——**① 顶部图例均值带（`0..32px`，`.ft-blanc-spectrum-head`）**独立放置量纲上限（`<460px` 窄屏自动隐藏左侧副标）与虚线均值说明（`--- SERIES · MEAN`），严禁把均值文字直接印在柱区 `meanY` 虚线上与各折柱顶读数撞车；**② 中部绘图/准星区（`plotTop >= 60px .. h - 32px`）**限幅柱高 `<=88%`（柱顶读数距顶栏分隔线留白 `>=20px`）并将示波器十字准星严格裁剪于上下分隔线内；**③ 底部坐标带（`h - 32px .. h`）**固定承载 `FOLD 0..4` 或参数摘要。`<=960px` 四列折为双列/单列，全视口零横向溢出。
 
 ## Elevation & Depth
 
-常态全域**零厚重投影、零彩色胶囊**：平面分区仅靠 `1px solid #E1E5EE` 发丝线、`rgba(255, 255, 255, 0.80)` 半透毛玻璃面板（`backdrop-filter: blur(20px)`）与双发丝线织唛内框建立秩序；立体纵深完全由背景三维摄影棚柔光箱高光、铂金负补光边缘以及悬停时唤醒的三维透视倾斜（`perspective(1100px)`）与柔光窗水光折射承担。
+常态全域**零厚重投影、零彩色胶囊、零透底撞字**：首屏粘性顶栏允许毛玻璃（`backdrop-filter: blur(20px)`），而**所有数据面板、棱镜砖（`.ft-blanc-tile`）、水洗标（`.ft-blanc-pill`）、档案抽屉（`.ft-blanc-drawer`）与固定底部遥测条（`.ft-blanc-telemetry-strip`）必须采用 `100%` 实心纯白 `#FFFFFF` 底面**配 `1px solid #E1E5EE` 发丝线，严禁半透明卡片叠在三维线条上或透明 `position: fixed` 底部浮字遮挡滚动正文；立体纵深由背景三维柔光箱高光、铂金负补光边缘与卡片平面柔光窗水光折射承担。
 
 ## Shapes
 
-全域执行 **`0px` 建筑直角裁剪纪律**（微标上限 `2px`），严禁 `12px–9999px` 圆角胶囊套娃：光桌外框带 `10px` 直角瞄准折角（`┌ ┐ └ ┘`），舞台热点采用 `26×26px` 直角方框 `[ + ]` / `[ ⇄ ]`，而游标锚点、时间轴锁定节点与光谱柱顶端统一使用 **`45°` 旋转正方菱形**作为全主题几何母题。
+全域执行 **`0px` 建筑直角裁剪纪律**（微标上限 `2px`），严禁 `12px–9999px` 圆角胶囊套娃：光桌外框带 `10px` 直角瞄准折角（`┌ ┐ └ ┘`），舞台热点采用 `26×26px` 实白直角方框 `[ + ]` / `[ ⇄ ]`，而游标锚点、时间轴锁定节点与光谱柱顶端统一使用 **`45°` 旋转正方菱形**作为全主题几何母题。
 
 ## Motion & Micro-interaction
 
-**AI 自主高定科幻动态编码母法（Agent Generative Kinetic Directives）**：当 Agent 基于本主题构建交互 Demo、发布页或科学可视化时，**严禁只写静态白卡片或单一 CSS 淡入**；必须在保持文字 100% 锐利可读的前提下，以单 `requestAnimationFrame` 主循环自主编排以下 **8 维可编程物理与着色器动态引擎**（至少实装 4 项，旗舰展台全量实装）：
-1. **常驻世界画布与滚动爆炸拆解（World-as-Interface）**：将 WebGL/3D 画布设为 `position: fixed; inset: 0`，把页面滚动进度映射为镜头环绕俯仰与径向拆解量 `uExplode`（各子部件沿对称轴分离 `pos += dir * uExplode`，同步升起反向自旋三维水晶陀螺环）。
-2. **湿白漆推脊 MatCap 与超音速激波环**：维护独立高度图（不扭曲 DOM 文字），光标划过犁出厚润高光白漆脊并以摄影棚球面 MatCap 着色；点击或切换状态时从交互点释放双层扩散圆环激波。
-3. **`60fps` `3D → 2D` 实时投影陀螺锁定环与光子引线**：每帧将三维运动焦点投影至二维屏幕坐标 `(sx, sy)`，绘制反向旋转的 `1px` 游标刻度圆、虚线罗盘弧与直角折线引线，并令光子脉冲（`t = fract(time * 0.85)`）沿折线滑向实时坐标读数。
-4. **千级涡流光子场（Curl-Vortex Photons）**：在前景透明 HUD 画布驱动 `800–1,400` 枚铂金与香槟微光子围绕焦点做切向涡旋，叠加光标速度尾流冲量（`v += pointerVel * falloff`）。
-5. **三维百叶窗跳字与机械滚轮数字（Shutter Type & Cipher Odometer）**：主标题按字元包裹 `overflow: hidden` 执行 `translateY(112%) rotateX(-72deg) → 0`（`22ms` 错峰）；定量指标更新时运行 `420ms` 随机数字滚轮锁定至 `lining-nums tabular-nums`。
-6. **二阶欠阻尼弹簧物理（`a = -k(x - target) - c·v`）**：用真实弹簧积分驱动 `.ft-blanc-vernier` 菱形游标过冲回弹、按钮 `75px` 磁吸力场位移以及快速滚动时的微倾角 `--scroll-skew`（限幅 `±1.8deg`）。
-7. **三维透视悬浮水光棱镜砖（`.ft-blanc-tile`）**：常态 100% 静止锐利；`:hover`（包裹于 `@media (hover: hover) and (pointer: fine)`）实时计算 `--rx/--ry`（`±7deg`）与 `--mx/--my` 柔光窗径向折射光斑、四角激光括号收拢与垂直扫描光束。
-8. **耦合谐振铂金音叉（`.ft-blanc-spectrum`）与相空间示波器**：将数据立柱建模为耦合阻尼弦（`y'' = -w²y - d·y' + kc(y_{L}+y_{R}-2y)`），鼠标横扫即拨弦起振，右侧配实时李萨如/测地线轨迹示波器。所有动效必须监听 `prefers-reduced-motion: reduce` 自动降增益或静止回退，并支持 `:focus-visible` 与 `forced-colors`。
+**AI 自主高定科幻动态编码母法（克制静置默认态 + 零文字漂移八维物理引擎）**：构建交互展台或科学可视化时，冷启动必须默认处于克制的 **`1.0×` 静置高定态**（首帧读数直接静止呈现，不自动播放随机跳数、无限呼吸菱形或循环扫光），以单 `requestAnimationFrame` 主循环按需编排以下 **8 维可编程物理引擎**（至少实装 4 项，旗舰展台全量实装）：
+1. **常驻世界画布与滚动爆炸拆解（World-as-Interface）**：将 WebGL/3D 画布设为 `position: fixed; inset: 0`，把滚动映射为柔和镜头俯仰与对称轴拆解量 `uExplode`（同步升起三维水晶环），并在滚入纯数据幕时自动跨幕淡出画布不透明度。
+2. **湿白漆推脊 MatCap 与交互激波环**：维护独立高度图（不扭曲 DOM 文字），光标划过犁出温润白漆高光脊并以摄影棚球面 MatCap 着色；仅在用户点击或切换状态瞬间释放双层扩散激波环。
+3. **`60fps` `3D → 2D` 纯几何陀螺锁定环（无浮动字标）**：每帧将三维焦点投影至二维屏幕坐标 `(sx, sy)`，仅绘制克制的 `1px` 几何刻度环与中心对焦方框，**严禁在三维画布上绘制随帧飘移的悬浮文字标注**（实时坐标统一写入底部实白遥测条）。
+4. **焦点约束微光子环（Restrained Curl-Vortex Micro-Motes）**：严禁千级全屏漫天飞散粒子干扰阅读；仅在焦点局部轨道内约束 `<=60` 枚低不透明度微光子（`Curl-Vortex` 切向微流），随滚出舞台一并淡出。
+5. **按需触发百叶窗跳字与滚轮数字（On-Demand Shutter & Odometer）**：仅在用户主动切换标本/队列时触发标题 `translateY(112%) rotateX(-72deg) → 0` 与 `420ms` 数字滚轮锁定至 `lining-nums tabular-nums`；冷启动首屏保持零闪烁直出。
+6. **二阶欠阻尼游标弹簧（`a = -k(x - target) - c·v`）**：仅用真实弹簧积分驱动 `.ft-blanc-vernier` 菱形游标滑块过冲回弹；**所有按钮、面板与文字严禁磁吸位移或滚动倾斜**。
+7. **平面零倾角水光棱镜砖（`.ft-blanc-tile`）**：全程锁定 `0deg` 文字平面（严禁 `rotateX/rotateY` 偏转字标）；`:hover`（包裹于 `@media (hover: hover) and (pointer: fine)`）仅更新平面 `--mx/--my` 柔光窗径向折射光斑、四角激光括号显形与单次柔光扫掠。
+8. **`1:1` Retina 自适应耦合音叉（`.ft-blanc-spectrum`）与相空间示波器**：所有仪器 `<canvas>` 必须按 `getBoundingClientRect()` 与 `dpr = Math.min(devicePixelRatio || 1, 2.5)` 动态重设物理宽高并调用 `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)` 消除横向拉伸发虚；音叉受拨时仅簧片曲线与 `45°` 菱形微振，**柱顶读数必须死锁于静止列中心 `cx`**，严格执行三段式防重叠图例带。完整支持 `prefers-reduced-motion: reduce`、`:focus-visible` 与 `forced-colors`。
 
 ## Voice & Content Strategy
 
 - **语气**：克制、锋利的高定策展人与精密实验物理学家双声部——主标题凝练如秀场刊名，遥测微标只报精确坐标、统计显著性与物理量纲。
-- **诚实边界**：不在首屏堆砌口号式大段说明文；深度台账收纳于折叠抽屉，并用三态水洗标坦诚并列已核验增益、核心机理与失效边界。
+- **图表与版面保真**：一切 `<canvas>` 仪器强制 `devicePixelRatio` `1:1` CSS 像素坐标绘制，均值基准统一上移至独立顶部图例带，绝不压盖柱顶数字。
 
 ## Components
 
-- **高定科幻流体光桌与悬停水光棱镜套件**（参考实现：`components/blanc-panel/`）— 涵盖四角直角瞄准外框、常驻光桌舞台（`.ft-blanc-plinth` + `[ ⇄ ]` 方形热点）、静态零畸变悬停水光棱镜砖（`.ft-blanc-vitrine` / `.ft-blanc-tile`，含四角激光括号与扫描光束）及铂金音叉五折光谱柱（`.ft-blanc-spectrum`）。
-- **4 项对位叙事与证据原语**（参考实现：`components/blanc-panel/`）：`.ft-blanc-drawer`（`<details>` 直角发丝线档案抽屉，`+` 展开旋转 `45°`）；`.ft-blanc-pill[data-state="fact|assumption|unknown"]`（双发丝线高定水洗标三态签，深墨/香槟铜/冷岩灰 `2.5px` 左脊）；`.ft-blanc-vernier` / `.ft-blanc-ab`（`1px` 刻度光学游标尺 + `45°` 菱形锚点，支持 `data-pct` 纯 CSS 档位）；`.ft-blanc-timeline`（`1px` 铂金竖轨 + `kill/pivot/lock` 方块与 `45°` 菱形节点）。
+- **高定科幻流体光桌、防重叠三段式音叉谱与悬停水光棱镜套件**（参考实现：`components/blanc-panel/`）— 涵盖四角直角瞄准外框、常驻光桌舞台（`.ft-blanc-plinth` + 实白 `[ ⇄ ]` 方形热点）、零偏转平面水光棱镜砖（`.ft-blanc-vitrine` / `.ft-blanc-tile`）、带独立顶部均值图例带（`.ft-blanc-spectrum-head`）与 `1:1` 高清画布舱（`.ft-blanc-canvas-wrap`）的铂金音叉五折光谱（`.ft-blanc-spectrum`），以及实心纯白底部遥测条（`.ft-blanc-telemetry-strip`）。
+- **4 项对位叙事与证据原语**（参考实现：`components/blanc-panel/`）：`.ft-blanc-drawer`（`<details>` 实白直角档案抽屉）；`.ft-blanc-pill[data-state="fact|assumption|unknown"]`（实底双发丝线高定水洗标三态签，深墨/香槟铜/冷岩灰 `2.5px` 左脊）；`.ft-blanc-vernier` / `.ft-blanc-ab`（`1px` 刻度光学游标尺 + `45°` 菱形锚点）；`.ft-blanc-timeline`（`1px` 铂金竖轨 + 零横移 `kill/pivot/lock` 节点）。
 
 ## Do's and Don'ts
 
-- Do 首屏留出 75% 以上净白摄影棚呼吸空间，在交互页实装多维物理动态（三维拆解、陀螺锁定环、弹簧游标、悬停水光砖与音叉拨弦）且保持文字零折射畸变。
-- Do 全域坚持 `0px` 建筑直角、`45°` 菱形节点与无衬线 `lining-nums tabular-nums` 定量数字（单位 `400` 轻字重）。
-- Don't 退回暗黑霓虹蓝紫背景、首屏塞满圆角彩色胶囊按钮，或只写死板无物理反馈的静态白卡片。
+- Do 首屏留出 75% 以上净白呼吸空间，数据幕卡片与底部遥测条一律用 `#FFFFFF` 实心纯白底面并在滚离三维舞台时自动淡出背景画布。
+- Do 死守零文字漂移、`<canvas>` `devicePixelRatio` + `setTransform` `1:1` 高清防拉伸以及图表三段式独立顶部均值图例带，柱顶数字锚定静止中心 `cx`。
+- Don't 在三维模型上挂飘移文字引线、给按钮/卡片加磁吸漂移或三维文字偏转、把均值说明印在 `meanY` 柱区内撞字，或把固定像素 `<canvas>` 横向硬拉至 `100%`。

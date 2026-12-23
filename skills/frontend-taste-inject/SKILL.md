@@ -1,6 +1,6 @@
 ---
 name: frontend-taste-inject
-description: Load the user's personal frontend aesthetic taste and choose among five visual themes — Comic (cinema-grade warm mineral gouache, kiss-cut stickers & ticket-stub drawers), Cupertino Tonal (refined clean white for briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), Spatial Studio (airy ice-mist & indigo workspace for AI4S/R&D optimization), or Atelier Blanc Kinetic (haute-couture white sci-fi light-table with 8-axis procedural 3D/HUD/spring motion) — emit a standalone google-labs-code/design.md compliant DESIGN.md into a project before creating, changing, or reviewing UI, or distill refined taste back into the local frontend-taste repo when explicitly requested.
+description: Load the user's personal frontend aesthetic taste and choose among five visual themes — Comic (warm mineral gouache, kiss-cut stickers & ticket-stub drawers), Cupertino Tonal (clean silver-white briefings & quantitative leaderboards), Scholarly Atlas (warm archival paper for knowledge graphs & source traceability), Spatial Studio (airy ice-mist workspace for AI4S/R&D), or Atelier Blanc Kinetic (haute-couture white sci-fi light-table with zero-drift labels, 1:1 Retina canvases & 3-band non-overlapping charts) — emit a standalone google-labs-code/design.md compliant DESIGN.md before creating, changing, or reviewing UI, or distill refined taste back into the local repo when requested.
 ---
 # Frontend Taste Inject
 
@@ -22,7 +22,7 @@ description: Load the user's personal frontend aesthetic taste and choose among 
    | `--theme clean`（`cupertino-tonal`） | FDE 交付汇报、高管评审投屏、消融定量大榜 | `tonal-panel`（`.ft-tonal-drawer/pill/ab/timeline`） |
    | `--theme atlas`（`scholarly-atlas`） | 知识图谱、本体树谱系血缘、文献逐条引注慢读 | `tree-card`、`evidence-card`（`.ft-atlas-drawer/pill/ab/timeline`） |
    | `--theme studio`（`spatial-studio`） | AI4S 研发空间、约束指令舱、多方案筛选核对 | `spatial-panel`（`.ft-spatial-drawer/pill/ab/timeline`） |
-   | `--theme blanc`（`atelier-blanc`） | 旗舰发布门面页、分子/材料感官展台、高动态科幻光桌原型（含八维物理动态母法） | `blanc-panel`（`.ft-blanc-drawer/pill/ab/timeline`） |
+   | `--theme blanc`（`atelier-blanc`） | 旗舰发布页、分子/材料展台、高定科幻光桌原型 | `blanc-panel`（`.ft-blanc-drawer/pill/ab/timeline`） |
 
 3. **执行注入或落盘**（`<skill-dir>` 解析为本 `SKILL.md` 所在目录，或回退至 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/skills/frontend-taste-inject`）：
 
@@ -42,6 +42,6 @@ description: Load the user's personal frontend aesthetic taste and choose among 
    python3 "<skill-dir>/scripts/inject.py" --path tokens/<comic|cupertino-tonal|scholarly-atlas|spatial-studio|atelier-blanc>.dtcg.json
    ```
 
-4. **落代码前自检**：严格遵循 `DESIGN.md` 中的 YAML 令牌、无衬线等高数字（`lining-nums tabular-nums` + `400` 轻字单位）与 `Do's and Don'ts`；选用 `atelier-blanc` 构建交互 Demo 时必须按其 `Motion & Micro-interaction` 实装多维物理与 HUD 动态引擎且保持文字零折射畸变。
+4. **落代码前自检**：遵循 `DESIGN.md` 令牌、无衬线等高数字（`lining-nums tabular-nums` + `400` 轻字单位）与 `Do's and Don'ts`；`atelier-blanc` 交互展台须死守**零文字漂移**（禁三维悬浮字标、按钮磁吸位移与卡片三维偏转，柱顶数锚定 `cx`）、**实白卡片与跨幕背景淡出**、**`<canvas>` `devicePixelRatio` + `setTransform` `1:1` 防拉伸**及**图表三段式顶部均值图例带**。
 
-5. **审美回流归档（仅当用户明确要求存回审美库时执行）**：彻底剥离具体项目名、客户名与私有数据，更新 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}` 后运行 `python3 "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/scripts/publish.py" check` 与 `unittest` 校验通过再提交。
+5. **审美回流归档（仅当用户明确要求存回审美库时执行）**：剥离项目私有数据，更新 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}` 后运行 `python3 "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/scripts/publish.py" check` 与 `unittest` 通过再提交。

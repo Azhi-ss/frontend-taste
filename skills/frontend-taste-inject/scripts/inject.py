@@ -289,7 +289,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', default=os.environ.get('FRONTEND_TASTE_REPO', DEFAULT_REPO))
     parser.add_argument('--theme', default=os.environ.get('FRONTEND_TASTE_THEME'),
-                        help='named visual theme: comic (default), cupertino-tonal (clean), scholarly-atlas (atlas), or spatial-studio (studio)')
+                        help='named visual theme: comic (default), cupertino-tonal (clean), scholarly-atlas (atlas), spatial-studio (studio), or atelier-blanc (blanc)')
     parser.add_argument('--path', default=None,
                         help='repository-relative file path (DESIGN.md, themes/*, components/*)')
     parser.add_argument('--write-design-md', default=None,

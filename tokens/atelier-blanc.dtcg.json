@@ -1,12 +1,12 @@
 {
-  "$description": "Atelier Blanc Kinetic v1.0 (frontend-taste v3.3) W3C DTCG 2025.10 Design Tokens — Haute-Couture White Sci-Fi Light-Table & 8-Axis Generative Motion System",
+  "$description": "Atelier Blanc Kinetic v1.1 (frontend-taste v3.4) W3C DTCG 2025.10 Design Tokens — Haute-Couture White Sci-Fi Light-Table with Zero-Drift Labels, 1:1 Retina Canvas & 3-Band Non-Overlapping Instrument Geometry",
   "color": {
     "surface": {
       "canvas": { "$type": "color", "$value": "#FCFDFF", "$description": "Grand Palais softbox pure white light-table cyclorama" },
       "zenith": { "$type": "color", "$value": "#EAEFF7", "$description": "Cool Parisian skylight zenith gradient band" },
-      "stage": { "$type": "color", "$value": "#FFFFFF", "$description": "Zero-distortion architectural vitrine glass slab surface" },
+      "stage": { "$type": "color", "$value": "#FFFFFF", "$description": "Opaque zero-distortion architectural vitrine, data card, and bottom telemetry strip surface" },
       "subtle": { "$type": "color", "$value": "#F6F8FC", "$description": "Recessed telemetry header bar and couture dossier summary band" },
-      "prismHover": { "$type": "color", "$value": "#EEF3FB", "$description": "Studio softbox meniscus sheen highlight tint on hovered vitrine slabs" },
+      "prismHover": { "$type": "color", "$value": "#EEF3FB", "$description": "Planar studio softbox meniscus sheen highlight tint on hovered vitrine slabs" },
       "chalkAlt": { "$type": "color", "$value": "#F7F5F0", "$description": "Optional warm atelier chalk sub-palette canvas" },
       "crystalAlt": { "$type": "color", "$value": "#F0F4FA", "$description": "Optional diamond-ice optical lab sub-palette canvas" }
     },
@@ -18,7 +18,7 @@
     },
     "epistemic": {
       "factInk": { "$type": "color", "$value": "#111318", "$description": "Verified fact stamp & 2.5px left couture spine on white care-label" },
-      "mechanismInk": { "$type": "color", "$value": "#7A583B", "$description": "Champagne-bronze mechanism stamp & spine (6.08:1 AA+ on #FAF5EF)" },
+      "mechanismInk": { "$type": "color", "$value": "#7A583B", "$description": "Champagne-bronze mechanism stamp, mean legend & spine (6.08:1 AA+ on #FAF5EF)" },
       "mechanismBg": { "$type": "color", "$value": "#FAF5EF", "$description": "Warm nacre silk fill inside mechanism care-label seam" },
       "boundaryInk": { "$type": "color", "$value": "#465062", "$description": "Cool platinum-slate physical boundary stamp & spine (7.38:1 AAA on #F3F6FB)" },
       "boundaryBg": { "$type": "color", "$value": "#F3F6FB", "$description": "Cool optical mist fill inside boundary care-label seam" }
@@ -32,7 +32,7 @@
     "fontFamily": {
       "editorialSerif": { "$type": "fontFamily", "$value": ["Didot", "Bodoni 72", "Cormorant Garamond", "Playfair Display", "Songti SC", "Noto Serif SC", "STSong", "serif"], "$description": "High-contrast Parisian couture serif exclusively for hero & section display titles" },
       "sans": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "system-ui", "sans-serif"] },
-      "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "system-ui", "sans-serif"], "$description": "Strict sans-serif lining-nums tabular-nums stack for ballistic odometers, vernier calipers, and aligned audit tables" },
+      "numeral": { "$type": "fontFamily", "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "PingFang SC", "system-ui", "sans-serif"], "$description": "Strict sans-serif lining-nums tabular-nums stack for stationary chart readouts, vernier calipers, and aligned audit tables" },
       "mono": { "$type": "fontFamily", "$value": ["SF Mono", "JetBrains Mono", "SFMono-Regular", "ui-monospace", "Menlo", "Consolas", "monospace"] }
     }
   },
@@ -45,18 +45,26 @@
       "reticleBox": { "$type": "dimension", "$value": "26px" },
       "vernierDiamond": { "$type": "dimension", "$value": "9px" },
       "tuningForkStem": { "$type": "dimension", "$value": "1.5px" }
+    },
+    "instrument": {
+      "canvasHeight": { "$type": "dimension", "$value": "248px", "$description": "Standard 3-band instrument canvas container height" },
+      "headerBand": { "$type": "dimension", "$value": "32px", "$description": "Band 1 isolated top legend & mean header height" },
+      "plotTopOffset": { "$type": "dimension", "$value": "60px", "$description": "Band 2 plot top ceiling guaranteeing >=20px clearance below Band 1 divider" },
+      "footerBand": { "$type": "dimension", "$value": "32px", "$description": "Band 3 isolated bottom fold/telemetry axis band" }
     }
   },
   "kinetic": {
+    "defaultGain": { "$type": "number", "$value": 0.72, "$description": "Restrained 1.0x couture default gain; animations fire cleanly on user interaction" },
+    "dprCap": { "$type": "number", "$value": 2.5, "$description": "1:1 Retina devicePixelRatio backing-store cap via setTransform(dpr,0,0,dpr,0,0)" },
     "spring": {
       "stiffness": { "$type": "number", "$value": 180 },
       "damping": { "$type": "number", "$value": 14 }
     },
     "photons": {
-      "defaultBudget": { "$type": "number", "$value": 1100 }
+      "defaultBudget": { "$type": "number", "$value": 48, "$description": "Restrained focal micro-mote budget (<=60), replacing full-screen particle clutter" }
     },
     "tilt": {
-      "maxDegrees": { "$type": "number", "$value": 7 }
+      "maxDegrees": { "$type": "number", "$value": 0, "$description": "Strict 0deg text-plane tilt enforcing zero-drift stationary label integrity" }
     }
   }
 }

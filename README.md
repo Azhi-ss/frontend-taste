@@ -47,7 +47,7 @@
 <td colspan="2" valign="top">
 <img src="assets/theme-blanc.svg" alt="Atelier Blanc Kinetic 高定白瓷科幻光桌" width="100%" />
 <br/><b>💎 Atelier Blanc Kinetic · 高定白瓷科幻光桌</b> <sub><a href="themes/atelier-blanc.md">规范</a> · <a href="components/blanc-panel/">样张</a></sub>
-<br/><sub>巴黎高定净白瓷釉 + 湿白漆推脊 MatCap + 三维轨道爆炸拆解 + 60fps 陀螺锁定环 + 欠阻尼弹簧光学游标尺 + 悬停水光棱镜砖 + 耦合音叉光谱。专为模型官宣门面页、分子/材料微观感官展台与 Keynote 高动态科幻原型打造，内置让 Agent 自主编码八维物理动态的生成式母法。</sub>
+<br/><sub>巴黎高定净白瓷釉 + 湿白漆推脊 MatCap + 三维轨道拆解 + 纯几何陀螺对焦环 + 欠阻尼弹簧光学游标尺 + 零偏转平面水光棱镜砖 + 三段式防重叠 `1:1` Retina 耦合音叉光谱。专为模型官宣门面页、分子/材料微观感官展台与 Keynote 高定科幻原型打造，死守零文字漂移与实心白瓷跨幕防重叠纪律。</sub>
 </td>
 </tr>
 </table>

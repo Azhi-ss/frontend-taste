@@ -241,6 +241,12 @@ class CanonicalStyleTests(unittest.TestCase):
             '.ft-blanc-pill',
             '.ft-blanc-vernier',
             '.ft-blanc-timeline',
+            '.ft-blanc-spectrum-head',
+            '.ft-blanc-telemetry-strip',
+            '零文字漂移',
+            'devicePixelRatio',
+            'setTransform',
+            '三段式',
         ):
             self.assertIn(expected, blanc_text)
         token_text = (ROOT / 'tokens' / 'atelier-blanc.dtcg.json').read_text(encoding='utf-8')
@@ -249,7 +255,10 @@ class CanonicalStyleTests(unittest.TestCase):
         token_data = json.loads(token_text)
         self.assertEqual(token_data['color']['surface']['canvas']['$value'], '#FCFDFF')
         self.assertEqual(token_data['dimension']['radius']['sharp']['$value'], '0px')
+        self.assertEqual(token_data['dimension']['instrument']['headerBand']['$value'], '32px')
         self.assertEqual(token_data['kinetic']['spring']['stiffness']['$value'], 180)
+        self.assertEqual(token_data['kinetic']['dprCap']['$value'], 2.5)
+        self.assertEqual(token_data['kinetic']['tilt']['maxDegrees']['$value'], 0)
 
     def test_design_md_linter_catches_spec_violations(self):
         # 1. Missing required section
@@ -588,12 +597,18 @@ class ComponentTests(unittest.TestCase):
         self.assertIn('.ft-blanc-vitrine', blanc_css)
         self.assertIn('.ft-blanc-tile', blanc_css)
         self.assertIn('.ft-blanc-spectrum', blanc_css)
+        self.assertIn('.ft-blanc-spectrum-head', blanc_css)
+        self.assertIn('.ft-blanc-spectrum-mean', blanc_css)
+        self.assertIn('.ft-blanc-canvas-wrap', blanc_css)
+        self.assertIn('.ft-blanc-telemetry-strip', blanc_css)
         self.assertIn('.ft-blanc-drawer', blanc_css)
         self.assertIn('.ft-blanc-pill', blanc_css)
         self.assertIn('.ft-blanc-vernier', blanc_css)
         self.assertIn('.ft-blanc-timeline', blanc_css)
         self.assertIn('lining-nums tabular-nums', blanc_css)
         self.assertIn('(hover: hover) and (pointer: fine)', blanc_css)
+        self.assertIn('ft-blanc-spectrum-head', blanc_html)
+        self.assertIn('ft-blanc-telemetry-strip', blanc_html)
         self.assertNotIn('style="', blanc_html)
 
         for token_file in sorted((ROOT / 'tokens').glob('*.dtcg.json')):
