@@ -163,6 +163,9 @@ class CanonicalStyleTests(unittest.TestCase):
             'version: "alpha"',
             'name: "Cupertino Tonal Briefing"',
             'canvas: "#f4f6f9"',
+            'subtle: "#f1f4f8"',
+            'secondary: "#475467"',
+            'disabled: "#586577"',
             'baseline-row: "#f5f7fb"',
             'charcoal: "#18181b"',
             'accent: "#0071e3"',
@@ -171,14 +174,30 @@ class CanonicalStyleTests(unittest.TestCase):
             'lining-nums tabular-nums',
             '[data-surface]',
             'preserveAspectRatio="none"',
+            '无框单通道几何光学微标',
+            'strong, b, th { font-weight: 600; }',
+            '5.37:1',
             '## Overview',
         ):
             self.assertIn(expected, clean_text)
+        for banned_candy in ('#ecfdf5', '#fff5e5', '#ffefee'):
+            self.assertNotIn(banned_candy, clean_text)
+        parsed_clean = publish.parse_design_frontmatter(clean_text[4:].split('\n---\n', 1)[0])
+        clean_font_sizes = {v['fontSize'] for v in parsed_clean['typography'].values()}
+        self.assertEqual(clean_font_sizes, {'22px', '16px', '13.5px', '12.5px', '11px'})
         token_text = (ROOT / 'tokens' / 'cupertino-tonal.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(
             inject.validate_style(token_text, 'tokens/cupertino-tonal.dtcg.json'), token_text)
         token_data = json.loads(token_text)
         self.assertEqual(token_data['color']['surface']['charcoal']['$value'], '#18181b')
+        self.assertEqual(token_data['color']['surface']['subtle']['$value'], '#f1f4f8')
+        self.assertEqual(token_data['color']['ink']['secondary']['$value'], '#475467')
+        self.assertEqual(token_data['color']['ink']['muted']['$value'], '#586577')
+        self.assertEqual(token_data['typography']['weightCeiling']['$value'], 600)
+        self.assertEqual(
+            {v['$value'] for v in token_data['typography']['scale'].values()},
+            {'22px', '16px', '13.5px', '12.5px', '11px'},
+        )
         self.assertEqual(token_data['dimension']['radius']['panel']['$value'], '12px')
         self.assertIn('numeral', token_data['typography']['fontFamily'])
 
@@ -549,12 +568,17 @@ class ComponentTests(unittest.TestCase):
         tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')
         tonal_html = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.html').read_text(encoding='utf-8')
         self.assertIn('[data-surface="recessed"]', tonal_css)
+        self.assertIn('--design-subtle: #f1f4f8;', tonal_css)
+        self.assertIn('--design-text-disabled: #586577;', tonal_css)
+        self.assertIn('.ft-tonal-sec-meta', tonal_css)
         self.assertIn('.ft-tonal-baseline-row', tonal_css)
         self.assertIn('.ft-tonal-drawer', tonal_css)
         self.assertIn('.ft-tonal-pill', tonal_css)
         self.assertIn('.ft-tonal-ab', tonal_css)
         self.assertIn('.ft-tonal-timeline', tonal_css)
         self.assertIn('(hover: hover) and (pointer: fine)', tonal_css)
+        self.assertNotIn('border-left: 2.5px', tonal_css)
+        self.assertNotIn('#ecfdf5', tonal_css)
         self.assertNotIn('style="', tonal_html)
 
         tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')

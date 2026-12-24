@@ -6,195 +6,200 @@
   <title>Cupertino Tonal Briefing · 静态样式样张</title>
   <link rel="stylesheet" href="tonal-panel.css">
 </head>
-<body>
-  <div class="ft-tonal-app" data-surface="canvas">
-    <aside class="ft-tonal-sidebar" aria-label="主导航">
-      <div class="ft-tonal-brand">
-        <span class="ft-tonal-brand__dot" aria-hidden="true"></span>
-        <span>FDE Studio</span>
-      </div>
-      <nav class="ft-tonal-nav">
-        <a class="ft-tonal-nav-item" href="#overview">交付总览</a>
-        <a class="ft-tonal-nav-item is-active" href="#leaderboard" aria-current="page">校准台账</a>
-        <a class="ft-tonal-nav-item" href="#evidence">硬证据抽屉</a>
-        <a class="ft-tonal-nav-item" href="#milestones">定盘演进轴</a>
-      </nav>
-    </aside>
-
-    <main class="ft-tonal-main">
-      <header class="ft-tonal-header" id="overview">
+<body class="ft-tonal-shell" data-surface="canvas">
+  <div class="ft-tonal-app">
+    <header class="ft-tonal-stage" id="overview" data-surface="surface">
+      <div class="ft-tonal-header">
         <div>
-          <h1 class="ft-tonal-title">产线粒径与边缘推理校准简报</h1>
-          <p class="ft-tonal-subtitle">批次 CAL-2026-Q4 · 精修银白定量大榜（脱敏通用演示）</p>
+          <div class="ft-tonal-title-row">
+            <h1 class="ft-tonal-title">产线粒径与热工包络校准简报</h1>
+            <span class="ft-tonal-badge-dark">CAL-2026-Q4 · N=47 盲测对标</span>
+          </div>
+          <p class="ft-tonal-subtitle">精修银白定量大榜（脱敏通用静态样式样张 · 无框单通道几何光学微标与 #f1f4f8 零边框凹槽）</p>
         </div>
-        <button class="ft-tonal-btn ft-tonal-btn--primary" type="button">导出评审快照</button>
-      </header>
+        <span class="ft-tonal-spec-ratio">RATIO 63% COARSE · 37% FINE</span>
+      </div>
 
-      <section class="ft-tonal-kpis" aria-label="核心指标">
-        <article class="ft-tonal-kpi-card" data-surface="card">
-          <div class="ft-tonal-kpi-card__label">D50 粒径 MAE</div>
-          <div class="ft-tonal-kpi-card__value">1.42<span class="ft-tonal-unit">μm</span></div>
-          <span class="ft-tonal-delta is-positive">-0.38 μm vs 基线</span>
+      <section class="ft-tonal-kpis" aria-label="核心定量指标">
+        <article class="ft-tonal-kpi-card" data-surface="recessed">
+          <div class="ft-tonal-kpi-card__head">
+            <span class="ft-tonal-kpi-card__label">盲测推荐 #1 命中秩</span>
+            <span class="ft-tonal-pill" data-state="fact">实测事实</span>
+          </div>
+          <div class="ft-tonal-kpi-card__value">#1, #2<span class="ft-tonal-unit">/ 47 批</span></div>
+          <div class="ft-tonal-kpi__note">D50 MAE 1.42 μm · 较基线 -0.38 μm</div>
         </article>
-        <article class="ft-tonal-kpi-card" data-surface="card">
-          <div class="ft-tonal-kpi-card__label">边缘推理 P99 时延</div>
+
+        <article class="ft-tonal-kpi-card" data-surface="recessed">
+          <div class="ft-tonal-kpi-card__head">
+            <span class="ft-tonal-kpi-card__label">未试新组合首选预测</span>
+            <span class="ft-tonal-pill" data-state="assumption">模型外推</span>
+          </div>
           <div class="ft-tonal-kpi-card__value">18.4<span class="ft-tonal-unit">ms</span></div>
-          <span class="ft-tonal-delta is-positive">-6.1 ms 达标</span>
+          <div class="ft-tonal-kpi__note">边缘推理 P99 时延 · 达标余量 -6.1 ms</div>
         </article>
-        <article class="ft-tonal-kpi-card" data-surface="card">
-          <div class="ft-tonal-kpi-card__label">误检召回平衡分</div>
-          <div class="ft-tonal-kpi-card__value">96.2<span class="ft-tonal-unit">%</span></div>
-          <span class="ft-tonal-delta is-positive">+4.8 pp 胜出</span>
+
+        <article class="ft-tonal-kpi-card" data-surface="recessed">
+          <div class="ft-tonal-kpi-card__head">
+            <span class="ft-tonal-kpi-card__label">误检召回平衡增益</span>
+            <span class="ft-tonal-pill" data-state="assumption">工艺沙盒</span>
+          </div>
+          <div class="ft-tonal-kpi-card__value">+4.8<span class="ft-tonal-unit">pp</span></div>
+          <div class="ft-tonal-kpi__note">综合检出率 96.2% · 零余量红线已拦截</div>
         </article>
       </section>
+    </header>
 
-      <div class="ft-tonal-workspace">
-        <section class="ft-tonal-primary-col" id="leaderboard">
-          <div class="ft-tonal-panel" data-surface="card">
-            <div class="ft-tonal-panel__head">
-              <h2 class="ft-tonal-panel__title">工作包定量对比台账</h2>
-              <span class="ft-tonal-badge">置顶基线参照</span>
+    <div class="ft-tonal-workspace">
+      <section class="ft-tonal-primary-col" id="leaderboard" aria-labelledby="ledger-title">
+        <div class="ft-tonal-panel" data-surface="surface">
+          <div class="ft-tonal-panel__head">
+            <div class="ft-tonal-title-row">
+              <h2 class="ft-tonal-panel__title" id="ledger-title">未试候选方案定量对标台账</h2>
+              <span class="ft-tonal-sec-meta">子榜排除基准时自动置顶参照</span>
             </div>
+            <div class="ft-tonal-segmented" role="tablist" aria-label="榜单模式切换">
+              <button type="button" role="tab" aria-selected="true">未试候选</button>
+              <button type="button" role="tab" aria-selected="false">全量盲测</button>
+            </div>
+          </div>
+
+          <div class="ft-tonal-table-wrap">
             <table class="ft-tonal-table">
               <thead>
                 <tr>
-                  <th scope="col">工作包</th>
-                  <th scope="col">策略说明</th>
+                  <th scope="col">秩</th>
+                  <th scope="col">工作包与校准策略</th>
+                  <th scope="col">认知与红线状态</th>
                   <th scope="col" class="is-num">D50 MAE</th>
-                  <th scope="col" class="is-num">P99 时延</th>
+                  <th scope="col" class="is-num">恒温设定</th>
                   <th scope="col" class="is-num">检出率</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="ft-tonal-baseline-row">
-                  <td>WP-15</td>
-                  <td>基线 · 双阈值形态学分割</td>
+                  <td><span class="ft-tonal-code">BASE</span></td>
+                  <td><strong>WP-15</strong> · 产线现行双阈值形态学基线</td>
+                  <td>历史 47 批对标基准</td>
                   <td class="is-num">1.80<span class="ft-tonal-unit">μm</span></td>
-                  <td class="is-num">24.5<span class="ft-tonal-unit">ms</span></td>
+                  <td class="is-num">755<span class="ft-tonal-unit">°C</span></td>
                   <td class="is-num">91.4<span class="ft-tonal-unit">%</span></td>
                 </tr>
-                <tr>
-                  <td>WP-27</td>
-                  <td>候选 A · INT8 轻量蒸馏</td>
-                  <td class="is-num">1.64<span class="ft-tonal-unit">μm</span></td>
-                  <td class="is-num">16.2<span class="ft-tonal-unit">ms</span></td>
-                  <td class="is-num">92.8<span class="ft-tonal-unit">%</span></td>
+                <tr data-active="true">
+                  <td><span class="ft-tonal-rank-chip" data-winner="true">01</span></td>
+                  <td><strong>WP-31</strong> · 暗场补偿 + FP16 温区校准</td>
+                  <td><span class="ft-tonal-pill" data-state="fact">全项宽裕 (余 15 °C)</span></td>
+                  <td class="is-num"><strong>1.42</strong><span class="ft-tonal-unit">μm</span><span class="ft-tonal-delta">-0.38</span></td>
+                  <td class="is-num">765<span class="ft-tonal-unit">°C</span></td>
+                  <td class="is-num"><strong>96.2</strong><span class="ft-tonal-unit">%</span></td>
                 </tr>
                 <tr>
-                  <td>WP-28</td>
-                  <td>候选 B · 暗场反光补偿</td>
-                  <td class="is-num">1.51<span class="ft-tonal-unit">μm</span></td>
-                  <td class="is-num">21.0<span class="ft-tonal-unit">ms</span></td>
+                  <td><span class="ft-tonal-rank-chip">02</span></td>
+                  <td><strong>WP-28</strong> · 多曝光反光抑制外推</td>
+                  <td><span class="ft-tonal-pill" data-state="assumption">距过烧红线 5 °C</span></td>
+                  <td class="is-num">1.51<span class="ft-tonal-unit">μm</span><span class="ft-tonal-delta">-0.29</span></td>
+                  <td class="is-num">775<span class="ft-tonal-unit">°C</span></td>
                   <td class="is-num">94.5<span class="ft-tonal-unit">%</span></td>
                 </tr>
                 <tr>
-                  <td>WP-31</td>
-                  <td>定盘 · 补偿 + FP16 校准</td>
-                  <td class="is-num">1.42<span class="ft-tonal-unit">μm</span></td>
-                  <td class="is-num">18.4<span class="ft-tonal-unit">ms</span></td>
-                  <td class="is-num">96.2<span class="ft-tonal-unit">%</span></td>
+                  <td><span class="ft-tonal-rank-chip">03</span></td>
+                  <td><strong>WP-27</strong> · INT8 极限顶格快烧方案</td>
+                  <td><span class="ft-tonal-pill" data-state="unknown">恒温贴红线 (余 0 °C)</span></td>
+                  <td class="is-num">1.64<span class="ft-tonal-unit">μm</span><span class="ft-tonal-delta">-0.16</span></td>
+                  <td class="is-num">780<span class="ft-tonal-unit">°C</span></td>
+                  <td class="is-num">92.8<span class="ft-tonal-unit">%</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
+        </div>
 
-          <details class="ft-tonal-drawer" id="evidence" open>
-            <summary>
-              <span>硬证据折叠抽屉 · WP-31 留一交叉校验与 A/B 对比</span>
-              <span class="ft-tonal-drawer__meta">N=1,240 · LOOCV</span>
-            </summary>
-            <div class="ft-tonal-drawer__body">
-              <div class="ft-tonal-pill-group" role="list" aria-label="证据认知状态">
-                <span class="ft-tonal-pill" data-state="fact" role="listitem">实测事实 · 3 条产线盲测完成</span>
-                <span class="ft-tonal-pill" data-state="assumption" role="listitem">前置假设 · 光源衰减 &lt; 8%/季</span>
-                <span class="ft-tonal-pill" data-state="unknown" role="listitem">待测盲区 · 高湿结露工况未覆盖</span>
+        <details class="ft-tonal-drawer" id="evidence" open>
+          <summary>
+            <span>模型验证口径、安全包络边界与 A/B 收益对比</span>
+            <span class="ft-tonal-drawer__meta">N=1,240 · LOOCV · PLC INTERLOCK</span>
+          </summary>
+          <div class="ft-tonal-drawer__body">
+            <div class="ft-tonal-pill-group" role="list" aria-label="证据认知状态">
+              <span class="ft-tonal-pill" data-state="fact" role="listitem">实测事实 · 3 条产线盲测完成</span>
+              <span class="ft-tonal-pill" data-state="assumption" role="listitem">模型外推 · 光源季度衰减 &lt; 8%</span>
+              <span class="ft-tonal-pill" data-state="unknown" role="listitem">红线门禁 · 780 °C 零余量禁直投</span>
+            </div>
+
+            <div class="ft-tonal-ab" aria-label="A/B 基线收益对比">
+              <div class="ft-tonal-ab__row" data-winner="true">
+                <div class="ft-tonal-ab__head">
+                  <span class="ft-tonal-ab__label">
+                    <span>WP-31 暗场补偿 + FP16 校准</span>
+                    <span class="ft-tonal-ab__badge ft-tonal-ab__badge--charcoal">+4.8 pp</span>
+                  </span>
+                  <span class="ft-tonal-ab__value">96.2<span class="ft-tonal-ab__unit">%</span></span>
+                </div>
+                <div class="ft-tonal-ab__track">
+                  <span class="ft-tonal-ab__fill" data-pct="96"></span>
+                </div>
               </div>
 
-              <div class="ft-tonal-ab" aria-label="A/B 基线收益对比">
-                <div class="ft-tonal-ab__row" data-winner="true">
-                  <div class="ft-tonal-ab__head">
-                    <span class="ft-tonal-ab__label">
-                      <span>WP-31 补偿 + FP16 校准</span>
-                      <span class="ft-tonal-ab__badge ft-tonal-ab__badge--charcoal">+4.8 pp</span>
-                    </span>
-                    <span class="ft-tonal-ab__value">96.2<span class="ft-tonal-unit">%</span></span>
-                  </div>
-                  <div class="ft-tonal-ab__track">
-                    <span class="ft-tonal-ab__fill" data-pct="96"></span>
-                  </div>
+              <div class="ft-tonal-ab__row">
+                <div class="ft-tonal-ab__head">
+                  <span class="ft-tonal-ab__label">WP-28 多曝光反光抑制</span>
+                  <span class="ft-tonal-ab__value">81.0<span class="ft-tonal-ab__unit">%</span></span>
                 </div>
-
-                <div class="ft-tonal-ab__row">
-                  <div class="ft-tonal-ab__head">
-                    <span class="ft-tonal-ab__label">WP-28 暗场反光补偿</span>
-                    <span class="ft-tonal-ab__value">81.0<span class="ft-tonal-unit">%</span></span>
-                  </div>
-                  <div class="ft-tonal-ab__track">
-                    <span class="ft-tonal-ab__fill" data-pct="81"></span>
-                  </div>
+                <div class="ft-tonal-ab__track">
+                  <span class="ft-tonal-ab__fill" data-pct="81"></span>
                 </div>
+              </div>
 
-                <div class="ft-tonal-ab__row">
-                  <div class="ft-tonal-ab__head">
-                    <span class="ft-tonal-ab__label">WP-27 INT8 轻量蒸馏（高反光回退）</span>
-                    <span class="ft-tonal-ab__value">64.0<span class="ft-tonal-unit">%</span></span>
-                  </div>
-                  <div class="ft-tonal-ab__track">
-                    <span class="ft-tonal-ab__fill" data-pct="64"></span>
-                  </div>
+              <div class="ft-tonal-ab__row">
+                <div class="ft-tonal-ab__head">
+                  <span class="ft-tonal-ab__label">WP-15 现行双阈值形态学基线</span>
+                  <span class="ft-tonal-ab__value">45.0<span class="ft-tonal-ab__unit">%</span></span>
                 </div>
-
-                <div class="ft-tonal-ab__row">
-                  <div class="ft-tonal-ab__head">
-                    <span class="ft-tonal-ab__label">WP-15 基线 · 双阈值形态学</span>
-                    <span class="ft-tonal-ab__value">45.0<span class="ft-tonal-unit">%</span></span>
-                  </div>
-                  <div class="ft-tonal-ab__track">
-                    <span class="ft-tonal-ab__fill" data-pct="45"></span>
-                  </div>
+                <div class="ft-tonal-ab__track">
+                  <span class="ft-tonal-ab__fill" data-pct="45"></span>
                 </div>
               </div>
             </div>
-          </details>
-        </section>
-
-        <aside class="ft-tonal-well" data-surface="well" aria-label="检视栏">
-          <h2 class="ft-tonal-well__title">WP-15 现场标定与边缘状态</h2>
-          <div class="ft-tonal-terminal" role="note" aria-label="边缘节点遥测摘要">
-            <div class="ft-tonal-terminal__bar">edge-node-03 · calibration</div>
-            <div class="ft-tonal-terminal__line">fps=54.3  p99=18.4ms  mem=412MB</div>
-            <div class="ft-tonal-terminal__line">status=OK  drift=+0.02um  temp=46C</div>
           </div>
+        </details>
+      </section>
 
-          <section id="milestones" aria-labelledby="timeline-heading">
-            <h3 class="ft-tonal-well__subtitle" id="timeline-heading">定盘演进轴</h3>
-            <ol class="ft-tonal-timeline">
-              <li class="ft-tonal-timeline__step" data-step="kill">
-                <div class="ft-tonal-timeline__head">
-                  <span class="ft-tonal-timeline__title">剪枝 · 纯形态学二值化</span>
-                  <span class="ft-tonal-timeline__meta">WP-15</span>
-                </div>
-                <p class="ft-tonal-timeline__desc">金属反光导致边界粘连，D50 误差超标，已归档。</p>
-              </li>
-              <li class="ft-tonal-timeline__step" data-step="pivot">
-                <div class="ft-tonal-timeline__head">
-                  <span class="ft-tonal-timeline__title">重标定 · 暗场多曝光阈值</span>
-                  <span class="ft-tonal-timeline__meta">WP-28</span>
-                </div>
-                <p class="ft-tonal-timeline__desc">抑制高光溢出，需补测低温启动帧抖动窗口。</p>
-              </li>
-              <li class="ft-tonal-timeline__step" data-step="lock">
-                <div class="ft-tonal-timeline__head">
-                  <span class="ft-tonal-timeline__title">定盘 · FP16 校准随线试跑</span>
-                  <span class="ft-tonal-timeline__meta">WP-31</span>
-                </div>
-                <p class="ft-tonal-timeline__desc">三项核心指标达标，进入 72 小时无人值守观察。</p>
-              </li>
-            </ol>
-          </section>
-        </aside>
-      </div>
-    </main>
+      <aside class="ft-tonal-well" data-surface="recessed" aria-label="边缘遥测与定盘演进栏">
+        <h2 class="ft-tonal-well__title">边缘遥测与定盘演进轴</h2>
+        <div class="ft-tonal-terminal" role="note" aria-label="边缘节点遥测摘要">
+          <div class="ft-tonal-terminal__head">
+            <span>EDGE-NODE-03 · SOAK 20X</span>
+            <span class="ft-tonal-terminal__ok">● LOCKED</span>
+          </div>
+          <div>soak=765 °C  margin=<span class="ft-tonal-terminal__ok">+15 °C</span></div>
+          <div>p99=18.4 ms  model=<span class="ft-tonal-terminal__hi">cal-fp16:v3.5</span></div>
+        </div>
+
+        <ol class="ft-tonal-timeline" id="milestones">
+          <li class="ft-tonal-timeline__step" data-step="kill">
+            <div class="ft-tonal-timeline__head">
+              <span class="ft-tonal-timeline__title">剪枝 · 纯形态学二值化</span>
+              <span class="ft-tonal-timeline__meta">WP-15</span>
+            </div>
+            <p class="ft-tonal-timeline__desc">金属反光导致边界粘连，D50 误差超标，仅作历史参照。</p>
+          </li>
+          <li class="ft-tonal-timeline__step" data-step="pivot">
+            <div class="ft-tonal-timeline__head">
+              <span class="ft-tonal-timeline__title">重标定 · 暗场多曝光阈值</span>
+              <span class="ft-tonal-timeline__meta">WP-28</span>
+            </div>
+            <p class="ft-tonal-timeline__desc">抑制高光溢出，但 775 °C 距红线仅 5 °C 需小钵试烧。</p>
+          </li>
+          <li class="ft-tonal-timeline__step" data-step="lock">
+            <div class="ft-tonal-timeline__head">
+              <span class="ft-tonal-timeline__title">定盘 · FP16 宽裕温窗随线</span>
+              <span class="ft-tonal-timeline__meta">WP-31</span>
+            </div>
+            <p class="ft-tonal-timeline__desc">内外安全包络 1:1 宽裕达标，进入 72 小时无人值守观察。</p>
+          </li>
+        </ol>
+      </aside>
+    </div>
   </div>
 </body>
 </html>

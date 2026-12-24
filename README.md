@@ -28,7 +28,7 @@
 <td width="50%" valign="top">
 <img src="assets/theme-clean.svg" alt="Cupertino Tonal 精修银白" width="100%" />
 <br/><b>🧊 Cupertino Tonal · 精修银白</b> <sub><a href="themes/cupertino-tonal.md">规范</a> · <a href="components/tonal-panel/">样张</a></sub>
-<br/><sub>冷银白底 + 5% 深炭黑压舱。给客户/老板投屏做阶段汇报、摆消融定量大榜时镇场用。</sub>
+<br/><sub>冷银白底 + `#f1f4f8` 零边框凹槽 + `#18181b` 炭黑控件压舱与 `#0071e3` 数据信号分离 + 无框单通道几何光学微标（禁糖果胶囊）+ 5 阶字号与 `>=5.37:1` 对比度门禁。给客户/老板投屏做阶段汇报、摆校准与消融定量大榜时镇场用。</sub>
 </td>
 </tr>
 <tr>
