@@ -1,10 +1,10 @@
 {
-  "$description": "Cupertino Tonal v3.5 (frontend-taste v3.5) W3C DTCG 2025.10 Design Tokens — Refined Silver-White Briefings with Borderless #f1f4f8 Wells, #18181b UI State vs #0071e3 Data Signal Separation, Frameless Optical Beacons, Strict 5-Step Modular Scale & >=5.37:1 AA+ Contrast",
+  "$description": "Cupertino Tonal v3.5 (frontend-taste v3.5) W3C DTCG 2025.10 Design Tokens — Refined Silver-White Briefings with Borderless #f1f4f8 Wells, #18181b UI State vs #0071e3 Data Signal Separation, Frameless 3-Shape Orthogonal Optical Beacons (>=3.0:1 SC 1.4.11), Strict 5-Step Modular Scale & >=5.37:1 AA+ Contrast",
   "color": {
     "surface": {
       "shell": { "$type": "color", "$value": "#f4f6f9", "$description": "L0 cool architectural silver-white app canvas (L* 96.81)" },
       "stage": { "$type": "color", "$value": "#ffffff", "$description": "L1 crisp white stage surface paired with 1px optical cardRing (L* 100.0)" },
-      "subtle": { "$type": "color", "$value": "#f1f4f8", "$description": "L2 projector-safe borderless recessed KPI/inspector well and table header band (L* 96.07, delta L* >= 3.9 vs white)" },
+      "subtle": { "$type": "color", "$value": "#f1f4f8", "$description": "L2 projector-safe borderless recessed KPI/inspector well inside L1 white stage (L* 96.07, delta L* = 3.93 vs white)" },
       "baselineRow": { "$type": "color", "$value": "#f5f7fb", "$description": "Pinned baseline reference row mounted when benchmark is filtered out of top-N" },
       "recessed": { "$type": "color", "$value": "#e6ebf2", "$description": "Segmented control track and zero-suppressed meter background (L* 92.86)" },
       "recessedHover": { "$type": "color", "$value": "#dce3ed", "$description": "Hovered tonal control or inactive switch track" },
@@ -16,10 +16,9 @@
     },
     "ink": {
       "primary": { "$type": "color", "$value": "#1d1d1f", "$description": "Near-black primary ink (16.83:1 AAA on white, 15.26:1 AAA on #f1f4f8)" },
-      "secondary": { "$type": "color", "$value": "#475467", "$description": "Calibrated slate secondary ink & 400-weight physical unit ink (7.54:1 AAA on white, 6.97:1 AA+ on #f1f4f8)" },
-      "muted": { "$type": "color", "$value": "#586577", "$description": "Projector-safe auxiliary/axis/code ink (5.91:1 on white, 5.37:1 AA+ on #f1f4f8 — zero <4.5:1 micro-text leaks)" },
-      "slateCode": { "$type": "color", "$value": "#334155", "$description": "Monospace work-package code ink" },
-      "disabled": { "$type": "color", "$value": "#586577", "$description": "Quiet unchanged em-dash (—) and minor axis tick label ink (>=5.37:1 AA+)" },
+      "secondary": { "$type": "color", "$value": "#475467", "$description": "Calibrated slate secondary ink & 400-weight physical unit ink (7.54:1 AAA on white, 6.84:1 AA+ on #f1f4f8)" },
+      "muted": { "$type": "color", "$value": "#525f71", "$description": "Projector-safe auxiliary/axis/code ink (6.48:1 on white, 5.87:1 on #f1f4f8, 5.85:1 on #eef4fd, 5.40:1 on #e6ebf2 — >=5.37:1 AA+ across every surface)" },
+      "disabled": { "$type": "color", "$value": "#525f71", "$description": "Quiet unchanged em-dash (—) and minor axis tick label ink (>=5.40:1 AA+ across all light surfaces)" },
       "onAccent": { "$type": "color", "$value": "#ffffff", "$description": "Label ink on solid #18181b active thumb or #0071e3 primary CTA" },
       "onCharcoal": { "$type": "color", "$value": "#e4e4e7", "$description": "Primary monospace ink inside #18181b charcoal telemetry bar (13.96:1 AAA)" },
       "onCharcoalMuted": { "$type": "color", "$value": "#a1a1aa", "$description": "Secondary monospace readout inside #18181b charcoal telemetry bar (6.91:1 AA+)" },
@@ -28,7 +27,7 @@
     "border": {
       "cardRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.095)", "$description": "1px optical hairline perimeter exclusively on L1 white stages and standalone ledger frames" },
       "rowHairline": { "$type": "color", "$value": "#e3e8f0", "$description": "1px horizontal table row and quiet optical note divider" },
-      "sectionHairline": { "$type": "color", "$value": "#d5dce6", "$description": "1px vertical architectural rule separating section title from provenance caption" },
+      "sectionHairline": { "$type": "color", "$value": "#cbd5e1", "$description": "1px vertical architectural rule separating section title from provenance caption" },
       "dividerOnCanvas": { "$type": "color", "$value": "rgba(15, 23, 42, 0.08)", "$description": "Adaptive 1px hairline inside sidebars" },
       "fieldRing": { "$type": "color", "$value": "rgba(15, 23, 42, 0.09)", "$description": "1px crisp optical border for inputs and secondary buttons" },
       "charcoalBorder": { "$type": "color", "$value": "#27272a", "$description": "1px divider inside #18181b charcoal terminal" },
@@ -40,11 +39,11 @@
       "actionBlueHover": { "$type": "color", "$value": "#005bb5", "$description": "Primary CTA hover fill" }
     },
     "status": {
-      "beaconFactDot": { "$type": "color", "$value": "#059669", "$description": "Frameless 6px solid optical dot for verified empirical facts (paired with neutral ink)" },
-      "beaconAssumeRing": { "$type": "color", "$value": "#d97706", "$description": "Frameless 6px 1.5px-stroke hollow optical ring for extrapolated assumptions or tight margins (paired with neutral ink)" },
-      "beaconRiskDot": { "$type": "color", "$value": "#dc2626", "$description": "Frameless 6px solid crimson dot for zero-headroom redline boundary touch" },
-      "beaconRiskInk": { "$type": "color", "$value": "#b91c1c", "$description": "Restrained crimson text ink reserved strictly for redline-touching risk states (6.47:1 AA+)" },
-      "beaconQuietDot": { "$type": "color", "$value": "#94a3b8", "$description": "Frameless 5px muted slate dot for neutral metadata" },
+      "beaconFactDot": { "$type": "color", "$value": "#047857", "$description": "Frameless 6px solid optical circle for verified empirical facts (5.48:1 on white, 4.97:1 on #f1f4f8, 4.57:1 on #e6ebf2)" },
+      "beaconAssumeRing": { "$type": "color", "$value": "#b45309", "$description": "Frameless 6.5px 1.5px-border hollow optical ring for extrapolated assumptions or tight margins (5.02:1 on white, 4.55:1 on #f1f4f8)" },
+      "beaconRiskDiamond": { "$type": "color", "$value": "#b91c1c", "$description": "Frameless 5.5px 45-deg rotated solid diamond for zero-headroom redline boundary touch (6.47:1 on white, 5.86:1 on #f1f4f8)" },
+      "beaconRiskInk": { "$type": "color", "$value": "#b91c1c", "$description": "Restrained crimson text ink reserved strictly for redline-touching risk states (6.47:1 AA+ on white, 5.86:1 on #f1f4f8)" },
+      "neutralIndicator": { "$type": "color", "$value": "#64748b", "$description": "Non-focal bar fill and quiet status/timeline dot clearing WCAG 2.1 SC 1.4.11 >=3.0:1 (3.91:1 on #e6ebf2 track, 4.31:1 on #f1f4f8, 4.76:1 on white)" },
       "terminalOk": { "$type": "color", "$value": "#34d399", "$description": "Emerald online/gain readout on #18181b charcoal telemetry bar (9.22:1 AAA)" },
       "terminalInfo": { "$type": "color", "$value": "#60a5fa", "$description": "Tag highlight on #18181b charcoal telemetry bar (6.97:1 AA+)" }
     }
@@ -58,7 +57,7 @@
     },
     "scale": {
       "display": { "$type": "dimension", "$value": "22px", "$description": "Step 1: Page masthead title (0px CJK tracking) & hero KPI numerals (-0.02em ASCII tracking)" },
-      "title": { "$type": "dimension", "$value": "16px", "$description": "Step 2: Section headings" },
+      "title": { "$type": "dimension", "$value": "16px", "$description": "Step 2: Section headings and <=860px mobile input zoom-guard" },
       "body": { "$type": "dimension", "$value": "13.5px", "$description": "Step 3: Body prose and primary table metrics" },
       "meta": { "$type": "dimension", "$value": "12.5px", "$description": "Step 4: Leaderboard cells, segmented controls, and optical captions" },
       "micro": { "$type": "dimension", "$value": "11px", "$description": "Step 5: Monospace telemetry, table headers, frameless status beacons, and 400-weight units" }
@@ -66,17 +65,22 @@
     "weightCeiling": {
       "$type": "number",
       "$value": 600,
-      "$description": "Global hard fuse strong, b, th { font-weight: 600 } eliminating browser 700 bold leaks"
+      "$description": "Scoped hard fuse :is(.ft-tonal-shell, ...) :is(strong, b, th) { font-weight: 600 } eliminating browser 700 bold leaks"
     }
   },
   "dimension": {
     "radius": {
+      "bar": { "$type": "dimension", "$value": "2px", "$description": "4px zero-suppressed calibration meter bar radius" },
       "xs": { "$type": "dimension", "$value": "5px", "$description": "Charcoal masthead badge, code chips, and keycaps" },
-      "segmentThumb": { "$type": "dimension", "$value": "6px", "$description": "Concentric inner charcoal thumb radius (8px outer track - 2px padding) and rank chips" },
+      "segmentThumb": { "$type": "dimension", "$value": "6px", "$description": "Concentric inner charcoal thumb radius (8px outer track - 2px padding), rank chips, and 6px A/B tracks" },
       "control": { "$type": "dimension", "$value": "8px", "$description": "Buttons, inputs, segmented outer track, and inner canvas cards" },
       "inner": { "$type": "dimension", "$value": "9px", "$description": "Borderless #f1f4f8 KPI/inspector wells, ledger frames, charcoal terminal, and standalone drawers" },
       "panel": { "$type": "dimension", "$value": "12px", "$description": "L1 crisp white stage panel radius" },
-      "pill": { "$type": "dimension", "$value": "999px", "$description": "Restricted exclusively to 6px geometric status dots and tactile switch tracks" }
+      "pill": { "$type": "dimension", "$value": "999px", "$description": "Restricted exclusively to circular status beacons and tactile switch tracks" }
+    },
+    "control": {
+      "minHeight": { "$type": "dimension", "$value": "36px" },
+      "segmentedPadding": { "$type": "dimension", "$value": "2px" }
     },
     "table": {
       "rowHeight": { "$type": "dimension", "$value": "44px" }

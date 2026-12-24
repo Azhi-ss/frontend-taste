@@ -1,13 +1,33 @@
-/* Tonal Panel v3.5: 1px Optical White Stages, Borderless #f1f4f8 Recessed Wells, #18181b Charcoal UI State vs #0071e3 Focal Data Signal, Frameless Single-Channel Optical Beacons, Strict 5-Step Scale Capped at 600 & >=5.37:1 AA+ Contrast. */
+/* Tonal Panel v3.5: 1px Optical White Stages, Borderless #f1f4f8 Recessed Wells, #18181b Charcoal UI State vs #0071e3 Focal Data Signal, Frameless 3-Shape Orthogonal Optical Beacons (>=3.0:1 SC 1.4.11), Strict 5-Step Scale Capped at 600 & >=5.37:1 AA+ Contrast. */
 
-.ft-tonal-shell strong,
-.ft-tonal-shell b,
-.ft-tonal-shell th {
+:is(
+  .ft-tonal-shell,
+  .ft-tonal-stage,
+  .ft-tonal-panel,
+  .ft-tonal-kpi-card,
+  .ft-tonal-well,
+  .ft-tonal-table,
+  .ft-tonal-drawer,
+  .ft-tonal-ab,
+  .ft-tonal-timeline
+) :is(strong, b, th) {
   font-weight: 600;
 }
 
-.ft-tonal-shell,
-[data-surface="canvas"] {
+:where(
+  .ft-tonal-shell,
+  [data-surface="canvas"],
+  .ft-tonal-stage,
+  .ft-tonal-panel,
+  .ft-tonal-kpi-card,
+  .ft-tonal-well,
+  .ft-tonal-table,
+  .ft-tonal-drawer,
+  .ft-tonal-ab,
+  .ft-tonal-timeline,
+  .ft-tonal-pill,
+  .ft-tonal-status
+) {
   --design-canvas: #f4f6f9;
   --design-surface: #ffffff;
   --design-subtle: #f1f4f8;
@@ -24,15 +44,17 @@
   --design-terminal-info: #60a5fa;
   --design-text-primary: #1d1d1f;
   --design-text-secondary: #475467;
-  --design-text-disabled: #586577;
+  --design-text-disabled: #525f71;
   --design-accent: #0071e3;
   --design-accent-hover: #005bb5;
   --design-accent-soft-ink: #0051a8;
   --design-text-on-accent: #ffffff;
   --design-divider: #e3e8f0;
+  --design-section-hairline: #cbd5e1;
+  --design-neutral-indicator: #64748b;
   --design-card-ring: rgba(15, 23, 42, 0.095);
-  --design-beacon-fact: #059669;
-  --design-beacon-assume: #d97706;
+  --design-beacon-fact: #047857;
+  --design-beacon-assume: #b45309;
   --design-error: #b91c1c;
 
   /* Strict 5-Step Swiss Modular Scale */
@@ -42,19 +64,25 @@
   --design-fs-meta: 12.5px;
   --design-fs-micro: 11px;
 
-  /* Strict Concentric Engineering Radii {12, 9, 8, 6, 5}px */
+  /* Strict Concentric Engineering Radii {12, 9, 8, 6, 5, 2}px */
   --design-radius-panel: 12px;
   --design-radius-inner: 9px;
   --design-radius-control: 8px;
   --design-radius-segment-thumb: 6px;
   --design-radius-xs: 5px;
+  --design-radius-bar: 2px;
   --design-radius-pill: 999px;
 
+  --_surface-bg: var(--design-surface);
   --_field-bg: var(--design-surface);
   --_field-hover-bg: var(--design-recessed);
   --_track-bg: var(--design-recessed);
   --_divider-color: var(--design-divider);
+}
 
+.ft-tonal-shell,
+[data-surface="canvas"] {
+  --_surface-bg: var(--design-canvas);
   margin: 0;
   background: var(--design-canvas);
   color: var(--design-text-primary);
@@ -97,6 +125,7 @@
 }
 
 [data-surface="sidebar"] {
+  --_surface-bg: var(--design-canvas);
   --_field-bg: var(--design-surface);
   --_field-hover-bg: var(--design-recessed-hover);
   --_track-bg: var(--design-recessed);
@@ -107,9 +136,10 @@
 .ft-tonal-stage,
 .ft-tonal-panel,
 [data-surface="surface"] {
+  --_surface-bg: var(--design-surface);
   --_field-bg: var(--design-subtle);
   --_field-hover-bg: var(--design-recessed);
-  --_track-bg: var(--design-subtle);
+  --_track-bg: var(--design-recessed);
   --_divider-color: var(--design-divider);
 }
 
@@ -162,7 +192,7 @@
   align-items: center;
   gap: 6px;
   padding-inline-start: 10px;
-  border-inline-start: 1px solid #d5dce6;
+  border-inline-start: 1px solid var(--design-section-hairline);
   color: var(--design-text-secondary);
   font-size: var(--design-fs-meta);
   font-weight: 400;
@@ -181,7 +211,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* L2 Borderless Projector-Safe #f1f4f8 Recessed KPI & Inspector Wells (Zero 4-Sided Nested Border) */
+/* L2 Borderless Projector-Safe #f1f4f8 Recessed KPI & Inspector Wells (Nested inside L1 White Stages, Zero 4-Sided Border) */
 .ft-tonal-kpis {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -192,6 +222,7 @@
 .ft-tonal-kpi-card,
 .ft-tonal-well,
 [data-surface="recessed"] {
+  --_surface-bg: var(--design-subtle);
   --_field-bg: var(--design-surface);
   --_field-hover-bg: var(--design-recessed);
   --_track-bg: var(--design-recessed);
@@ -232,6 +263,7 @@
 
 /* L3 Inner Card inside a Tonal Well (8px, flips back to #ffffff) */
 .ft-tonal-card {
+  --_surface-bg: var(--design-surface);
   --_field-bg: var(--design-subtle);
   --_divider-color: var(--design-divider);
   box-sizing: border-box;
@@ -325,7 +357,7 @@
   color: var(--design-terminal-info);
 }
 
-/* Micro Visual Anchors: Sparkline, 4px Zero-Suppressed Meter & Code Chip */
+/* Micro Visual Anchors: Sparkline, 4px Zero-Suppressed Meter (2px radius) & Code Chip */
 .ft-tonal-spark {
   inline-size: 68px;
   block-size: 24px;
@@ -336,7 +368,7 @@
 .ft-tonal-meter {
   inline-size: 100%;
   block-size: 4px;
-  border-radius: var(--design-radius-pill);
+  border-radius: var(--design-radius-bar);
   background: var(--design-recessed);
   overflow: hidden;
 }
@@ -345,7 +377,7 @@
   display: block;
   block-size: 100%;
   inline-size: 85%;
-  border-radius: var(--design-radius-pill);
+  border-radius: var(--design-radius-bar);
   background: var(--design-accent);
 }
 
@@ -363,6 +395,7 @@
 /* Overlay (Floating Command Menu / Popover ONLY) */
 .ft-tonal-overlay,
 [data-surface="overlay"] {
+  --_surface-bg: var(--design-surface);
   --_field-bg: var(--design-subtle);
   --_field-hover-bg: var(--design-recessed);
   --_track-bg: var(--design-recessed);
@@ -456,7 +489,7 @@
   justify-content: space-between;
   gap: 10px;
   inline-size: 100%;
-  min-block-size: 35px;
+  min-block-size: 36px;
   padding: 7px 11px;
   border: 1px solid transparent;
   border-radius: var(--design-radius-control);
@@ -522,7 +555,7 @@
 .ft-tonal-input {
   inline-size: 100%;
   box-sizing: border-box;
-  min-block-size: 35px;
+  min-block-size: 36px;
   padding: 7px 11px;
   border: 1px solid rgba(15, 23, 42, 0.09);
   border-radius: var(--design-radius-control);
@@ -613,7 +646,7 @@
 /* Buttons (#0071e3 Reserved Strictly for Sole Primary CTA) */
 .ft-tonal-btn {
   box-sizing: border-box;
-  min-block-size: 35px;
+  min-block-size: 36px;
   padding: 7px 14px;
   border: 1px solid rgba(15, 23, 42, 0.09);
   border-radius: var(--design-radius-control);
@@ -798,6 +831,7 @@
 }
 
 .ft-tonal-drawer__body {
+  --_surface-bg: var(--design-surface);
   padding: 16px;
   background: var(--design-surface);
   box-shadow: none;
@@ -806,8 +840,10 @@
   gap: 14px;
 }
 
-/* 2. Frameless Single-Channel Geometric Optical Beacons (.ft-tonal-pill & .ft-tonal-status)
-      Eliminates rounded left-border crescent lump & quadruple-tinted pastel candy boxes */
+/* 2. Frameless 3-Shape Orthogonal Geometric Optical Beacons (.ft-tonal-pill & .ft-tonal-status)
+      fact = ● 6px solid circle (#047857)
+      assumption = ○ 6.5px real-border hollow ring (#b45309)
+      unknown/risk = ◆ 5.5px 45-deg rotated solid diamond (#b91c1c) */
 .ft-tonal-pill-group {
   display: flex;
   flex-wrap: wrap;
@@ -841,12 +877,13 @@
 
 .ft-tonal-pill::before,
 .ft-tonal-status::before {
+  box-sizing: border-box;
   content: "";
   inline-size: 6px;
   block-size: 6px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: #94a3b8;
+  background: var(--design-neutral-indicator);
 }
 
 .ft-tonal-pill[data-state="fact"]::before,
@@ -856,8 +893,10 @@
 
 .ft-tonal-pill[data-state="assumption"]::before,
 .ft-tonal-status[data-status="review"]::before {
+  inline-size: 6.5px;
+  block-size: 6.5px;
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--design-beacon-assume);
+  border: 1.5px solid var(--design-beacon-assume);
 }
 
 .ft-tonal-pill[data-state="unknown"],
@@ -870,7 +909,11 @@
 .ft-tonal-pill[data-state="unknown"]::before,
 .ft-tonal-pill[data-state="risk"]::before,
 .ft-tonal-status[data-status="failed"]::before {
-  background: #dc2626;
+  inline-size: 5.5px;
+  block-size: 5.5px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--design-error);
 }
 
 /* 3. Pure-CSS A/B Baseline Gain Comparator (.ft-tonal-ab, Borderless #f1f4f8 Rows + #0071e3 Focal Winner) */
@@ -960,7 +1003,7 @@
   inline-size: var(--ab-pct, 50%);
   block-size: 100%;
   border-radius: var(--design-radius-segment-thumb);
-  background: #94a3b8;
+  background: var(--design-neutral-indicator);
   transition: inline-size 200ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -980,7 +1023,7 @@
 .ft-tonal-ab__fill[data-pct="96"] { inline-size: 96%; }
 .ft-tonal-ab__fill[data-pct="100"] { inline-size: 100%; }
 
-/* 4. Milestone & Ablation Lock Evolution Timeline (.ft-tonal-timeline) */
+/* 4. Milestone & Ablation Lock Evolution Timeline (.ft-tonal-timeline, Surface-Aware Halo) */
 .ft-tonal-timeline {
   position: relative;
   display: flex;
@@ -1010,6 +1053,7 @@
 }
 
 .ft-tonal-timeline__step::before {
+  box-sizing: border-box;
   content: "";
   position: absolute;
   inset-block-start: 15px;
@@ -1017,8 +1061,8 @@
   inline-size: 9px;
   block-size: 9px;
   border-radius: 50%;
-  background: #94a3b8;
-  box-shadow: 0 0 0 2px var(--design-subtle);
+  background: var(--design-neutral-indicator);
+  box-shadow: 0 0 0 2px var(--_surface-bg, var(--design-surface));
 }
 
 .ft-tonal-timeline__step[data-step="kill"] {
@@ -1026,8 +1070,8 @@
 }
 
 .ft-tonal-timeline__step[data-step="pivot"]::before {
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--design-beacon-assume), 0 0 0 2px var(--design-subtle);
+  background: var(--_surface-bg, var(--design-surface));
+  border: 2px solid var(--design-beacon-assume);
 }
 
 .ft-tonal-timeline__step[data-step="lock"] {
@@ -1122,7 +1166,7 @@
     grid-template-columns: 1fr;
   }
   .ft-tonal-input {
-    font-size: 16px;
+    font-size: var(--design-fs-title);
   }
 }
 
@@ -1163,8 +1207,14 @@
     border: 1px solid CanvasText;
     box-shadow: none;
   }
-  .ft-tonal-pill::before,
-  .ft-tonal-status::before,
+  .ft-tonal-pill[data-state="assumption"]::before,
+  .ft-tonal-status[data-status="review"]::before,
+  .ft-tonal-timeline__step[data-step="pivot"]::before {
+    background: transparent;
+    border: 1.5px solid CanvasText;
+  }
+  .ft-tonal-pill:not([data-state="assumption"])::before,
+  .ft-tonal-status:not([data-status="review"])::before,
   .ft-tonal-switch::after {
     background: CanvasText;
   }
@@ -1176,10 +1226,12 @@
   .ft-tonal-switch[aria-checked="true"] {
     border: 2px solid Highlight;
   }
-  .ft-tonal-ab__track {
+  .ft-tonal-ab__track,
+  .ft-tonal-meter {
     border: 1px solid CanvasText;
   }
-  .ft-tonal-ab__fill {
+  .ft-tonal-ab__fill,
+  .ft-tonal-meter__fill {
     background: Highlight;
   }
 }

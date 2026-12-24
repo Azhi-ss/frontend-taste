@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -165,9 +166,15 @@ class CanonicalStyleTests(unittest.TestCase):
             'canvas: "#f4f6f9"',
             'subtle: "#f1f4f8"',
             'secondary: "#475467"',
-            'disabled: "#586577"',
+            'disabled: "#525f71"',
             'baseline-row: "#f5f7fb"',
             'charcoal: "#18181b"',
+            'charcoal-border: "#27272a"',
+            'section-hairline: "#cbd5e1"',
+            'neutral-indicator: "#64748b"',
+            'beacon-fact: "#047857"',
+            'beacon-assume: "#b45309"',
+            'error: "#b91c1c"',
             'accent: "#0071e3"',
             'numeral-md:',
             "'lnum' 1, 'tnum' 1",
@@ -177,14 +184,20 @@ class CanonicalStyleTests(unittest.TestCase):
             '无框单通道几何光学微标',
             'strong, b, th { font-weight: 600; }',
             '5.37:1',
+            '3.0:1',
             '## Overview',
         ):
             self.assertIn(expected, clean_text)
-        for banned_candy in ('#ecfdf5', '#fff5e5', '#ffefee'):
+        for banned_candy in ('#ecfdf5', '#fff5e5', '#ffefee', '#d97706', '#94a3b8'):
             self.assertNotIn(banned_candy, clean_text)
         parsed_clean = publish.parse_design_frontmatter(clean_text[4:].split('\n---\n', 1)[0])
         clean_font_sizes = {v['fontSize'] for v in parsed_clean['typography'].values()}
         self.assertEqual(clean_font_sizes, {'22px', '16px', '13.5px', '12.5px', '11px'})
+        self.assertEqual(parsed_clean['rounded']['full'], '999px')
+        self.assertEqual(parsed_clean['rounded']['bar'], '2px')
+        self.assertEqual(parsed_clean['components']['segmented-track']['padding'], '2px')
+        self.assertEqual(parsed_clean['components']['button-primary']['height'], '36px')
+
         token_text = (ROOT / 'tokens' / 'cupertino-tonal.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(
             inject.validate_style(token_text, 'tokens/cupertino-tonal.dtcg.json'), token_text)
@@ -192,14 +205,57 @@ class CanonicalStyleTests(unittest.TestCase):
         self.assertEqual(token_data['color']['surface']['charcoal']['$value'], '#18181b')
         self.assertEqual(token_data['color']['surface']['subtle']['$value'], '#f1f4f8')
         self.assertEqual(token_data['color']['ink']['secondary']['$value'], '#475467')
-        self.assertEqual(token_data['color']['ink']['muted']['$value'], '#586577')
+        self.assertEqual(token_data['color']['ink']['muted']['$value'], '#525f71')
+        self.assertEqual(token_data['color']['ink']['disabled']['$value'], '#525f71')
+        self.assertEqual(token_data['color']['border']['sectionHairline']['$value'], '#cbd5e1')
+        self.assertEqual(token_data['color']['status']['beaconFactDot']['$value'], '#047857')
+        self.assertEqual(token_data['color']['status']['beaconAssumeRing']['$value'], '#b45309')
+        self.assertEqual(token_data['color']['status']['beaconRiskDiamond']['$value'], '#b91c1c')
+        self.assertEqual(token_data['color']['status']['neutralIndicator']['$value'], '#64748b')
         self.assertEqual(token_data['typography']['weightCeiling']['$value'], 600)
         self.assertEqual(
             {v['$value'] for v in token_data['typography']['scale'].values()},
             {'22px', '16px', '13.5px', '12.5px', '11px'},
         )
         self.assertEqual(token_data['dimension']['radius']['panel']['$value'], '12px')
+        self.assertEqual(token_data['dimension']['radius']['pill']['$value'], '999px')
+        self.assertEqual(token_data['dimension']['radius']['bar']['$value'], '2px')
         self.assertIn('numeral', token_data['typography']['fontFamily'])
+
+        # Single-source YAML <-> CSS <-> DTCG parity & WCAG 2.1 SC 1.4.11 >= 3.0:1 non-text gate
+        tonal_css = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.css').read_text(encoding='utf-8')
+        css_vars = dict(re.findall(r'(--design-[a-z0-9-]+):\s*([^;]+);', tonal_css))
+        yaml_to_css = {
+            'primary': '--design-text-primary',
+            'secondary': '--design-text-secondary',
+            'disabled': '--design-text-disabled',
+            'on-accent': '--design-text-on-accent',
+        }
+        for yaml_key, yaml_val in parsed_clean['colors'].items():
+            css_key = yaml_to_css.get(yaml_key, f'--design-{yaml_key}')
+            self.assertEqual(css_vars.get(css_key), yaml_val, f'YAML/CSS drift on {yaml_key}')
+
+        # Ensure zero hardcoded #hex literals exist in CSS declarations outside the root :where(...) token block
+        after_root_tokens = re.sub(
+            r'/\*.*?\*/',
+            '',
+            tonal_css.split('--_divider-color: var(--design-divider);\n}', 1)[1],
+            flags=re.DOTALL,
+        )
+        self.assertEqual(re.findall(r'#[0-9a-fA-F]{3,8}\b', after_root_tokens), [])
+
+        # Verify SC 1.4.11 >= 3.0:1 non-text contrast across #ffffff, #f1f4f8, and #e6ebf2
+        for bg_hex in ('#ffffff', '#f1f4f8', '#e6ebf2'):
+            bg_rgba = publish._parse_srgb(bg_hex, 'bg')
+            for fg_hex in ('#047857', '#b45309', '#b91c1c', '#64748b'):
+                ratio = publish.contrast_ratio(bg_rgba, publish._parse_srgb(fg_hex, 'fg'))
+                self.assertGreaterEqual(ratio, 3.0, f'{fg_hex} on {bg_hex} = {ratio:.2f}:1 < 3.0:1')
+        for bg_hex in ('#ffffff', '#f1f4f8', '#eef4fd', '#e6ebf2'):
+            ratio = publish.contrast_ratio(
+                publish._parse_srgb(bg_hex, 'bg'),
+                publish._parse_srgb('#525f71', 'disabled'),
+            )
+            self.assertGreaterEqual(ratio, 5.37, f'#525f71 on {bg_hex} = {ratio:.2f}:1 < 5.37:1')
 
     def test_spatial_studio_theme_and_dtcg_tokens_are_valid(self):
         studio_path = ROOT / 'themes' / 'spatial-studio.md'
@@ -395,6 +451,9 @@ class InjectTests(unittest.TestCase):
                 self.assertIn(f'# App-{theme_key} · Design System', emitted)
                 self.assertIn(expected_token, emitted)
                 self.assertNotIn('`@components/', emitted)
+                self.assertNotIn('`components/', emitted)
+                self.assertNotIn('`themes/', emitted)
+                self.assertNotIn('`tokens/', emitted)
                 # Standalone DESIGN.md in an empty project dir must pass full spec validation!
                 publish.validate_style(emitted, 'DESIGN.md', base_dir=project_dir)
 
@@ -569,7 +628,12 @@ class ComponentTests(unittest.TestCase):
         tonal_html = (ROOT / 'components' / 'tonal-panel' / 'tonal-panel.html').read_text(encoding='utf-8')
         self.assertIn('[data-surface="recessed"]', tonal_css)
         self.assertIn('--design-subtle: #f1f4f8;', tonal_css)
-        self.assertIn('--design-text-disabled: #586577;', tonal_css)
+        self.assertIn('--design-text-disabled: #525f71;', tonal_css)
+        self.assertIn('--design-neutral-indicator: #64748b;', tonal_css)
+        self.assertIn('--design-beacon-fact: #047857;', tonal_css)
+        self.assertIn('--design-beacon-assume: #b45309;', tonal_css)
+        self.assertIn('rotate(45deg)', tonal_css)
+        self.assertIn('--_surface-bg:', tonal_css)
         self.assertIn('.ft-tonal-sec-meta', tonal_css)
         self.assertIn('.ft-tonal-baseline-row', tonal_css)
         self.assertIn('.ft-tonal-drawer', tonal_css)
@@ -579,6 +643,8 @@ class ComponentTests(unittest.TestCase):
         self.assertIn('(hover: hover) and (pointer: fine)', tonal_css)
         self.assertNotIn('border-left: 2.5px', tonal_css)
         self.assertNotIn('#ecfdf5', tonal_css)
+        self.assertNotIn('#94a3b8', tonal_css)
+        self.assertNotIn('#d97706', tonal_css)
         self.assertNotIn('style="', tonal_html)
 
         tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')

@@ -108,8 +108,13 @@ def build_standalone_design_md(text, source_path, project_name=None):
             count=1,
             flags=re.MULTILINE,
         )
-    # Strip repo-local @components/... code refs and relative links so standalone DESIGN.md has 0 broken refs
-    body = re.sub(r'`@components/([^`]+)`', r'`components/\1`', body)
+    # Strip repo-local @components/... and bare components/<module>/... code refs & relative links
+    # so emitted standalone project DESIGN.md files have 0 dangling repo-relative paths.
+    body = re.sub(
+        r'`@?(?:components|themes|tokens)/([^`\s]+)`',
+        lambda m: f'`{m.group(1).rstrip("/").split("/")[-1]}`',
+        body,
+    )
     body = re.sub(r'\[([^\]]+)\]\((?:\.\./)?(?:components|themes|tokens)/[^)]+\)', r'`\1`', body)
     return f'---\n{frontmatter}\n---\n{body}'
 

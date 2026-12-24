@@ -15,7 +15,7 @@
             <h1 class="ft-tonal-title">产线粒径与热工包络校准简报</h1>
             <span class="ft-tonal-badge-dark">CAL-2026-Q4 · N=47 盲测对标</span>
           </div>
-          <p class="ft-tonal-subtitle">精修银白定量大榜（脱敏通用静态样式样张 · 无框单通道几何光学微标与 #f1f4f8 零边框凹槽）</p>
+          <p class="ft-tonal-subtitle">精修银白定量大榜（脱敏通用静态样式样张 · 三形正交无框光学微标与 #f1f4f8 零边框凹槽）</p>
         </div>
         <span class="ft-tonal-spec-ratio">RATIO 63% COARSE · 37% FINE</span>
       </div>
@@ -59,12 +59,12 @@
               <span class="ft-tonal-sec-meta">子榜排除基准时自动置顶参照</span>
             </div>
             <div class="ft-tonal-segmented" role="tablist" aria-label="榜单模式切换">
-              <button type="button" role="tab" aria-selected="true">未试候选</button>
-              <button type="button" role="tab" aria-selected="false">全量盲测</button>
+              <button type="button" role="tab" aria-selected="true" aria-controls="ledger-panel">未试候选</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="ledger-panel">全量盲测</button>
             </div>
           </div>
 
-          <div class="ft-tonal-table-wrap">
+          <div class="ft-tonal-table-wrap" id="ledger-panel">
             <table class="ft-tonal-table">
               <thead>
                 <tr>
@@ -164,40 +164,42 @@
         </details>
       </section>
 
-      <aside class="ft-tonal-well" data-surface="recessed" aria-label="边缘遥测与定盘演进栏">
-        <h2 class="ft-tonal-well__title">边缘遥测与定盘演进轴</h2>
-        <div class="ft-tonal-terminal" role="note" aria-label="边缘节点遥测摘要">
-          <div class="ft-tonal-terminal__head">
-            <span>EDGE-NODE-03 · SOAK 20X</span>
-            <span class="ft-tonal-terminal__ok">● LOCKED</span>
+      <aside class="ft-tonal-stage" data-surface="surface" aria-label="边缘遥测与定盘演进栏">
+        <div class="ft-tonal-well" data-surface="recessed">
+          <h2 class="ft-tonal-well__title">边缘遥测与定盘演进轴</h2>
+          <div class="ft-tonal-terminal" role="note" aria-label="边缘节点遥测摘要">
+            <div class="ft-tonal-terminal__head">
+              <span>EDGE-NODE-03 · SOAK 20X</span>
+              <span class="ft-tonal-terminal__ok">● LOCKED</span>
+            </div>
+            <div>soak=765 °C  margin=<span class="ft-tonal-terminal__ok">+15 °C</span></div>
+            <div>p99=18.4 ms  model=<span class="ft-tonal-terminal__hi">cal-fp16:v3.5</span></div>
           </div>
-          <div>soak=765 °C  margin=<span class="ft-tonal-terminal__ok">+15 °C</span></div>
-          <div>p99=18.4 ms  model=<span class="ft-tonal-terminal__hi">cal-fp16:v3.5</span></div>
-        </div>
 
-        <ol class="ft-tonal-timeline" id="milestones">
-          <li class="ft-tonal-timeline__step" data-step="kill">
-            <div class="ft-tonal-timeline__head">
-              <span class="ft-tonal-timeline__title">剪枝 · 纯形态学二值化</span>
-              <span class="ft-tonal-timeline__meta">WP-15</span>
-            </div>
-            <p class="ft-tonal-timeline__desc">金属反光导致边界粘连，D50 误差超标，仅作历史参照。</p>
-          </li>
-          <li class="ft-tonal-timeline__step" data-step="pivot">
-            <div class="ft-tonal-timeline__head">
-              <span class="ft-tonal-timeline__title">重标定 · 暗场多曝光阈值</span>
-              <span class="ft-tonal-timeline__meta">WP-28</span>
-            </div>
-            <p class="ft-tonal-timeline__desc">抑制高光溢出，但 775 °C 距红线仅 5 °C 需小钵试烧。</p>
-          </li>
-          <li class="ft-tonal-timeline__step" data-step="lock">
-            <div class="ft-tonal-timeline__head">
-              <span class="ft-tonal-timeline__title">定盘 · FP16 宽裕温窗随线</span>
-              <span class="ft-tonal-timeline__meta">WP-31</span>
-            </div>
-            <p class="ft-tonal-timeline__desc">内外安全包络 1:1 宽裕达标，进入 72 小时无人值守观察。</p>
-          </li>
-        </ol>
+          <ol class="ft-tonal-timeline" id="milestones">
+            <li class="ft-tonal-timeline__step" data-step="kill">
+              <div class="ft-tonal-timeline__head">
+                <span class="ft-tonal-timeline__title">剪枝 · 纯形态学二值化</span>
+                <span class="ft-tonal-timeline__meta">WP-15</span>
+              </div>
+              <p class="ft-tonal-timeline__desc">金属反光导致边界粘连，D50 误差超标，仅作历史参照。</p>
+            </li>
+            <li class="ft-tonal-timeline__step" data-step="pivot">
+              <div class="ft-tonal-timeline__head">
+                <span class="ft-tonal-timeline__title">重标定 · 暗场多曝光阈值</span>
+                <span class="ft-tonal-timeline__meta">WP-28</span>
+              </div>
+              <p class="ft-tonal-timeline__desc">抑制高光溢出，但 775 °C 距红线仅 5 °C 需小钵试烧。</p>
+            </li>
+            <li class="ft-tonal-timeline__step" data-step="lock">
+              <div class="ft-tonal-timeline__head">
+                <span class="ft-tonal-timeline__title">定盘 · FP16 宽裕温窗随线</span>
+                <span class="ft-tonal-timeline__meta">WP-31</span>
+              </div>
+              <p class="ft-tonal-timeline__desc">内外安全包络 1:1 宽裕达标，进入 72 小时无人值守观察。</p>
+            </li>
+          </ol>
+        </div>
       </aside>
     </div>
   </div>

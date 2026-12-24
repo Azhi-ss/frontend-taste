@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 276" width="520" height="276" role="img" aria-label="Cupertino Tonal 精修银白风格缩略预览 (v3.5 无框光学微标与无套娃凹槽)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 276" width="520" height="276" role="img" aria-label="Cupertino Tonal 精修银白风格缩略预览 (v3.5 三形正交无框光学微标与无套娃凹槽)">
   <rect width="520" height="276" rx="16" fill="#f4f6f9"/>
 
   <!-- L1 White Stage Panel (12px radius + 1px optical ring) -->
   <rect x="18" y="18" width="484" height="240" rx="12" fill="#ffffff" stroke="#dfe4ec" stroke-width="1"/>
 
-  <!-- Header Row: Title + 5% Charcoal Calibration Chip + Charcoal Active Segmented Control -->
-  <text x="34" y="48" font-family="-apple-system, 'PingFang SC', 'Inter', sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">产线校准与消融定盘简报</text>
-  <rect x="196" y="34" width="74" height="19" rx="5" fill="#18181b"/>
-  <circle cx="206" cy="43.5" r="2.6" fill="#34d399"/>
-  <text x="237" y="47" text-anchor="middle" font-family="ui-monospace, 'SF Mono', monospace" font-size="9.5" font-weight="500" fill="#e4e4e7">CAL-N47</text>
+  <!-- Header Row: Title (16px) + 5% Charcoal Calibration Chip + Charcoal Active Segmented Control -->
+  <text x="34" y="48" font-family="-apple-system, 'PingFang SC', 'Inter', sans-serif" font-size="16" font-weight="600" fill="#1d1d1f">产线校准与消融定盘简报</text>
+  <rect x="216" y="34" width="76" height="19" rx="5" fill="#18181b"/>
+  <circle cx="226" cy="43.5" r="2.6" fill="#34d399"/>
+  <text x="258" y="47" text-anchor="middle" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" font-weight="500" fill="#e4e4e7">CAL-N47</text>
 
-  <!-- Concentric Segmented Control (8px track #f1f4f8 -> 6px #18181b active thumb) -->
-  <rect x="358" y="31" width="128" height="25" rx="8" fill="#f1f4f8"/>
-  <rect x="360" y="33" width="62" height="21" rx="6" fill="#18181b"/>
-  <text x="391" y="47" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#ffffff">未试候选</text>
-  <text x="454" y="47" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#475467">全量盲测</text>
+  <!-- Concentric Segmented Control (8px track #e6ebf2 -> 6px #18181b active thumb) -->
+  <rect x="354" y="31" width="132" height="25" rx="8" fill="#e6ebf2"/>
+  <rect x="356" y="33" width="64" height="21" rx="6" fill="#18181b"/>
+  <text x="388" y="47" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="500" fill="#ffffff">未试候选</text>
+  <text x="453" y="47" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="500" fill="#475467">全量盲测</text>
 
   <!-- L2 Borderless Projector-Safe #f1f4f8 KPI Well Left (9px radius, ZERO 4-sided border, ZERO pastel box) -->
   <rect x="34" y="68" width="230" height="84" rx="9" fill="#f1f4f8"/>
   <text x="48" y="88" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="500" fill="#475467">未试首选压实预测</text>
-  <!-- Frameless Optical Hollow Ring Beacon: ○ 模型外推 -->
-  <circle cx="205" cy="84" r="2.8" fill="none" stroke="#d97706" stroke-width="1.5"/>
-  <text x="213" y="88" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#475467">模型外推</text>
+  <!-- Frameless Optical Hollow Ring Beacon: ○ 模型外推 (#b45309 >=4.55:1 on #f1f4f8) -->
+  <circle cx="201" cy="84" r="2.8" fill="none" stroke="#b45309" stroke-width="1.5"/>
+  <text x="209" y="88" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="500" fill="#475467">模型外推</text>
 
   <text x="48" y="118" font-family="'Inter', -apple-system, sans-serif" font-size="22" font-weight="600" fill="#1d1d1f">2.655</text>
   <text x="110" y="117" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="400" fill="#475467">g/cm³</text>
@@ -36,37 +36,40 @@
 
   <!-- 5% Charcoal Telemetry Terminal Anchor Right -->
   <rect x="276" y="68" width="210" height="84" rx="9" fill="#18181b"/>
-  <text x="290" y="88" font-family="ui-monospace, 'SF Mono', monospace" font-size="10" fill="#a1a1aa">17–23# SOAK 20X</text>
-  <text x="472" y="88" text-anchor="end" font-family="ui-monospace, 'SF Mono', monospace" font-size="10" font-weight="600" fill="#34d399">● +15 °C</text>
+  <text x="290" y="88" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#a1a1aa">17–23# SOAK 20X</text>
+  <text x="472" y="88" text-anchor="end" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" font-weight="600" fill="#34d399">● +15 °C</text>
   <line x1="276" y1="96" x2="486" y2="96" stroke="#27272a"/>
   <text x="290" y="116" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#e4e4e7">route_b: <tspan fill="#60a5fa">765 °C × 20.5 h</tspan></text>
   <text x="290" y="136" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#e4e4e7">redline: <tspan fill="#34d399">780 °C (SAFE)</tspan></text>
 
-  <!-- High-Density Pinned-Baseline Table with Frameless Optical Beacons -->
+  <!-- High-Density Pinned-Baseline Table with 3-Shape Orthogonal Frameless Beacons -->
   <rect x="34" y="164" width="452" height="78" rx="9" fill="#ffffff" stroke="#e3e8f0"/>
   <rect x="35" y="165" width="450" height="23" rx="8" fill="#f5f7fb"/>
-  <text x="48" y="180" font-family="ui-monospace, 'SF Mono', monospace" font-size="10.5" fill="#475467">BASE · 产线冠亚军参照基准 (LP_07 × SP_05)</text>
+  <text x="48" y="180" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#475467">BASE · 产线冠亚军参照基准 (LP_07 × SP_05)</text>
   <text x="382" y="180" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" fill="#475467">2.659</text>
   <text x="472" y="180" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" fill="#475467">97.2%</text>
   <line x1="34" y1="188" x2="486" y2="188" stroke="#e3e8f0"/>
 
-  <!-- Row #01 Active (#eef4fd + #18181b rank chip + solid emerald dot + neutral ink) -->
+  <!-- Row #01 Active (#eef4fd + #18181b rank chip + ● #047857 solid emerald dot + neutral ink) -->
   <rect x="35" y="189" width="450" height="26" fill="#eef4fd"/>
-  <rect x="46" y="194" width="20" height="16" rx="4" fill="#18181b"/>
-  <text x="56" y="205.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', monospace" font-size="9.5" font-weight="600" fill="#ffffff">01</text>
+  <rect x="46" y="194" width="22" height="16" rx="5" fill="#18181b"/>
+  <text x="57" y="205.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" font-weight="600" fill="#ffffff">01</text>
   <text x="74" y="206" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1d1d1f">WP-31 宽裕温窗定盘</text>
-  <circle cx="212" cy="202" r="2.8" fill="#059669"/>
-  <text x="220" y="206" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#1d1d1f">全项宽裕 (余 15 °C)</text>
-  <rect x="322" y="200" width="48" height="4" rx="2" fill="#e6ebf2"/>
-  <rect x="322" y="200" width="42" height="4" rx="2" fill="#0071e3"/>
+  <circle cx="212" cy="202" r="2.8" fill="#047857"/>
+  <text x="220" y="206" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="500" fill="#1d1d1f">全项宽裕 (余 15 °C)</text>
+  <rect x="328" y="200" width="42" height="4" rx="2" fill="#e6ebf2"/>
+  <rect x="328" y="200" width="37" height="4" rx="2" fill="#0071e3"/>
   <text x="418" y="206" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1d1d1f">2.669</text>
-  <text x="472" y="206" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#0051a8">+0.014</text>
+  <text x="472" y="206" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#0051a8">+0.014</text>
 
   <line x1="34" y1="215" x2="486" y2="215" stroke="#e3e8f0"/>
-  <text x="48" y="233" font-family="ui-monospace, 'SF Mono', monospace" font-size="10" fill="#586577">02</text>
+  <!-- Row #02 Risk (◆ #b91c1c 45-deg rotated solid diamond + #b91c1c ink + #525f71 muted) -->
+  <text x="49" y="233" font-family="ui-monospace, 'SF Mono', monospace" font-size="11" fill="#525f71">02</text>
   <text x="74" y="233" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475467">WP-27 顶格快烧预演</text>
-  <circle cx="212" cy="229" r="2.8" fill="#dc2626"/>
-  <text x="220" y="233" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="10.5" font-weight="600" fill="#b91c1c">恒温贴红线 (余 0 °C)</text>
+  <rect x="209.3" y="226.3" width="5.4" height="5.4" rx="1" transform="rotate(45 212 229)" fill="#b91c1c"/>
+  <text x="220" y="233" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#b91c1c">恒温贴红线 (余 0 °C)</text>
+  <rect x="328" y="227" width="42" height="4" rx="2" fill="#e6ebf2"/>
+  <rect x="328" y="227" width="33" height="4" rx="2" fill="#64748b"/>
   <text x="418" y="233" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" fill="#475467">2.668</text>
-  <text x="472" y="233" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="10.5" fill="#586577">+0.013</text>
+  <text x="472" y="233" text-anchor="end" font-family="'Inter', -apple-system, sans-serif" font-size="11" fill="#525f71">+0.013</text>
 </svg>
