@@ -178,6 +178,31 @@
   pointer-events: none;
 }
 
+/* Accent variants color the narrator and hatch bed while keeping the evidence face white for reading. */
+.ft-comic-frame[data-hatch="true"][data-tone="coral"]::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--_panel-ink) 0 1.5px,
+    var(--design-playful, #ee7863) 1.5px 5px
+  );
+}
+
+.ft-comic-frame[data-hatch="true"][data-tone="gold"]::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--_panel-ink) 0 1.5px,
+    var(--design-highlight, #f6c445) 1.5px 5px
+  );
+}
+
+.ft-comic-frame[data-hatch="true"][data-tone="mint"]::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--_panel-ink) 0 1.5px,
+    var(--design-mint, #52b788) 1.5px 5px
+  );
+}
+
 /* In-flow top-left flush narrator strip: never collides with title even when wrapping on narrow 4-col cards */
 .ft-comic-narrator {
   position: relative;
@@ -201,6 +226,18 @@
 
 .ft-comic-frame[data-hatch="true"] .ft-comic-narrator {
   background: var(--design-highlight, #f6c445);
+}
+
+.ft-comic-frame[data-hatch="true"][data-tone="coral"] .ft-comic-narrator {
+  background: var(--design-playful, #ee7863);
+}
+
+.ft-comic-frame[data-hatch="true"][data-tone="gold"] .ft-comic-narrator {
+  background: var(--design-highlight, #f6c445);
+}
+
+.ft-comic-frame[data-hatch="true"][data-tone="mint"] .ft-comic-narrator {
+  background: var(--design-mint, #52b788);
 }
 
 /* Quiet Inner Reading Zone (6px crisp frame, 1px warm stone rule, ZERO shadow) */
