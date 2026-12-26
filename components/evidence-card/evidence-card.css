@@ -176,9 +176,15 @@
   font-weight: 500;
   margin-inline-end: 6px;
 }
-.ft-source-tag[data-origin="standard"] {
+.ft-source-tag[data-origin="standard"],
+.ft-source-tag[data-origin="page"] {
   color: var(--design-copper-ink, #965c39);
   background: var(--design-copper-tint, #f5ece0);
+}
+.ft-source-tag[data-origin="local"],
+.ft-source-tag[data-origin="verbatim"] {
+  color: var(--design-accent-strong, #215855);
+  background: var(--design-accent-soft, #e9f0e9);
 }
 .ft-source-tag[data-origin="experiment"] {
   color: var(--design-info, #3f5878);
@@ -217,6 +223,35 @@
   color: var(--design-text-secondary, #5c6b66);
   font-size: 12.5px;
   line-height: 1.65;
+}
+
+/* Claim Anchor: Plain-language single-line thesis directly below title, preceding full-sentence quote */
+.ft-evidence-claim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  border-radius: var(--design-radius-control, 9px);
+  background: var(--design-table-head, #f5f3ec);
+  border: 1px solid var(--design-row-divider, #e6e4da);
+  max-inline-size: 65ch;
+}
+.ft-evidence-claim__label {
+  flex: none;
+  color: var(--design-accent-strong, #215855);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+.ft-evidence-claim__text {
+  margin: 0;
+  color: var(--design-text-primary, #263b3a);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
 }
 
 .ft-citation {
@@ -827,6 +862,207 @@
   color: var(--design-secondary, #5c6b66);
 }
 
+/* 5. PDF / 档案原文慢读抽屉（.ft-atlas-reader：页眉去重 + 页边段号 + 同页碎片表格重组） */
+.ft-atlas-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-panel, 15px);
+  background: var(--design-surface, #fffcf6);
+}
+
+.ft-atlas-page-break {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+  color: var(--design-secondary, #5c6b66);
+  font-family: var(
+    --design-font-numeral,
+    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif
+  );
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+.ft-atlas-page-break::before,
+.ft-atlas-page-break::after {
+  content: "";
+  flex: 1 1 auto;
+  block-size: 1px;
+  background: var(--design-divider, #dddcd2);
+}
+
+.ft-atlas-para {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.ft-atlas-para-num {
+  color: var(--design-text-tertiary, #74817c);
+  font-family: var(
+    --design-font-numeral,
+    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif
+  );
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 20px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  text-align: right;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ft-atlas-para-body {
+  margin: 0;
+  max-inline-size: 65ch;
+  color: var(--design-primary, #263b3a);
+  font-size: 13.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.ft-atlas-hit {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--design-copper-tint, #f5ece0);
+  color: var(--design-primary, #263b3a);
+  border-block-end: 1.5px solid var(--design-copper-rule, #b57750);
+}
+
+/* Reassembled Compact Table Card for Consecutive Short PDF Table Fragments on the Same Page */
+.ft-atlas-frag-table {
+  box-sizing: border-box;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-inner, 12px);
+  background: var(--design-stage, #fffdf7);
+  overflow-x: auto;
+}
+
+.ft-atlas-frag-table__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--design-table-head, #f5f3ec);
+  border-block-end: 1px solid var(--design-row-divider, #e6e4da);
+  color: var(--design-secondary, #5c6b66);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.ft-atlas-frag-table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.ft-atlas-frag-table th {
+  padding: 7px 10px;
+  color: var(--design-secondary, #5c6b66);
+  font-size: 11.5px;
+  font-weight: 500;
+  border-block-end: 1px solid var(--design-row-divider, #e6e4da);
+}
+
+.ft-atlas-frag-table td {
+  padding: 7px 10px;
+  color: var(--design-primary, #263b3a);
+  border-block-end: 1px solid var(--design-row-divider, #e6e4da);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+.ft-atlas-frag-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.ft-atlas-frag-table td[data-hit="true"] {
+  background: var(--design-copper-tint, #f5ece0);
+  font-weight: 600;
+}
+
+.ft-atlas-frag-table__anchor {
+  margin-inline-start: 4px;
+  color: var(--design-text-tertiary, #74817c);
+  font-family: var(
+    --design-font-numeral,
+    'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif
+  );
+  font-size: 10.5px;
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 6. 默认单行收起的检索轨迹与书名化文献芯片（.ft-atlas-trace / .ft-atlas-doc-chip） */
+.ft-atlas-drawer__summary-meta {
+  color: var(--design-secondary, #5c6b66);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-atlas-trace {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ft-atlas-trace__step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--design-row-divider, #e6e4da);
+  border-radius: var(--design-radius-control, 9px);
+  background: var(--design-stage, #fffdf7);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ft-atlas-trace__verb {
+  color: var(--design-secondary, #5c6b66);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ft-atlas-trace__chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ft-atlas-doc-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--design-radius-xs, 4px);
+  border: 1px solid color-mix(in srgb, var(--design-accent, #296b68) 26%, var(--design-divider, #dddcd2));
+  background: var(--design-accent-soft, #e9f0e9);
+  color: var(--design-accent-strong, #215855);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: none;
+  transition: background-color var(--design-motion-normal, 160ms),
+    border-color var(--design-motion-normal, 160ms);
+}
+
 /* === ANCHOR: Update existing @media (hover: hover) and (pointer: fine) block === */
 @media (hover: hover) and (pointer: fine) {
   .ft-atlas-drawer > summary:hover {
@@ -841,6 +1077,11 @@
   .ft-atlas-timeline__step:hover {
     border-color: var(--design-divider, #dddcd2);
   }
+
+  .ft-atlas-doc-chip:hover {
+    background: var(--design-selected, #e4eee7);
+    border-color: var(--design-accent, #296b68);
+  }
 }
 
 /* === ANCHOR: Update existing :focus-visible rules === */
@@ -849,12 +1090,18 @@
   outline-offset: -3px;
 }
 
+.ft-atlas-doc-chip:focus-visible {
+  outline: 3px solid var(--design-focus-ring, rgba(181, 119, 80, 0.45));
+  outline-offset: 2px;
+}
+
 /* === ANCHOR: Update existing @media (prefers-reduced-motion: reduce) block === */
 @media (prefers-reduced-motion: reduce) {
   .ft-atlas-drawer > summary,
   .ft-atlas-ab__row,
   .ft-atlas-ab__fill,
-  .ft-atlas-timeline__step {
+  .ft-atlas-timeline__step,
+  .ft-atlas-doc-chip {
     transition: none;
     animation: none;
   }
@@ -867,8 +1114,19 @@
   .ft-atlas-pill,
   .ft-atlas-ab__row,
   .ft-atlas-ab__track,
-  .ft-atlas-timeline__step {
+  .ft-atlas-timeline__step,
+  .ft-evidence-claim,
+  .ft-atlas-reader,
+  .ft-atlas-frag-table,
+  .ft-atlas-trace__step,
+  .ft-atlas-doc-chip {
     border-color: CanvasText;
+  }
+
+  .ft-atlas-hit,
+  .ft-atlas-frag-table td[data-hit="true"] {
+    background: Mark;
+    color: MarkText;
   }
 
   .ft-atlas-drawer > summary:focus-visible {

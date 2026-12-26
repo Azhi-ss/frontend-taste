@@ -34,8 +34,8 @@
 <tr>
 <td width="50%" valign="top">
 <img src="assets/theme-atlas.svg" alt="Scholarly Atlas 温润宣纸" width="100%" />
-<br/><b>📜 Scholarly Atlas · 温润宣纸</b> <sub><a href="themes/scholarly-atlas.md">规范</a> · <a href="components/tree-card/">样张</a></sub>
-<br/><sub>亚麻宣纸 + 青瓷古铜。啃知识图谱、画本体谱系树、逐条核对国标文献时慢读不累眼。</sub>
+<br/><b>📜 Scholarly Atlas · 温润宣纸</b> <sub><a href="themes/scholarly-atlas.md">规范</a> · <a href="components/tree-card/">样张</a> · <a href="components/evidence-card/">引注慢读</a></sub>
+<br/><sub>亚麻宣纸 + 青瓷古铜 + 正下方紧凑浮层下拉与 `30×30px` 无框矢量图标 + `761–1180px` 视口内停靠抽屉 + 先立支撑结论再摆完整句引注 + 慢读页眉去重与碎片表重组 + 次级轨迹默认单行收起且芯片书名化。啃知识图谱、画本体谱系树、逐条核对文献时慢读不累眼。</sub>
 </td>
 <td width="50%" valign="top">
 <img src="assets/theme-studio.svg" alt="Spatial Studio 冰雾空间" width="100%" />

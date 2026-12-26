@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>铝合金热处理本体抽取与文献溯源工作台 · Scholarly Atlas</title>
+  <title>古气候沉积文献本体抽取与慢读溯源工作台 · Scholarly Atlas</title>
   <link rel="stylesheet" href="evidence-card.css">
 </head>
 <body class="ft-atlas-page">
   <header class="ft-atlas-masthead">
     <div class="ft-atlas-masthead__lead">
-      <p class="ft-atlas-breadcrumb">材料科学本体库 / 变形铝合金热处理 / 6061 固溶与时效规范</p>
-      <h1 class="ft-atlas-title">铝合金热处理本体抽取与文献溯源工作台</h1>
+      <p class="ft-atlas-breadcrumb">自然科学档案库 / 第四纪古气候 / 全新世湖泊岩芯氧同位素核验</p>
+      <h1 class="ft-atlas-heading">古气候沉积文献本体抽取与慢读溯源工作台</h1>
     </div>
-    <dl class="ft-atlas-metrics" aria-label="卷宗核验汇总指标">
-      <div class="ft-atlas-metric">
-        <dt>已核准条款</dt>
-        <dd>24</dd>
+    <dl class="ft-atlas-kpis" aria-label="卷宗核验汇总指标">
+      <div class="ft-atlas-kpi">
+        <dt class="ft-atlas-kpi__label">已核准论断</dt>
+        <dd class="ft-atlas-kpi__value">24</dd>
       </div>
-      <div class="ft-atlas-metric">
-        <dt>待考阙如</dt>
-        <dd>3</dd>
+      <div class="ft-atlas-kpi">
+        <dt class="ft-atlas-kpi__label">待考阙如</dt>
+        <dd class="ft-atlas-kpi__value">3</dd>
       </div>
-      <div class="ft-atlas-metric">
-        <dt>引注覆盖率</dt>
-        <dd>94%</dd>
+      <div class="ft-atlas-kpi">
+        <dt class="ft-atlas-kpi__label">引注覆盖率</dt>
+        <dd class="ft-atlas-kpi__value">94%</dd>
       </div>
     </dl>
   </header>
@@ -32,16 +32,16 @@
     <section class="panel" aria-labelledby="ledger-heading">
       <div class="panel__head">
         <h2 id="ledger-heading" class="panel__title">知识台账与标准演进</h2>
-        <span class="ft-source-tag">公开国标卷宗</span>
+        <span class="ft-source-tag" data-origin="local">本地文献</span>
       </div>
 
-      <label class="ft-input-label" for="ledger-filter">筛选本体编号或条款关键词</label>
+      <label class="ft-input-label" for="ledger-filter">筛选本体编号或文献关键词</label>
       <input
         id="ledger-filter"
         class="ft-input"
         type="search"
-        placeholder="输入 ENT_042、固溶温度 或 GB/T 16923"
-        value="6061-T6 固溶"
+        placeholder="输入 ENT_042、氧同位素 或 沉积速率"
+        value="全新世岩芯 δ¹⁸O"
       >
 
       <div class="ft-table-wrap">
@@ -49,68 +49,79 @@
           <thead>
             <tr>
               <th scope="col">编号 / 实体</th>
-              <th scope="col">关键条款</th>
-              <th scope="col">值域 / 读数</th>
+              <th scope="col">关键指标</th>
+              <th scope="col" data-align="num">值域 / 读数</th>
             </tr>
           </thead>
           <tbody>
-            <tr data-selected="true">
-              <td><span class="ft-marker ft-marker--entity" aria-hidden="true"></span>ENT_042 · 6061-T6 固溶窗</td>
-              <td>保温温度上限</td>
-              <td>530 ± 5 ℃</td>
+            <tr data-active="true">
+              <td><span class="ft-spec-ledger__name"><i class="ft-marker" aria-hidden="true"></i>ENT_042 · 全新世岩芯序列</span></td>
+              <td>碳酸盐 δ¹⁸O 偏移</td>
+              <td data-align="num"><span class="ft-spec-ledger__val">-7.8 ± 0.4</span><span class="ft-unit">‰</span></td>
             </tr>
             <tr>
-              <td><span class="ft-marker ft-marker--relation" aria-hidden="true"></span>REL_015 · 淬火转移约束</td>
-              <td>出炉至入水</td>
-              <td>≤ 10 s</td>
+              <td><span class="ft-spec-ledger__name"><i class="ft-marker" data-kind="relation" aria-hidden="true"></i>REL_015 · 纹层年代校准</span></td>
+              <td>放射性碳误差上限</td>
+              <td data-align="num"><span class="ft-spec-ledger__val">± 35</span><span class="ft-unit">yr</span></td>
             </tr>
             <tr>
-              <td><span class="ft-marker ft-marker--metric" aria-hidden="true"></span>MET_108 · 人工时效制度</td>
-              <td>峰值时效保温</td>
-              <td>160 ℃ × 18 h</td>
+              <td><span class="ft-spec-ledger__name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>MET_108 · 沉积速率基准</span></td>
+              <td>中全新世均值</td>
+              <td data-align="num"><span class="ft-spec-ledger__val">0.82</span><span class="ft-unit">mm/yr</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="panel__subhead">标准修订与谱系考据演进轴</h3>
-      <ol class="ft-atlas-timeline" aria-label="GB/T 16923 及关联标准修订演进">
+      <h3 class="panel__subhead">校准口径与文献修订演进轴</h3>
+      <ol class="ft-atlas-timeline" aria-label="岩芯年代模型修订演进">
         <li class="ft-atlas-timeline__step" data-step="kill">
           <div class="ft-atlas-timeline__head">
-            <span class="ft-atlas-timeline__title">旧版工艺导则废止 · 放宽转移上限</span>
-            <span class="ft-atlas-timeline__meta">1997 · 已废止</span>
+            <span class="ft-atlas-timeline__title">旧版线性插值口径废止 · 未扣除碳库效应</span>
+            <span class="ft-atlas-timeline__meta">1999 · 已废止</span>
           </div>
-          <p class="ft-atlas-timeline__desc">原条目允许 6061 厚板淬火转移时延放宽至 15 s，未按截面厚度分层，与后续耐蚀实测偏差显著。</p>
+          <p class="ft-atlas-timeline__desc">早期全岩测年未扣除老碳储库偏移，导致中全新世湿润期起止年代系统偏老约 240 年。</p>
         </li>
         <li class="ft-atlas-timeline__step" data-step="pivot">
           <div class="ft-atlas-timeline__head">
-            <span class="ft-atlas-timeline__title">条款修订与收紧 · 增补水温阈值</span>
-            <span class="ft-atlas-timeline__meta">2008 · 修订本</span>
+            <span class="ft-atlas-timeline__title">陆生植物残体定年修订 · 引入贝叶斯深度模型</span>
+            <span class="ft-atlas-timeline__meta">2014 · 修订本</span>
           </div>
-          <p class="ft-atlas-timeline__desc">引用 GB/T 16923 相关热处理温控原则，增补淬火介质温度 ≤ 32 ℃ 约束并将试样取样位置纳入附录。</p>
+          <p class="ft-atlas-timeline__desc">改用陆生种子 AMS ¹⁴C 测年并叠加纹层计数校核，将单点年龄不确定度收敛至 ±35 yr。</p>
         </li>
         <li class="ft-atlas-timeline__step" data-step="lock">
           <div class="ft-atlas-timeline__head">
             <span class="ft-atlas-timeline__title">核准入库 · 现行定本锁定</span>
             <span class="ft-atlas-timeline__meta">2024 · 现行定本</span>
           </div>
-          <p class="ft-atlas-timeline__desc">交叉核验 GB/T 16923 与变形铝合金状态代号公开规范，锁定 530 ± 5 ℃ 固溶窗口与 ≤ 10 s 淬火转移。</p>
+          <p class="ft-atlas-timeline__desc">交叉核验三篇流域对比专著与原始实验表，锁定 δ¹⁸O 区间 -7.8 ± 0.4 ‰ 及中全新世沉积速率基准。</p>
         </li>
       </ol>
     </section>
 
     <div class="ft-evidence-stack">
       <article class="ft-evidence-card" aria-labelledby="card-heading">
-        <div class="ft-evidence-card__head">
-          <div>
-            <p class="ft-evidence-card__path">本体节点 ENT_042 · 热处理工艺窗口</p>
-            <h2 id="card-heading" class="ft-evidence-card__title">6061-T6 固溶与淬火窗口抽取</h2>
-          </div>
-          <span class="ft-source-tag">GB/T 16923 公开引注</span>
+        <div class="ft-dossier-meta">
+          <span>
+            <span class="ft-source-tag" data-origin="local">本地文献</span>
+            <span class="ft-source-tag" data-origin="verbatim">原文实证</span>
+            <span class="ft-source-tag" data-origin="page">页码定位 · 第 14 页</span>
+          </span>
+          <span class="ft-dossier-meta__conf">《湖泊纹层与全新世季风演变研究》</span>
         </div>
 
-        <blockquote class="ft-citation" cite="https://openstd.samr.gov.cn/">
-          <p>对于 6061 变形铝合金 T6 态试件，固溶加热温度应控制在 530 ℃ ± 5 ℃ 区间内，出炉至淬火介质浸没时间不宜超过 10 s；若板厚超出常规检验范围，需依据对应产品标准附加晶间腐蚀复核。</p>
+        <div class="ft-evidence-card__head">
+          <h2 id="card-heading" class="ft-evidence-card__title">中全新世碳酸盐 δ¹⁸O 负偏与有效降水增强</h2>
+        </div>
+
+        <div class="ft-evidence-claim">
+          <span class="ft-evidence-claim__label">支撑结论</span>
+          <p class="ft-evidence-claim__text">证明中全新世季风降水增强导致湖水盐度下降，使碳酸盐氧同位素稳定负偏至 -7.8 ± 0.4 ‰。</p>
+        </div>
+
+        <blockquote class="ft-evidence-quote" cite="https://example.org/monographs/holocene-varve-records">
+          <p>Across the mid-Holocene optimum (6.8–5.4 ka BP), authigenic carbonate δ¹⁸O values in Core B-04 consistently shift to -7.8 ± 0.4 ‰ VPDB, reflecting sustained monsoon precipitation intensification and reduced evaporative enrichment across the closed basin.</p>
+          <footer>完整句摘录 · 第 14 页 ¶22（陆生种子 AMS ¹⁴C 校准序列）</footer>
         </blockquote>
 
         <div class="ft-table-wrap">
@@ -118,25 +129,25 @@
             <thead>
               <tr>
                 <th scope="col">抽取字段</th>
-                <th scope="col">规范值域</th>
+                <th scope="col" data-align="num">规范值域</th>
                 <th scope="col">状态</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>固溶加热温度</td>
-                <td>530 ± 5 ℃</td>
-                <td>已核准</td>
+                <td>碳酸盐 δ¹⁸O 均值</td>
+                <td data-align="num"><span class="ft-spec-ledger__val">-7.8 ± 0.4</span><span class="ft-unit">‰</span></td>
+                <td><span class="ft-status-slip">已核准</span></td>
               </tr>
               <tr>
-                <td>淬火转移时间</td>
-                <td>≤ 10 s</td>
-                <td>已核准</td>
+                <td>有效年代窗口</td>
+                <td data-align="num"><span class="ft-spec-ledger__val">6.8–5.4</span><span class="ft-unit">ka BP</span></td>
+                <td><span class="ft-status-slip">已核准</span></td>
               </tr>
               <tr>
-                <td>介质水温上限</td>
-                <td>—</td>
-                <td>待考</td>
+                <td>古水温独立校正值</td>
+                <td data-align="num"><span class="ft-empty">—</span></td>
+                <td><span class="ft-status-slip" data-status="review">待考</span></td>
               </tr>
             </tbody>
           </table>
@@ -145,18 +156,18 @@
 
       <details class="ft-atlas-drawer" open>
         <summary>
-          <span class="ft-atlas-drawer__title">典籍附注与原始卷宗比对</span>
-          <span class="ft-atlas-drawer__folio">卷宗 IV · 第 14 条</span>
+          <span class="ft-atlas-drawer__title">典籍附注与跨源覆盖率比对</span>
+          <span class="ft-atlas-drawer__folio">卷宗 IV · 第 14 页</span>
         </summary>
         <div class="ft-atlas-drawer__body">
           <div class="ft-atlas-pills" role="note" aria-label="条款考据三态标签">
-            <span class="ft-atlas-pill" data-state="fact">文献实证 · GB/T 16923</span>
-            <span class="ft-atlas-pill" data-state="assumption">推导假设 · 厚板保温折算</span>
-            <span class="ft-atlas-pill" data-state="unknown">待考阙如 · 水温实测上限</span>
+            <span class="ft-atlas-pill" data-state="fact">原文实证 · 岩芯 B-04 测年表</span>
+            <span class="ft-atlas-pill" data-state="assumption">推导假设 · 流域蒸发折算</span>
+            <span class="ft-atlas-pill" data-state="unknown">待考阙如 · 古水温独立重建</span>
           </div>
 
           <p class="ft-atlas-drawer__note">
-            下表对比三组公开标准与热处理手册在“固溶温控—淬火时延”字段上的一致性覆盖率；采信度最高之主源以青瓷绿细框标定，用于当前 ENT_042 定本入库。
+            下表对比三组公开文献在“氧同位素区间—年代不确定度”字段上的一致性覆盖率；采信度最高之主源以青瓷绿细框标定。
           </p>
 
           <div class="ft-atlas-ab" aria-label="跨源抽取置信度与公差覆盖率对照">
@@ -168,7 +179,7 @@
             <div class="ft-atlas-ab__row" data-winner="true">
               <div class="ft-atlas-ab__head">
                 <span class="ft-atlas-ab__label">
-                  <span>GB/T 16923 现行术语与热处理通则</span>
+                  <span>《湖泊纹层与全新世季风演变研究》</span>
                   <span class="ft-atlas-ab__chip">主采信源</span>
                 </span>
                 <span class="ft-atlas-ab__val">94%</span>
@@ -180,7 +191,7 @@
 
             <div class="ft-atlas-ab__row">
               <div class="ft-atlas-ab__head">
-                <span class="ft-atlas-ab__label">GB/T 3190 / 合金成分与状态代号交叉表</span>
+                <span class="ft-atlas-ab__label">《第四纪同位素地层学手册》</span>
                 <span class="ft-atlas-ab__val">87%</span>
               </div>
               <div class="ft-atlas-ab__track" aria-hidden="true">
@@ -190,7 +201,7 @@
 
             <div class="ft-atlas-ab__row">
               <div class="ft-atlas-ab__head">
-                <span class="ft-atlas-ab__label">旧版工程热处理手册（1997 摘编）</span>
+                <span class="ft-atlas-ab__label">《早期盆地岩芯观测汇编（1999）》</span>
                 <span class="ft-atlas-ab__val">72%</span>
               </div>
               <div class="ft-atlas-ab__track" aria-hidden="true">
@@ -200,10 +211,84 @@
           </div>
 
           <div class="ft-atlas-drawer__meta">
-            <span>归档编号：ARC-AL-6061-042</span>
+            <span>归档编号：ARC-CLIM-042</span>
             <span>·</span>
-            <span>核验基准：2024-11 现行文本</span>
+            <span>核验基准：2024 现行校勘本</span>
           </div>
+        </div>
+      </details>
+
+      <!-- 原文慢读抽屉样张：同一物理页仅在换页处渲染一次页眉，段号退居页边，连续短碎块重组为结构化表卡 -->
+      <section class="ft-atlas-reader" aria-label="档案原文慢读流">
+        <div class="ft-atlas-page-break" role="separator">第 14 页</div>
+
+        <div class="ft-atlas-para">
+          <span class="ft-atlas-para-num">¶22</span>
+          <p class="ft-atlas-para-body">在 6.8–5.4 ka BP 中全新世适宜期，岩芯 B-04 自生碳酸盐 <mark class="ft-atlas-hit">δ¹⁸O 稳定负偏至 -7.8 ± 0.4 ‰</mark>，与孢粉重建的阔叶林扩张期高度同步。</p>
+        </div>
+
+        <div class="ft-atlas-para">
+          <span class="ft-atlas-para-num">¶23</span>
+          <p class="ft-atlas-para-body">所有样品均采用陆生植物种子 AMS ¹⁴C 测年扣除湖泊老碳效应，以下连续解析碎块已按同页表头重组为紧凑对照表并保留原段锚点。</p>
+        </div>
+
+        <div class="ft-atlas-para">
+          <span class="ft-atlas-para-num">¶24–27</span>
+          <div class="ft-atlas-frag-table">
+            <div class="ft-atlas-frag-table__caption">
+              <span>表 2 · 岩芯 B-04 分层指标重组表（同页碎块自动聚合）</span>
+              <span>原段 ¶24–27</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">层位深度</th>
+                  <th scope="col">校正年代</th>
+                  <th scope="col">δ¹⁸O (‰)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>142–168 cm<span class="ft-atlas-frag-table__anchor">¶24</span></td>
+                  <td>5.6 ka BP<span class="ft-atlas-frag-table__anchor">¶25</span></td>
+                  <td data-hit="true">-7.8 ± 0.4<span class="ft-atlas-frag-table__anchor">¶26</span></td>
+                </tr>
+                <tr>
+                  <td>168–194 cm<span class="ft-atlas-frag-table__anchor">¶27</span></td>
+                  <td>6.4 ka BP<span class="ft-atlas-frag-table__anchor">¶27</span></td>
+                  <td>-7.5 ± 0.3<span class="ft-atlas-frag-table__anchor">¶27</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 次级引导与多步检索轨迹：正文可读后默认单行收起，步骤按语义合并且芯片书名化 -->
+      <details class="ft-atlas-drawer" data-standalone="true">
+        <summary>
+          <span class="ft-atlas-drawer__title">
+            <span>检索与核验轨迹</span>
+            <span class="ft-atlas-drawer__summary-meta">· 已合并 2 类查阅动作 · 3 篇本地文献</span>
+          </span>
+          <span class="ft-atlas-drawer__folio">默认收起</span>
+        </summary>
+        <div class="ft-atlas-drawer__body">
+          <ol class="ft-atlas-trace" aria-label="语义合并后的文献核验步骤">
+            <li class="ft-atlas-trace__step">
+              <span class="ft-atlas-trace__verb">定位完整句与页码表</span>
+              <span class="ft-atlas-trace__chips">
+                <span class="ft-atlas-doc-chip">《湖泊纹层与全新世季风演变研究》</span>
+                <span class="ft-atlas-doc-chip">《第四纪同位素地层学手册》</span>
+              </span>
+            </li>
+            <li class="ft-atlas-trace__step">
+              <span class="ft-atlas-trace__verb">交叉比对年代误差口径</span>
+              <span class="ft-atlas-trace__chips">
+                <span class="ft-atlas-doc-chip">《早期盆地岩芯观测汇编（1999）》</span>
+              </span>
+            </li>
+          </ol>
         </div>
       </details>
     </div>

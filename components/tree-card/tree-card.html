@@ -50,17 +50,63 @@
       font-size: 11px;
       color: var(--design-text-secondary);
     }
+    .demo-toolbar-preview {
+      margin-block-end: 108px;
+    }
+    .demo-drawer-note {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--design-text-secondary);
+    }
   </style>
 </head>
 <body>
-  <h1>四形正交本体节点与书刊底线导航契约</h1>
-  <p class="specimen-note" role="note">静态 HTML + CSS 样式样张（不含 JS 状态脚本）：同屏并排展示默认展开、选中态与折叠态（data-collapsed="true"）节点对照。</p>
+  <h1>四形正交本体节点、紧凑下拉与停靠抽屉契约</h1>
+  <p class="specimen-note" role="note">静态 HTML + CSS 样式样张（不含 JS 状态脚本）：展示正下方紧凑浮层下拉（.ft-atlas-select）、30×30px 无框矢量工具图标（.ft-atlas-icon-btn）、761px–1180px 视口内右停靠抽屉（.ft-atlas-dock-drawer）及树节点三态对照。</p>
 
-  <div class="ft-atlas-toolbar">
+  <div class="ft-atlas-toolbar demo-toolbar-preview">
     <div class="ft-underline-tabs" role="tablist" aria-label="画布视图切换">
       <button type="button" role="tab" class="ft-underline-tab" aria-selected="true">继承结构树<span class="ft-underline-tab__count">12</span></button>
       <button type="button" role="tab" class="ft-underline-tab" aria-selected="false">局部关联图<span class="ft-underline-tab__count">34</span></button>
       <button type="button" role="tab" class="ft-underline-tab" aria-selected="false">属性约束矩阵<span class="ft-underline-tab__count">86</span></button>
+    </div>
+
+    <div class="ft-atlas-toolbar__actions">
+      <div class="ft-atlas-select">
+        <button type="button" class="ft-atlas-select__trigger" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="atlas-scope-menu">
+          <span>古气候沉积档案</span>
+          <svg class="ft-atlas-select__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <ul id="atlas-scope-menu" class="ft-atlas-select__menu" data-align="end" role="listbox" aria-label="学科图谱范围">
+          <li>
+            <button type="button" class="ft-atlas-select__option" role="option" aria-selected="true">
+              <span>古气候沉积档案</span>
+              <svg class="ft-atlas-select__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 5" /></svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ft-atlas-select__option" role="option" aria-selected="false">
+              <span>植物分类标本库</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ft-atlas-select__option" role="option" aria-selected="false">
+              <span>水文观测文献集</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <button type="button" class="ft-atlas-icon-btn" aria-label="切换左侧目录栏" aria-pressed="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M6 2.5v11" /></svg>
+      </button>
+      <button type="button" class="ft-atlas-icon-btn" aria-label="缩放适配画布" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V3.5a1 1 0 0 1 1-1H6M10 2.5h2.5a1 1 0 0 1 1 1V6M13.5 10v2.5a1 1 0 0 1-1 1H10M6 13.5H3.5a1 1 0 0 1-1-1V10" /></svg>
+      </button>
+      <button type="button" class="ft-atlas-icon-btn" aria-label="切换右侧停靠检查器" aria-pressed="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M10 2.5v11" /></svg>
+      </button>
     </div>
 
     <div class="ft-atlas-legend" aria-label="四形正交双编码图例">
@@ -71,62 +117,75 @@
     </div>
   </div>
 
-  <section class="ft-atlas-stage" aria-label="本体树节点样例">
-    <div class="demo-flow">
-      <article class="ft-tree-card">
-        <span class="ft-port" data-side="out" data-edge="explicit" aria-hidden="true"></span>
-        <button type="button" class="ft-tree-card__head nodrag" aria-expanded="true" aria-pressed="false">
-          <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>热处理上位工序</span>
-          <small class="ft-tree-card__state">2 项</small>
-        </button>
-        <div class="ft-tree-card__meta"><span>ENT_012</span><span>上位基类</span></div>
-        <ul class="ft-tree-card__attrs">
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>适用合金</span><small>6xxx 系</small></li>
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>炉温均匀</span><small>±3.0 °C</small></li>
-        </ul>
-      </article>
+  <div class="ft-atlas-workspace">
+    <section class="ft-atlas-stage" aria-label="本体树节点样例">
+      <div class="demo-flow">
+        <article class="ft-tree-card">
+          <span class="ft-port" data-side="out" data-edge="explicit" aria-hidden="true"></span>
+          <button type="button" class="ft-tree-card__head nodrag" aria-expanded="true" aria-pressed="false">
+            <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>第四纪沉积单元</span>
+            <small class="ft-tree-card__state">2 项</small>
+          </button>
+          <div class="ft-tree-card__meta"><span>ENT_012</span><span>上位基类</span></div>
+          <ul class="ft-tree-card__attrs">
+            <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>沉积相态</span><small>湖相纹层</small></li>
+            <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>测年误差</span><small>±35 yr</small></li>
+          </ul>
+        </article>
 
-      <div class="demo-edges" aria-label="连线语义对照">
-        <div>显式允许关系</div>
-        <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
-          <path class="ft-edge-explicit" d="M4 11 H124 M118 6 L125 11 L118 16" />
-        </svg>
-        <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
-          <path class="ft-edge-inherited" d="M4 11 H124 M118 6 L125 11 L118 16" />
-        </svg>
-        <div>按父类继承适用</div>
-        <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
-          <path class="ft-edge-converge" d="M4 11 H124 M118 6 L125 11 L118 16" />
-        </svg>
-        <div>多支汇合关系 · <span class="ft-stage-gate">汇合节点</span></div>
+        <div class="demo-edges" aria-label="连线语义对照">
+          <div>显式允许关系</div>
+          <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
+            <path class="ft-edge-explicit" d="M4 11 H124 M118 6 L125 11 L118 16" />
+          </svg>
+          <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
+            <path class="ft-edge-inherited" d="M4 11 H124 M118 6 L125 11 L118 16" />
+          </svg>
+          <div>按父类继承适用</div>
+          <svg width="132" height="22" viewBox="0 0 132 22" aria-hidden="true">
+            <path class="ft-edge-converge" d="M4 11 H124 M118 6 L125 11 L118 16" />
+          </svg>
+          <div>多支汇合关系 · <span class="ft-stage-gate">汇合节点</span></div>
+        </div>
+
+        <article class="ft-tree-card" data-selected="true" aria-current="true">
+          <span class="ft-port" data-side="in" data-edge="explicit" aria-hidden="true"></span>
+          <span class="ft-port" data-side="out" data-edge="inherited" aria-hidden="true"></span>
+          <button type="button" class="ft-tree-card__head nodrag" aria-expanded="true" aria-pressed="true">
+            <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>全新世岩芯序列</span>
+            <small class="ft-tree-card__state">2 项</small>
+          </button>
+          <div class="ft-tree-card__meta"><span>ENT_042</span><span>继承自 ENT_012</span></div>
+          <ul class="ft-tree-card__attrs">
+            <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>δ¹⁸O 区间</span><small>-9.4~-6.2‰</small></li>
+            <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>采样层位</span><small>Core B-04</small></li>
+          </ul>
+        </article>
+
+        <article class="ft-tree-card" data-collapsed="true">
+          <span class="ft-port" data-side="in" data-edge="inherited" aria-hidden="true"></span>
+          <button type="button" class="ft-tree-card__head nodrag" aria-expanded="false">
+            <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>碳酸盐同位素子项</span>
+            <small class="ft-tree-card__state">展开 4</small>
+          </button>
+          <div class="ft-tree-card__meta"><span>ENT_049</span><span>子类指标</span></div>
+          <ul class="ft-tree-card__attrs">
+            <li><span>分辨率步长</span><small>float · cm</small></li>
+          </ul>
+        </article>
       </div>
+    </section>
 
-      <article class="ft-tree-card" data-selected="true" aria-current="true">
-        <span class="ft-port" data-side="in" data-edge="explicit" aria-hidden="true"></span>
-        <span class="ft-port" data-side="out" data-edge="inherited" aria-hidden="true"></span>
-        <button type="button" class="ft-tree-card__head nodrag" aria-expanded="true" aria-pressed="true">
-          <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>固溶时效工序</span>
-          <small class="ft-tree-card__state">2 项</small>
+    <div class="ft-atlas-dock-backdrop" data-open="false" aria-hidden="true"></div>
+    <aside class="ft-atlas-dock-drawer" data-open="true" aria-label="节点属性检查器">
+      <div class="ft-atlas-dock-drawer__head">
+        <h2 class="ft-atlas-dock-drawer__title">节点检查器 · ENT_042</h2>
+        <button type="button" class="ft-atlas-icon-btn" aria-label="关闭检查器">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
         </button>
-        <div class="ft-tree-card__meta"><span>ENT_042</span><span>继承自 ENT_012</span></div>
-        <ul class="ft-tree-card__attrs">
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="metric" aria-hidden="true"></i>固溶窗口</span><small>495~515°C</small></li>
-          <li><span class="ft-tree-card__attr-name"><i class="ft-marker" data-kind="attribute" aria-hidden="true"></i>交付状态</span><small>Temper T6</small></li>
-        </ul>
-      </article>
-
-      <article class="ft-tree-card" data-collapsed="true">
-        <span class="ft-port" data-side="in" data-edge="inherited" aria-hidden="true"></span>
-        <button type="button" class="ft-tree-card__head nodrag" aria-expanded="false">
-          <span class="ft-tree-card__title"><i class="ft-marker" data-kind="entity" aria-hidden="true"></i>人工时效子工序</span>
-          <small class="ft-tree-card__state">展开 4</small>
-        </button>
-        <div class="ft-tree-card__meta"><span>ENT_049</span><span>子类工序</span></div>
-        <ul class="ft-tree-card__attrs">
-          <li><span>时效保温时长</span><small>float · h</small></li>
-        </ul>
-      </article>
-    </div>
-  </section>
+      </div>
+      <p class="demo-drawer-note">宽屏（&gt;1180px）并排常驻；中窄分屏（761px–1180px）自动切换为视口内右侧停靠浮动抽屉并配轻阴影与矢量关闭钮，杜绝掉出折叠线外导致顶栏开关形同死按钮。</p>
+    </aside>
+  </div>
 </body>
 </html>

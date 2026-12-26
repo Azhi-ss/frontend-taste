@@ -1,5 +1,5 @@
 {
-  "$description": "Scholarly Atlas v3.0 (frontend-taste v3.0) W3C DTCG 2025.10 Design Tokens — Archival Ontology, Convergent Lineage & Lining Sans Numerals",
+  "$description": "Scholarly Atlas v3.1 (frontend-taste v3.1) W3C DTCG 2025.10 Design Tokens — Archival Ontology, Anchored Controls, Docked Split Drawer & Slow-Reading Traceability",
   "color": {
     "surface": {
       "paper": { "$type": "color", "$value": "#f4f1ea", "$description": "Warm oatmeal archival paper canvas" },
@@ -73,6 +73,18 @@
     "grid": {
       "dotSpacing": { "$type": "dimension", "$value": "22px" },
       "dotRadius": { "$type": "dimension", "$value": "0.65px" }
+    },
+    "control": {
+      "iconButtonSize": { "$type": "dimension", "$value": "30px", "$description": "Frameless optical toolbar and close icon button hit box" },
+      "iconStrokeWidth": { "$type": "dimension", "$value": "1.5px", "$description": "Vector icon stroke weight using currentColor" },
+      "selectOffset": { "$type": "dimension", "$value": "4px", "$description": "Anchored popover gap directly below trigger (4-6px)" },
+      "selectPanelPadding": { "$type": "dimension", "$value": "4px", "$description": "Compact popover panel inset padding" },
+      "selectOptionMinHeight": { "$type": "dimension", "$value": "28px", "$description": "Compact dropdown option row height (28-32px)" }
+    },
+    "layout": {
+      "readingMeasureMax": { "$type": "dimension", "$value": "65ch", "$description": "Maximum measure for slow-reading body and full-sentence quotes" },
+      "dockDrawerMinViewport": { "$type": "dimension", "$value": "761px", "$description": "Lower viewport bound for right-docked floating inspector drawer" },
+      "dockDrawerMaxViewport": { "$type": "dimension", "$value": "1180px", "$description": "Upper viewport bound for right-docked floating inspector drawer" }
     }
   }
 }

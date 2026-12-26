@@ -143,14 +143,39 @@ class CanonicalStyleTests(unittest.TestCase):
             'Noto Serif SC',
             "'lnum' 1, 'tnum' 1",
             'lining-nums tabular-nums',
+            '.ft-atlas-select',
+            '30×30px',
+            '.ft-atlas-icon-btn',
+            '761px–1180px',
+            '.ft-atlas-dock-drawer',
+            '.ft-evidence-claim',
+            '支撑结论',
+            '.ft-atlas-reader',
+            '.ft-atlas-page-break',
+            '.ft-atlas-para-num',
+            '.ft-atlas-frag-table',
+            '.ft-atlas-trace',
+            '.ft-atlas-doc-chip',
+            '《文献标题》',
             '## Overview',
             "## Do's and Don'ts",
         ):
             self.assertIn(expected, atlas_text)
+        for banned_private in (
+            'AI4S Ontology', '行业本体工作台', '钢铁', '铝合金', '磷酸铁锂', 'LFP',
+            '一烧', '二烧', '太仆寺旗', '咏欣',
+        ):
+            self.assertNotIn(banned_private, atlas_text)
         token_text = (ROOT / 'tokens' / 'scholarly-atlas.dtcg.json').read_text(encoding='utf-8')
         self.assertEqual(inject.validate_style(token_text, 'tokens/scholarly-atlas.dtcg.json'), token_text)
         token_data = json.loads(token_text)
         self.assertEqual(token_data['dimension']['radius']['stage']['$value'], '17px')
+        self.assertEqual(token_data['dimension']['control']['iconButtonSize']['$value'], '30px')
+        self.assertEqual(token_data['dimension']['control']['selectOffset']['$value'], '4px')
+        self.assertEqual(token_data['dimension']['control']['selectPanelPadding']['$value'], '4px')
+        self.assertEqual(token_data['dimension']['control']['selectOptionMinHeight']['$value'], '28px')
+        self.assertEqual(token_data['dimension']['layout']['dockDrawerMinViewport']['$value'], '761px')
+        self.assertEqual(token_data['dimension']['layout']['dockDrawerMaxViewport']['$value'], '1180px')
         self.assertNotIn('Georgia', token_data['typography']['fontFamily']['numeral']['$value'])
 
     def test_cupertino_tonal_theme_and_dtcg_tokens_are_valid(self):
@@ -648,18 +673,45 @@ class ComponentTests(unittest.TestCase):
         self.assertNotIn('style="', tonal_html)
 
         tree_css = (ROOT / 'components' / 'tree-card' / 'tree-card.css').read_text(encoding='utf-8')
+        tree_html = (ROOT / 'components' / 'tree-card' / 'tree-card.html').read_text(encoding='utf-8')
         evidence_css = (ROOT / 'components' / 'evidence-card' / 'evidence-card.css').read_text(encoding='utf-8')
         evidence_html = (ROOT / 'components' / 'evidence-card' / 'evidence-card.html').read_text(encoding='utf-8')
         self.assertNotIn('overflow: hidden', tree_css)
         self.assertNotIn('Georgia', tree_css)
         self.assertNotIn('Georgia', evidence_css)
         self.assertIn('.ft-edge-converge', tree_css)
+        self.assertIn('.ft-atlas-select', tree_css)
+        self.assertIn('.ft-atlas-select__menu', tree_css)
+        self.assertIn('.ft-atlas-icon-btn', tree_css)
+        self.assertIn('.ft-atlas-dock-drawer', tree_css)
+        self.assertIn('@media (min-width: 761px) and (max-width: 1180px)', tree_css)
+        self.assertIn('ft-atlas-select__menu', tree_html)
+        self.assertIn('ft-atlas-icon-btn', tree_html)
+        self.assertIn('ft-atlas-dock-drawer', tree_html)
         self.assertIn('.ft-source-tag', evidence_css)
+        self.assertIn('.ft-evidence-claim', evidence_css)
+        self.assertIn('.ft-atlas-reader', evidence_css)
+        self.assertIn('.ft-atlas-page-break', evidence_css)
+        self.assertIn('.ft-atlas-para-num', evidence_css)
+        self.assertIn('.ft-atlas-frag-table', evidence_css)
+        self.assertIn('.ft-atlas-trace', evidence_css)
+        self.assertIn('.ft-atlas-doc-chip', evidence_css)
         self.assertIn('.ft-atlas-drawer', evidence_css)
         self.assertIn('.ft-atlas-pill', evidence_css)
         self.assertIn('.ft-atlas-ab', evidence_css)
         self.assertIn('.ft-atlas-timeline', evidence_css)
+        self.assertIn('ft-evidence-claim', evidence_html)
+        self.assertIn('ft-atlas-reader', evidence_html)
+        self.assertIn('ft-atlas-frag-table', evidence_html)
+        self.assertIn('ft-atlas-trace', evidence_html)
+        self.assertIn('ft-atlas-doc-chip', evidence_html)
         self.assertNotIn('style="', evidence_html)
+        for atlas_blob in (tree_css, tree_html, evidence_css, evidence_html):
+            for banned_private in (
+                'AI4S Ontology', '行业本体工作台', '钢铁', '铝合金', '磷酸铁锂', 'LFP',
+                '一烧', '二烧', '太仆寺旗', '咏欣',
+            ):
+                self.assertNotIn(banned_private, atlas_blob)
 
         spatial_css = (ROOT / 'components' / 'spatial-panel' / 'spatial-panel.css').read_text(encoding='utf-8')
         spatial_html = (ROOT / 'components' / 'spatial-panel' / 'spatial-panel.html').read_text(encoding='utf-8')
@@ -794,6 +846,9 @@ class PackagingTests(unittest.TestCase):
         self.assertIn('description:', text.split('---', 2)[1])
         self.assertTrue((skill_dir / 'scripts' / 'inject.py').is_file())
         self.assertLessEqual(len(text.encode('utf-8')), 4600)
+        self.assertIn('scholarly-atlas', text)
+        self.assertIn('.ft-atlas-select', text)
+        self.assertIn('761–1180px', text)
         self.assertIn('spatial-studio', text)
         self.assertIn('atelier-blanc', text)
         self.assertIn('--write-design-md', text)

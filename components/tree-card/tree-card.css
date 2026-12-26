@@ -268,9 +268,245 @@
 }
 
 .ft-tree-card__head:focus-visible,
-.ft-underline-tab:focus-visible {
+.ft-underline-tab:focus-visible,
+.ft-atlas-select__trigger:focus-visible,
+.ft-atlas-select__option:focus-visible,
+.ft-atlas-icon-btn:focus-visible {
   outline: 3px solid var(--design-focus-ring, rgba(181, 119, 80, 0.45));
   outline-offset: 2px;
+}
+
+/* Anchored Compact Dropdown (.ft-atlas-select): Replaces OS-native <select> so popovers never cover masthead titles */
+.ft-atlas-toolbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ft-atlas-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ft-atlas-select__trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 132px;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-control, 9px);
+  background: var(--design-surface, #fffcf6);
+  color: var(--design-text-primary, #263b3a);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color var(--design-motion-normal, 160ms),
+    border-color var(--design-motion-normal, 160ms);
+}
+
+.ft-atlas-select__chevron {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+  color: var(--design-text-secondary, #5c6b66);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Portal-anchored popover: +4~6px directly below trigger, min-width: 100%, 4px compact inset padding */
+.ft-atlas-select__menu {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  min-inline-size: 100%;
+  max-inline-size: calc(100vw - 24px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-control, 9px);
+  background: var(--design-surface, #fffcf6);
+  box-shadow: 0 8px 24px rgba(38, 59, 58, 0.08);
+  z-index: 30;
+}
+
+.ft-atlas-select__menu[data-align="end"] {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.ft-atlas-select__option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 28px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--design-text-primary, #263b3a);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--design-motion-normal, 160ms),
+    color var(--design-motion-normal, 160ms);
+}
+
+.ft-atlas-select__option[aria-selected="true"] {
+  background: var(--design-accent-soft, #e9f0e9);
+  color: var(--design-accent-strong, #215855);
+  font-weight: 600;
+}
+
+.ft-atlas-select__check {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Frameless Optical 30x30px Vector Toolbar & Close Icon Buttons (Never bare text '×' / '✕') */
+.ft-atlas-icon-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--design-text-secondary, #5c6b66);
+  cursor: pointer;
+  flex: none;
+  transition: background-color var(--design-motion-normal, 160ms),
+    color var(--design-motion-normal, 160ms);
+}
+
+.ft-atlas-icon-btn svg {
+  inline-size: 16px;
+  block-size: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ft-atlas-icon-btn[aria-pressed="true"] {
+  background: var(--design-accent-soft, #e9f0e9);
+  color: var(--design-accent-strong, #215855);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ft-atlas-select__trigger:hover {
+    border-color: var(--design-accent, #296b68);
+    background: var(--design-hover, #edf3ed);
+  }
+  .ft-atlas-select__option:not([aria-selected="true"]):hover {
+    background: var(--design-hover, #edf3ed);
+  }
+  .ft-atlas-icon-btn:hover {
+    background: var(--design-hover, #edf3ed);
+    color: var(--design-text-primary, #263b3a);
+  }
+}
+
+/* Split Workspace & 761px-1180px In-Viewport Right-Docked Inspector Drawer (Anti-Dead-Button Rule) */
+.ft-atlas-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--design-space-4, 16px);
+  align-items: start;
+}
+
+.ft-atlas-dock-backdrop {
+  display: none;
+}
+
+.ft-atlas-dock-drawer {
+  box-sizing: border-box;
+  border: 1px solid var(--design-divider, #dddcd2);
+  border-radius: var(--design-radius-panel, 15px);
+  background: var(--design-surface, #fffcf6);
+  padding: var(--design-space-4, 16px);
+}
+
+.ft-atlas-dock-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-end: 10px;
+  margin-block-end: 12px;
+  border-block-end: 1px solid var(--design-row-divider, #e6e4da);
+}
+
+.ft-atlas-dock-drawer__title {
+  margin: 0;
+  font-family: var(--design-font-serif, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--design-text-primary, #263b3a);
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  .ft-atlas-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-atlas-dock-backdrop[data-open="true"] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(38, 59, 58, 0.16);
+    z-index: 39;
+  }
+  .ft-atlas-dock-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: min(400px, 86vw);
+    border-radius: 0;
+    border-block: 0;
+    border-inline-end: 0;
+    box-shadow: -8px 0 28px rgba(38, 59, 58, 0.10);
+    overflow-y: auto;
+    z-index: 40;
+    transition: transform var(--design-motion-normal, 180ms) ease-out;
+  }
+  .ft-atlas-dock-drawer[data-open="false"] {
+    transform: translateX(100%);
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 760px) {
+  .ft-atlas-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Edge Semantics: Solid Explicit vs Dashed Parent-Inherited */
@@ -311,7 +547,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ft-tree-card,
-  .ft-underline-tab {
+  .ft-underline-tab,
+  .ft-atlas-select__trigger,
+  .ft-atlas-select__option,
+  .ft-atlas-icon-btn,
+  .ft-atlas-dock-drawer {
     transition: none;
   }
 }
@@ -334,9 +574,16 @@
     border-color: CanvasText;
   }
   .ft-tree-card,
-  .ft-tree-card__state {
+  .ft-tree-card__state,
+  .ft-atlas-select__trigger,
+  .ft-atlas-select__menu,
+  .ft-atlas-dock-drawer {
     border-color: CanvasText;
     box-shadow: none;
+  }
+  .ft-atlas-icon-btn[aria-pressed="true"],
+  .ft-atlas-select__option[aria-selected="true"] {
+    outline: 2px solid Highlight;
   }
   .ft-tree-card[data-selected="true"],
   .ft-tree-card[aria-current="true"] {

@@ -4,19 +4,19 @@ description: "Load the user's personal frontend aesthetic taste across five them
 ---
 # Frontend Taste Inject
 
-编写、修改或审查前端界面前，先查目标项目根目录是否有 `DESIGN.md`；若无，则从五套视觉主题中直选一套，按需落盘为**单文件 `DESIGN.md`**（遵循 `google-labs-code/design.md`）或注入上下文。
+编写、修改或审查前端前，先查根目录有无 `DESIGN.md`；若无，直选一套主题落盘为单文件 `DESIGN.md`（`google-labs-code/design.md`）或注入上下文。
 
 ## 步骤
 
-1. **先看目标项目状态，保持干净**：
-   - **已有 `DESIGN.md`（未要求换肤）**：直接读取并服从现有 `DESIGN.md`，不覆盖。
-   - **老项目已有成熟视觉系统（未要求换肤）**：仅遵循通用排版与无衬线等高数字底线。
-   - **新建独立前端工程（或要求写 `DESIGN.md`）**：选定主题后往根目录落一份**独立自包含的 `DESIGN.md`**。
-   - **单文件 HTML / 交互看板**：不落文件，直接读入上下文。
+1. **先看项目状态**：
+   - **已有 `DESIGN.md`（未要求换肤）**：直接服从，不覆盖。
+   - **老项目已有视觉系统（未要求换肤）**：仅守通用排版与等高数字底线。
+   - **新建前端工程（或要求写 `DESIGN.md`）**：往根目录落独立 `DESIGN.md`。
+   - **单文件 HTML / 看板**：直接读入上下文，不落文件。
 
-2. **按「受众场合 × 屏幕主角」直选一套主题**（五套均内置对位的**折叠 `<details>` 抽屉、三态签 `fact|assumption|unknown`、纯 CSS A/B 对比条与 `kill|pivot|lock` 时间轴**，零跨主题串味）：
+2. **按「受众 × 主角」直选主题**（五套均内置对位 `<details>` 抽屉、三态签 `fact|assumption|unknown`、纯 CSS A/B 条与 `kill|pivot|lock` 时间轴，零串味）：
 
-   | 主题参数 | 适用主场 | 配套组件（含四件套对位类名） |
+   | 主题参数 | 适用主场 | 配套组件（四件套对位类名） |
    | --- | --- | --- |
    | 默认（`comic`） | 机制科普白板、效率工具、对话/灵感流 | `comic-panel`（`.ft-comic-drawer/pill/delta/timeline`）、`bubble` |
    | `--theme clean`（`cupertino-tonal`） | FDE 交付汇报、高管投屏、校准与消融大榜 | `tonal-panel`（`.ft-tonal-drawer/pill/ab/timeline`） |
@@ -27,16 +27,16 @@ description: "Load the user's personal frontend aesthetic taste across five them
 3. **执行注入或落盘**（`<skill-dir>` 为本目录或 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/skills/frontend-taste-inject`）：
 
    ```bash
-   # 新前端工程 -> 生成单文件 DESIGN.md（换肤加 --force）
+   # 新工程 -> 写单文件 DESIGN.md（换肤加 --force）
    python3 "<skill-dir>/scripts/inject.py" --theme <comic|clean|atlas|studio|blanc> \
      --write-design-md "<project-root>/DESIGN.md" --project-name "<项目名称>"
 
-   # 单页脚本 / 按需读组件与 DTCG 令牌
+   # 单页 / 按需读组件与 DTCG 令牌
    python3 "<skill-dir>/scripts/inject.py" --theme <comic|clean|atlas|studio|blanc>
    python3 "<skill-dir>/scripts/inject.py" --path components/<module>/<module>.css
    python3 "<skill-dir>/scripts/inject.py" --path tokens/<comic|cupertino-tonal|scholarly-atlas|spatial-studio|atelier-blanc>.dtcg.json
    ```
 
-4. **落代码前自检**：遵循 `DESIGN.md` 令牌与无衬线等高数字（`lining-nums tabular-nums` + `400` 轻字单位）；`comic` 证据卡保持白色正文面，颜色只进入左上叙事条、状态签和右下排线阴影（`data-tone="coral|gold|mint"`），长文本不使用整块彩色底；`cupertino-tonal` 守住 `#f1f4f8` 零边框凹槽、三形正交无框微标（`●` `#047857` / `○` `#b45309` 边框环 / `◆` `#b91c1c` 菱形，`>=3:1`，禁左粗边胶囊）、`#18181b` 控件态与 `#0071e3` 数据信号分离、5 阶字号（`600` 熔断）与 `#525f71` `>=5.37:1` 对比度；`atelier-blanc` 死守零文字漂移、实白卡片跨幕淡出、`<canvas>` `devicePixelRatio` + `setTransform` `1:1` 防拉伸及三段式均值图例带。
+4. **落代码前自检**：遵循 `DESIGN.md` 令牌与无衬线等高数字（`lining-nums tabular-nums` + `400` 轻字单位）；`comic` 证据卡保持白色正文面，颜色只进入左上叙事条、状态签和右下排线阴影（`data-tone="coral|gold|mint"`），长文本不使用整块彩色底；`cupertino-tonal` 守住 `#f1f4f8` 零边框凹槽、三形正交无框微标（`●` `#047857` / `○` `#b45309` 边框环 / `◆` `#b91c1c` 菱形，`>=3:1`，禁左粗边胶囊）、`#18181b` 控件态与 `#0071e3` 数据信号分离、5 阶字号（`600` 熔断）与 `#525f71` `>=5.37:1` 对比度；`scholarly-atlas` 工具栏禁原生 `<select>` 改用 `.ft-atlas-select` 正下方浮层、配 `30×30px` 无框矢量图标与 `761–1180px` 视口内右停靠抽屉，证据卡先立支撑结论再摆完整句摘录，慢读抽屉页眉去重并重组碎片表，次级轨迹默认单行收起且芯片书名化；`atelier-blanc` 死守零文字漂移、实白卡片跨幕淡出、`<canvas>` `devicePixelRatio` + `setTransform` `1:1` 防拉伸及三段式均值图例带。
 
-5. **审美回流归档（仅当用户明确要求存回审美库时执行）**：剥离私有数据，更新 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}` 后运行 `python3 "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/scripts/publish.py" check` 与 `unittest` 通过再提交。
+5. **审美回流归档（仅用户要求时执行）**：剥离私有词，更新 `${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}` 后过 `python3 "${FRONTEND_TASTE_DIR:-$HOME/Projects/frontend-taste}/scripts/publish.py" check` 与 `unittest` 再提交。
